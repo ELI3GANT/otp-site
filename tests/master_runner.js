@@ -78,6 +78,28 @@ const tests = [
     // { name: 'Stress Test', path: 'tests/stress_test.js' } 
 ];
 
+function escapeXmlAttribute(value) {
+    return String(value).replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&apos;'
+    })[character]);
+}
+
+function escapeXmlText(value) {
+    return String(value).replace(/[&<>]/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;'
+    })[character]);
+}
+
+function escapeCdata(value) {
+    return String(value).replace(/\]\]>/g, ']]]]><![CDATA[>');
+}
+
 async function runAll() {
     console.log("🏁 INITIATING MASTER TEST SUITE...");
     console.log(`📡 SCOPE: ALL | MODE: FULL | OUTPUT: ${outputPath}\n`);
@@ -116,9 +138,9 @@ async function runAll() {
 <testsuites name="OTP Master Suite" tests="${tests.length}" failures="${failures}" time="${(totalDuration/1000).toFixed(2)}">
     <testsuite name="System Tests" tests="${tests.length}" failures="${failures}" time="${(totalDuration/1000).toFixed(2)}">
         ${results.map(r => `
-        <testcase name="${r.name}" classname="${r.path}" time="${(r.duration/1000).toFixed(2)}">
-            ${r.status === 'failed' ? `<failure message="Test Failed">${r.error}</failure>` : ''}
-            <system-out><![CDATA[${r.output}]]></system-out>
+        <testcase name="${escapeXmlAttribute(r.name)}" classname="${escapeXmlAttribute(r.path)}" time="${(r.duration/1000).toFixed(2)}">
+            ${r.status === 'failed' ? `<failure message="Test Failed">${escapeXmlText(r.error)}</failure>` : ''}
+            <system-out><![CDATA[${escapeCdata(r.output)}]]></system-out>
         </testcase>`).join('')}
     </testsuite>
 </testsuites>`;
