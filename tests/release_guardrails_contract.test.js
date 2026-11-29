@@ -28,6 +28,9 @@ assert.ok(script.includes('OTP_ALLOW_PRIMARY_DIRTY_DEPLOY'), 'dirty primary depl
 assert.ok(script.includes('fs.realpathSync.native'), 'release guard resolves symlinked primary checkout paths');
 assert.ok(script.includes('cwdReal === primaryCheckoutReal'), 'release guard blocks dirty deploys through symlinked checkouts');
 assert.ok(script.includes('includedFiles'), 'release guard validates includedFiles manifest');
+assert.ok(script.includes('releaseFilesSince'), 'release guard compares the manifest with the committed candidate diff');
+assert.ok(script.includes('baseProductionCommit'), 'release guard requires a pinned production base');
+assert.ok(script.includes('must exactly match committed and working-tree changes'), 'release guard rejects stale and missing manifest paths');
 assert.ok(script.includes('excludedDirtyFiles'), 'release guard validates excludedDirtyFiles manifest section');
 assert.ok(script.includes('missingIncludedFiles'), 'release guard rejects missing manifest files');
 assert.ok(script.includes('--deploy'), 'release guard exposes production deploy mode');
@@ -39,6 +42,8 @@ assert.ok(/\\.env|\.env/.test(script), 'release guard blocks env files');
 
 assert.strictEqual(packageJson.scripts['release:scope'], 'node scripts/verify_release_scope.js --manifest=release-manifest.json', 'release scope script is the default manifest check');
 assert.strictEqual(packageJson.scripts['release:gate'], 'node scripts/verify_release_scope.js --manifest=release-manifest.json --deploy', 'release gate script uses deploy mode');
+assert.ok(!('deploy:fast' in packageJson.scripts), 'no package script bypasses the guarded Production workflow');
+assert.ok(!Object.values(packageJson.scripts).some((command) => /vercel deploy --prod/.test(command)), 'npm scripts cannot directly deploy Production');
 assert.strictEqual(packageJson.scripts['vercel:ignore-build'], 'node scripts/vercel_ignore_build_step.js', 'Vercel ignored-build script is addressable from npm');
 assert.ok(!Object.values(packageJson.scripts).some((command) => /^[A-Za-z_][A-Za-z0-9_]*=/.test(command)), 'npm scripts avoid Unix-only inline environment assignments');
 assert.ok(masterRunner.includes('execFileSync'), 'master runner launches tests without a shell command string');

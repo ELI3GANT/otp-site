@@ -122,9 +122,9 @@ assert.ok(clientCss.includes('overflow-x: hidden'), 'client portal protects mobi
 assert.ok(clientCss.includes('.document-pdf-action'), 'client portal document actions use the branded action style');
 assert.ok(clientCss.includes('prefers-reduced-motion'), 'client portal respects reduced motion');
 
-assert.ok(fullSweep.includes("client-document-pdf-preview"), 'production sweep checks inline client PDF preview');
-assert.ok(fullSweep.includes("client-document-pdf-download"), 'production sweep checks downloadable client PDF');
-assert.ok(fullSweep.includes("client-document-view"), 'production sweep checks the formatted document view route');
+assert.ok(fullSweep.includes("synthetic-document-pdf-preview-denied"), 'production sweep verifies synthetic PDF previews are denied');
+assert.ok(fullSweep.includes("synthetic-document-pdf-download-denied"), 'production sweep verifies synthetic PDF downloads are denied');
+assert.ok(fullSweep.includes("synthetic-document-view-denied"), 'production sweep verifies synthetic document views are denied');
 assert.ok(fullSweep.includes("private-client-js-v2"), 'production sweep checks the refreshed private client portal assets after deploy');
 
 assert.ok(indexHtml.includes('href="/portal"'), 'homepage exposes clean same-origin Client Portal CTA');

@@ -5,6 +5,34 @@ const vm = require('node:vm');
 const { JSDOM } = require('jsdom');
 
 async function main() {
+  const previousE2E = process.env.E2E_TEST_MODE;
+  const previousVercelEnv = process.env.VERCEL_ENV;
+  process.env.E2E_TEST_MODE = 'true';
+  process.env.VERCEL_ENV = 'production';
+  const siteApp = require('../server.js');
+  const portalHooks = siteApp.__clientPortalTestHooks;
+  assert.equal(portalHooks.e2eTestModeEnabled(), false, 'Production runtime disables synthetic fixture mode even with the test flag set');
+  const syntheticJob = {
+    job_id: 'E2E-TEST-SAFE',
+    source_type: 'e2e_test',
+    internal_notes: 'INTERNAL: SAFE E2E TEST FIXTURE.\nClient portal token: fixture-token'
+  };
+  const syntheticLookup = await portalHooks.loadClientPortalRecord('fixture-token', {
+    client: null,
+    storedLookup: async () => syntheticJob
+  });
+  assert.equal(syntheticLookup.data, null, 'stored synthetic rows never become public portal records');
+  const customerJob = { job_id: 'JOB-CUSTOMER-1', source_type: 'otp_os', internal_notes: '' };
+  const customerLookup = await portalHooks.loadClientPortalRecord('customer-token', {
+    client: null,
+    storedLookup: async () => customerJob
+  });
+  assert.equal(customerLookup.data, customerJob, 'ordinary client portal records remain available');
+  if (previousE2E === undefined) delete process.env.E2E_TEST_MODE;
+  else process.env.E2E_TEST_MODE = previousE2E;
+  if (previousVercelEnv === undefined) delete process.env.VERCEL_ENV;
+  else process.env.VERCEL_ENV = previousVercelEnv;
+
   const utils = await import('../client-portal-utils.js');
   const portalV2 = await import('../client-portal-v2.js');
   const paymentWorkflow = await import('../payment-workflow-v2.js');

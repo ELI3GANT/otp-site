@@ -183,7 +183,7 @@ async function fetchBinary(url, init = {}) {
   return { response, bytes };
 }
 
-function checkResult({ name, url, kind, response, text = '', bytes = null, required = true, markers = [], disposition = '' }) {
+function checkResult({ name, url, kind, response, text = '', bytes = null, required = true, markers = [], forbiddenMarkers = [], disposition = '', expectedStatus = 200 }) {
   const status = Number(response?.status || 0);
   const contentType = String(response?.headers?.get?.('content-type') || '');
   const contentDisposition = String(response?.headers?.get?.('content-disposition') || '');
@@ -191,11 +191,12 @@ function checkResult({ name, url, kind, response, text = '', bytes = null, requi
   const bodyText = String(text || '');
   const bodyBytes = bytes ? bytes.length : Buffer.byteLength(bodyText);
   const redirect = status === 301 || status === 302;
-  const okStatus = status === 200 || status === 204 || redirect;
+  const expected = Number(expectedStatus);
+  const okStatus = status === expected || (expected === 200 && redirect);
   const checks = [];
 
   if (!okStatus) {
-    checks.push(`unexpected status ${status || 'network-error'}`);
+    checks.push(`unexpected status ${status || 'network-error'} (expected ${expected})`);
   }
   if (redirect && !location) {
     checks.push('redirect missing location');
@@ -221,6 +222,11 @@ function checkResult({ name, url, kind, response, text = '', bytes = null, requi
         if (!marker.test(bodyText)) checks.push(`missing marker ${marker}`);
       } else if (marker && !bodyText.includes(String(marker))) {
         checks.push(`missing marker ${String(marker)}`);
+      }
+    }
+    for (const marker of forbiddenMarkers) {
+      if (marker instanceof RegExp ? marker.test(bodyText) : marker && bodyText.includes(String(marker))) {
+        checks.push(`forbidden marker present ${String(marker)}`);
       }
     }
   }
@@ -251,7 +257,9 @@ async function checkHtml(baseUrl, target) {
       response,
       text,
       required: target.required !== false,
-      markers: target.markers || []
+      markers: target.markers || [],
+      forbiddenMarkers: target.forbiddenMarkers || [],
+      expectedStatus: target.expectedStatus || 200
     });
   } catch (error) {
     return {
@@ -279,7 +287,9 @@ async function checkTextAsset(baseUrl, target) {
       response,
       text,
       required: target.required !== false,
-      markers: target.markers || []
+      markers: target.markers || [],
+      forbiddenMarkers: target.forbiddenMarkers || [],
+      expectedStatus: target.expectedStatus || 200
     });
   } catch (error) {
     return {
@@ -308,7 +318,9 @@ async function checkBinaryAsset(baseUrl, target) {
       bytes,
       required: target.required !== false,
       markers: target.markers || [],
-      disposition: target.disposition || ''
+      disposition: target.disposition || '',
+      forbiddenMarkers: target.forbiddenMarkers || [],
+      expectedStatus: target.expectedStatus || 200
     });
   } catch (error) {
     return {
@@ -336,7 +348,9 @@ async function checkText(baseUrl, target) {
       response,
       text,
       required: target.required !== false,
-      markers: target.markers || []
+      markers: target.markers || [],
+      forbiddenMarkers: target.forbiddenMarkers || [],
+      expectedStatus: target.expectedStatus || 200
     });
   } catch (error) {
     return {
@@ -364,7 +378,9 @@ async function checkJson(baseUrl, target) {
       response,
       text,
       required: target.required !== false,
-      markers: target.markers || []
+      markers: target.markers || [],
+      forbiddenMarkers: target.forbiddenMarkers || [],
+      expectedStatus: target.expectedStatus || 200
     });
 
     if (result.ok) {

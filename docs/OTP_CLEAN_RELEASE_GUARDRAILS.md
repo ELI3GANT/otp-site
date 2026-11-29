@@ -134,3 +134,5 @@ Booking deploys must verify:
 Treat `release-manifest.json` as the release ledger, not a scratchpad. Before every deploy, update or regenerate it so `excludedDirtyFiles` reflects the current audit result. Stale exclusions are release blockers because they hide whether a dirty file was actually handled, committed separately, ignored, or left for manual approval.
 
 For a fresh release, copy the fields from `docs/OTP_RELEASE_MANIFEST_GUIDE.md`, then fill in pass/fail results only after the commands, browser QA, and authenticated sweep have actually run.
+
+The scope guard now requires a full `baseProductionCommit` that exists and is an ancestor of `HEAD`. It compares `includedFiles` with the exact committed diff from that base plus current working-tree changes; missing paths and stale extras fail. A release from a branch behind the deployed Production candidate must first reconcile that candidate into its history. Do not use the retired `deploy:fast` command; Production releases use the manually dispatched guarded workflow only.

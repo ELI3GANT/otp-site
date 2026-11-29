@@ -54,7 +54,7 @@ Recommended operational variables:
 - `OTP_ADMIN_PASSCODE` or `ADMIN_PASSCODE` for preferred server-side sweep login. Sweep scripts exchange this for a short-lived in-memory JWT and never print it.
 - `JWT_SECRET` for the protected admin API verifier. If Vercel masks passcode values during env pull, sweep scripts may mint a short-lived in-memory JWT from this value.
 - `OTP_ADMIN_TOKEN` only as a fallback private production sweep token. It must be a real unexpired JWT signed by the same production `JWT_SECRET`.
-- `E2E_TEST_MODE=true` only for fixture-isolated QA runs; leave unset for read-only production sweeps
+- `E2E_TEST_MODE=true` only for local fixture-isolated test runs; synthetic fixtures are unavailable in production, and production sweeps must leave the flag unset
 
 OTP OS must keep its own server-only credentials until the dashboard is fully merged:
 

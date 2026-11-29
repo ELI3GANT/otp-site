@@ -3299,8 +3299,13 @@ function normalizeClientPortalToken(value) {
     return token;
 }
 
+function isProductionRuntime() {
+    return [process.env.VERCEL_ENV, process.env.NODE_ENV]
+        .some((value) => String(value || '').trim().toLowerCase() === 'production');
+}
+
 function e2eTestModeEnabled() {
-    if (IS_NON_PROD_SANDBOX_SITE) return false;
+    if (isProductionRuntime() || IS_NON_PROD_SANDBOX_SITE) return false;
     return ['1', 'true'].includes(String(process.env.E2E_TEST_MODE || '').trim().toLowerCase());
 }
 
@@ -3485,6 +3490,14 @@ function isClientPortalJobArchived(job = {}) {
         || String(job.status || '').trim().toLowerCase() === 'archived';
 }
 
+function isSyntheticClientPortalJob(job = {}) {
+    const sourceType = String(job.source_type || job.sourceType || '').trim().toLowerCase();
+    const notes = String(job.internal_notes || job.internalNotes || '');
+    return ['e2e_test', 'otp_os_test', 'qa_smoke', 'test', 'smoke'].includes(sourceType)
+        || String(job.job_id || job.jobId || '') === SAFE_E2E_PORTAL_FIXTURE.jobId
+        || /(?:^|\n)\s*(?:TEST_ONLY:\s*true|INTERNAL:\s*SAFE E2E TEST FIXTURE\.)/i.test(notes);
+}
+
 async function findClientPortalJobByStoredToken(token = '') {
     const safeToken = normalizeClientPortalToken(token);
     if (!safeToken || !supabaseAdmin) return null;
@@ -3497,7 +3510,7 @@ async function findClientPortalJobByStoredToken(token = '') {
             .limit(1)
             .maybeSingle();
 
-        if (!direct.error && direct.data && !isClientPortalJobArchived(direct.data)) {
+        if (!direct.error && direct.data && !isClientPortalJobArchived(direct.data) && !isSyntheticClientPortalJob(direct.data)) {
             assertStoredClientPortalUsable(direct.data);
             return direct.data;
         }
@@ -3521,6 +3534,7 @@ async function findClientPortalJobByStoredToken(token = '') {
 
     const matched = (notesLookup.data || []).find((job) => (
         !isClientPortalJobArchived(job)
+        && !isSyntheticClientPortalJob(job)
         && portalTokenFromInternalNotes(job.internal_notes || '') === safeToken
     )) || null;
     if (matched) assertStoredClientPortalUsable(matched);
@@ -3542,9 +3556,10 @@ async function loadClientPortalRecord(token, {
             .eq('job_id', parsed.jobId)
             .maybeSingle();
         if (result.error) throw result.error;
-        data = result.data || null;
+        data = result.data && !isSyntheticClientPortalJob(result.data) ? result.data : null;
     } else if (parsed.reason !== 'expired') {
         data = await storedLookup(token);
+        if (data && isSyntheticClientPortalJob(data)) data = null;
     }
 
     if (data && client && data.contact_id && !isClientPortalJobArchived(data)) {
@@ -9797,6 +9812,8 @@ module.exports = app;
 module.exports.__clientPortalTestHooks = {
     createClientPortalToken,
     readClientPortalToken,
+    e2eTestModeEnabled,
+    isSyntheticClientPortalJob,
     loadClientPortalRecord,
     buildClientPortalData,
     portalTokenFromInternalNotes,

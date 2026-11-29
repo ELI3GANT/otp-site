@@ -1,20 +1,31 @@
 {
-  "releaseName": "vault-preview-selection-and-store-link-2026-11-21",
-  "baseProductionCommit": "ba07ea48760a990189d7b39533ec292c3a545666",
+  "releaseName": "operation-diamond-site-safety-2026-11-29",
+  "baseProductionCommit": "3dbb8b30c3455e4f784d3ba82f3a11e2a63b99a3",
   "includedFiles": [
+    ".github/workflows/production-release.yml",
+    "docs/OTP_CLEAN_RELEASE_GUARDRAILS.md",
+    "docs/OTP_RELEASE_MANIFEST_GUIDE.md",
+    "docs/OTP_UNIFIED_DEPLOYMENT.md",
+    "docs/OTP_UNIFIED_ENV_AUDIT.md",
+    "package.json",
     "release-manifest.json",
+    "scripts/prod_bootstrap_qa.js",
     "scripts/prod_full_sweep.js",
-    "tests/vault_web_presence_contract.test.js",
-    "vault/index.html",
-    "vault/launch.js"
+    "scripts/prod_sweep_v2_runner.js",
+    "scripts/verify_release_scope.js",
+    "server.js",
+    "tests/api_surface_security_contract.test.js",
+    "tests/client_portal_render.test.js",
+    "tests/master_runner.js",
+    "tests/portal_route_contract.test.js",
+    "tests/release_guardrails_contract.test.js",
+    "tests/release_scope_validation.test.js"
   ],
-  "excludedDirtyFiles": [
-    "Original OTP Site portal and offer-conversion working trees remain untouched. Release is based on the last successful production commit to preserve the currently live client portal.",
-    "OTP OS dirty source, app binaries, user music, private data and unrelated projects are excluded."
-  ],
+  "excludedDirtyFiles": [],
   "generatedArtifactsExcluded": [
     ".env",
     ".env.*",
+    ".vercel",
     "node_modules",
     "test-report.xml",
     "output/playwright",
@@ -22,66 +33,73 @@
   ],
   "testsRun": [
     {
-      "command": "PORT=1 E2E_TEST_MODE=true E2E_TEST_CLIENT_EMAIL=test@onlytrueperspective.tech E2E_TEST_PORTAL_TOKEN=test-safe-portal-token npm test",
-      "status": "passed; 57 checks, zero failures. Database-backed contact journey skipped without local database configuration."
+      "command": "node tests/client_portal_render.test.js",
+      "status": "passed; synthetic Production-mode rows are filtered and ordinary client rows still resolve"
     },
     {
-      "command": "npm run contracts:verify",
-      "status": "passed; four pinned OTP contracts."
+      "command": "node tests/api_surface_security_contract.test.js",
+      "status": "passed; Production fixture writer is disabled and synthetic portal route is denied"
+    },
+    {
+      "command": "node tests/release_guardrails_contract.test.js",
+      "status": "passed; Production deploy bypass is absent and changed-file scope validation is required"
+    },
+    {
+      "command": "node tests/portal_route_contract.test.js",
+      "status": "passed; production sweep now asserts synthetic document denial"
+    },
+    {
+      "command": "npm test",
+      "status": "passed; 60 checks and 0 failures. The live API audit was skipped because the isolated local API was offline; a read-only local public sweep was run separately."
     },
     {
       "command": "npm run security:scan",
-      "status": "passed; final staged-source secret scan across 382 files, including new VAULT pages and assets."
+      "status": "passed; local secret scan across 462 tracked files."
     },
     {
       "command": "npm run build:speed-insights",
-      "status": "passed; esbuild bundle completed."
+      "status": "passed; esbuild completed successfully."
     },
     {
-      "command": "PORT=1 E2E_TEST_MODE=true E2E_TEST_CLIENT_EMAIL=test@onlytrueperspective.tech E2E_TEST_PORTAL_TOKEN=test-safe-portal-token npm run master_test:ci",
-      "status": "passed; 57 checks, zero failures against current live production baseline."
+      "command": "npm run master_test:ci",
+      "status": "not run in this QA-only pass; this command targets the live Production API and is reserved for a separately approved release."
     },
     {
-      "command": "OTP_SWEEP_BASE_URL=http://127.0.0.1:4497 OTP_SWEEP_HTTP_ONLY=1 npm run prod:full-sweep",
-      "status": "passed; 61 public targets including all VAULT pages, script, stylesheet and seven screenshots/icons. Local authenticated checks skipped without credentials."
+      "command": "OTP_SWEEP_BASE_URL=http://127.0.0.1:4179 OTP_SWEEP_HTTP_ONLY=1 npm run prod:full-sweep",
+      "status": "passed; read-only loopback public sweep returned ok=true, including synthetic portal and document denial checks. Admin-authenticated checks were skipped because no test admin credential was loaded."
     },
     {
-      "command": "node --check server.js; node --check vault/launch.js; node --check scripts/prod_full_sweep.js; git diff --check",
-      "status": "passed; final syntax and whitespace checks."
+      "command": "git diff --check; node --check server.js; node --check scripts/verify_release_scope.js",
+      "status": "passed; syntax and whitespace checks completed"
+    },
+    {
+      "command": "env OTP_PRIMARY_CHECKOUT=/tmp/otp-site-diamond-primary npm run release:scope",
+      "status": "passed; exact changed-file set matches baseProductionCommit through the current working tree. This is the non-deploy scope check, not the Production release gate."
     }
   ],
   "browserQa": {
     "status": "passed",
-    "summary": "Chrome desktop and390x844 phone viewport: artist preview changes the image, selects exactly the matching workflow button and remains a normal action button. The page width stays390px. A second real App Store link appears after the product overview. Regression was reproduced before the fix and now passes. Existing reduced-motion test and live route/asset checks pass."
+    "summary": "Actual local Express UI inspected with Playwright at 320, 390, 768, and 1280 CSS px. Home, Bookings, and OTP Launch rendered; document width matched viewport width at 320, 390, and 768. The quote CTA reached the inquiry form and an empty submit focused the first required field without sending a request. No browser-console errors or warnings. Screenshots: output/playwright/diamond/site/.playwright-cli/page-2026-11-29T04-33-46-289Z.png (home desktop), page-2026-11-29T04-34-06-137Z.png (home mobile), page-2026-11-29T04-34-41-727Z.png (home tablet), page-2026-11-29T04-35-28-885Z.png (bookings mobile), page-2026-11-29T04-36-20-965Z.png (inquiry section), page-2026-11-29T04-37-50-513Z.png (Launch at 320px). This is local UI evidence; protected Preview browser QA remains pending."
   },
   "authenticatedSweep": {
-    "status": "passed",
-    "summary": "The current production baseline ba07ea4 passed guarded run44883989084 including its authenticated pre-deploy and complete post-deploy sweeps. This release repeats the required authenticated sweep before deployment. Updated VAULT script is deferred only before deployment and checked at its new cache key after deployment."
+    "status": "pending",
+    "summary": "Requires the protected QA Preview and sanitized QA readiness evidence."
   },
   "deploymentTarget": {
     "project": "otp-site",
-    "previewUrl": "http://127.0.0.1:4497",
+    "previewUrl": "pending protected feature/nexus Preview deployment; exact URL is recorded in OTP_DIAMOND_FINAL_REPORT.md",
     "aliases": [
       "https://www.onlytrueperspective.tech",
       "https://onlytrueperspective.tech"
     ],
     "verificationRoutes": [
       "/",
-      "/vault",
-      "/vault/",
-      "/vault/privacy",
-      "/vault/support",
-      "/start-project",
       "/bookings",
-      "/archive",
       "/portal",
       "/client/:portalToken",
+      "/api/client-portal/:token",
+      "/api/client/portal/:token/documents/:type/:format",
       "/os"
     ]
-  },
-  "appStoreListing": {
-    "appId": "6814101540",
-    "url": "https://apps.apple.com/app/id6814101540",
-    "status": "Verified public US storefront for VAULT - By OTP 1.0, $9.99, minimum iOS26.0. Public product-page requirements corrected to match shipped1.0; TestFlight1.4.0(12) supports iOS18 but is not the public version."
   }
 }

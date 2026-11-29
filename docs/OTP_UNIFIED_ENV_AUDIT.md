@@ -85,7 +85,7 @@ Rules:
 - `OTP_ADMIN_PASSCODE` or `ADMIN_PASSCODE` - preferred server-side sweep login input; the sweep exchanges it for a short-lived in-memory JWT through `/api/auth/login` without printing it.
 - `JWT_SECRET` - canonical admin API verifier secret. Server-side sweep scripts may mint a short-lived in-memory JWT from this value when Vercel masks passcode values during env pull.
 - `OTP_ADMIN_TOKEN` - optional fallback private-check token. It must be a real unexpired JWT signed by the same production `JWT_SECRET`; stale, locally signed, or placeholder values should be treated as invalid.
-- `E2E_TEST_MODE` - optional safe-QA mode flag. Keep unset for read-only production sweeps unless fixture-isolated writes are intentionally enabled.
+- `E2E_TEST_MODE` - optional local test-only flag. It is forced off in Production; do not use the old Production fixture bootstrap or seed synthetic rows in Production.
 - Legacy static authentication bypass is retired; local development requires a signed JWT.
 
 Rules:

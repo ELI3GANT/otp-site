@@ -28,6 +28,29 @@ function gitStatus() {
   }
 }
 
+function releaseFilesSince(baseCommit) {
+  const base = String(baseCommit || '').trim();
+  if (!/^[a-f0-9]{40}$/i.test(base)) {
+    fail('Release manifest requires a full baseProductionCommit SHA.');
+  }
+
+  try {
+    execFileSync('git', ['cat-file', '-e', `${base}^{commit}`], { stdio: 'ignore' });
+    execFileSync('git', ['merge-base', '--is-ancestor', base, 'HEAD'], { stdio: 'ignore' });
+  } catch (_) {
+    fail('Release manifest baseProductionCommit must exist and be an ancestor of the candidate HEAD.', [base]);
+  }
+
+  try {
+    return execFileSync('git', ['diff', '--name-only', '--no-renames', `${base}..HEAD`], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe']
+    }).split(/\r?\n/).filter(Boolean).map((file) => file.replace(/\\/g, '/'));
+  } catch (error) {
+    fail(`Could not compare release candidate to baseProductionCommit: ${error.message}`);
+  }
+}
+
 function statusPath(line) {
   const raw = line.slice(3).trim();
   const renamed = raw.includes(' -> ') ? raw.split(' -> ').pop() : raw;
@@ -138,7 +161,19 @@ if (requireClean && dirtyPaths.length) {
 }
 
 if (manifest) {
-  const missingIncludedFiles = Array.from(manifest.included).filter((file) => !fs.existsSync(path.join(process.cwd(), file)));
+  const committedReleaseFiles = releaseFilesSince(manifest.manifest.baseProductionCommit);
+  const expectedReleaseFiles = new Set([...committedReleaseFiles, ...dirtyPaths]);
+  const missingFromManifest = Array.from(expectedReleaseFiles).filter((file) => !manifest.included.has(file));
+  const staleManifestFiles = Array.from(manifest.included).filter((file) => !expectedReleaseFiles.has(file));
+  if (missingFromManifest.length || staleManifestFiles.length) {
+    fail('Release manifest includedFiles must exactly match committed and working-tree changes since baseProductionCommit.', [
+      ...missingFromManifest.map((file) => `missing: ${file}`),
+      ...staleManifestFiles.map((file) => `stale: ${file}`)
+    ]);
+  }
+  const missingIncludedFiles = Array.from(manifest.included).filter((file) => (
+    !fs.existsSync(path.join(process.cwd(), file)) && !expectedReleaseFiles.has(file)
+  ));
   if (missingIncludedFiles.length) fail('Release manifest references files that do not exist.', missingIncludedFiles);
   const unexpected = dirtyPaths.filter((file) => !manifest.included.has(file));
   if (unexpected.length) fail('Release scope has dirty files outside the manifest.', unexpected);

@@ -17,9 +17,6 @@ permissions:
 
 env:
   LIVE_API_URL: https://www.onlytrueperspective.tech
-  E2E_TEST_MODE: "true"
-  E2E_TEST_CLIENT_EMAIL: test@onlytrueperspective.tech
-  E2E_TEST_PORTAL_TOKEN: test-safe-portal-token
 
 jobs:
   gate:
@@ -68,7 +65,7 @@ jobs:
       - name: Run public production sweep
         env:
           OTP_SWEEP_HTTP_ONLY: "1"
-          OTP_SWEEP_DEFER: songwars,songwars-poster,home,bookings,booking-alias,book-alias,bookings-html,bookings-css,bookings-js,archive,archive-css,archive-js,public-navigation-js,public-system-css,private-client-page,private-client-css-v2,private-client-js-v2,client-portal-utils,client-portal-v2-model,client-portal-v2-renderer,client-document-view,client-document-pdf-preview,client-document-pdf-download,vault-product,vault-privacy,vault-support,vault-css,vault-js,vault-capture-app-icon,vault-capture-studio,vault-capture-player,vault-capture-library,vault-capture-signal,vault-capture-artist-setup,vault-capture-onboarding
+          OTP_SWEEP_DEFER: songwars,songwars-poster,home,bookings,booking-alias,book-alias,bookings-html,bookings-css,bookings-js,archive,archive-css,archive-js,public-navigation-js,public-system-css,private-client-page,private-client-css-v2,private-client-js-v2,client-portal-utils,client-portal-v2-model,client-portal-v2-renderer,synthetic-portal-data-denied,synthetic-document-view-denied,synthetic-document-pdf-preview-denied,synthetic-document-pdf-download-denied,vault-product,vault-privacy,vault-support,vault-css,vault-js,vault-capture-app-icon,vault-capture-studio,vault-capture-player,vault-capture-library,vault-capture-signal,vault-capture-artist-setup,vault-capture-onboarding
         run: npm run prod:full-sweep
 
       - name: Require authenticated sweep credentials
@@ -85,7 +82,7 @@ jobs:
       - name: Run authenticated production sweep
         env:
           OTP_SWEEP_HTTP_ONLY: "1"
-          OTP_SWEEP_DEFER: songwars,songwars-poster,home,bookings,booking-alias,book-alias,bookings-html,bookings-css,bookings-js,archive,archive-css,archive-js,public-navigation-js,public-system-css,private-client-page,private-client-css-v2,private-client-js-v2,client-portal-utils,client-portal-v2-model,client-portal-v2-renderer,client-document-view,client-document-pdf-preview,client-document-pdf-download,vault-product,vault-privacy,vault-support,vault-css,vault-js,vault-capture-app-icon,vault-capture-studio,vault-capture-player,vault-capture-library,vault-capture-signal,vault-capture-artist-setup,vault-capture-onboarding
+          OTP_SWEEP_DEFER: songwars,songwars-poster,home,bookings,booking-alias,book-alias,bookings-html,bookings-css,bookings-js,archive,archive-css,archive-js,public-navigation-js,public-system-css,private-client-page,private-client-css-v2,private-client-js-v2,client-portal-utils,client-portal-v2-model,client-portal-v2-renderer,synthetic-portal-data-denied,synthetic-document-view-denied,synthetic-document-pdf-preview-denied,synthetic-document-pdf-download-denied,vault-product,vault-privacy,vault-support,vault-css,vault-js,vault-capture-app-icon,vault-capture-studio,vault-capture-player,vault-capture-library,vault-capture-signal,vault-capture-artist-setup,vault-capture-onboarding
           OTP_ADMIN_PASSCODE: ${{ secrets.OTP_ADMIN_PASSCODE }}
           ADMIN_PASSCODE: ${{ secrets.ADMIN_PASSCODE }}
           OTP_ADMIN_TOKEN: ${{ secrets.OTP_ADMIN_TOKEN }}
