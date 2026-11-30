@@ -1,5 +1,5 @@
 /* eslint-disable no-console */
-const { vercelProtectedRequest } = require('./vercel_protected_request');
+const protectedRequest = require('./vercel_protected_request');
 
 function short(text, n = 240) {
   return String(text || '').replace(/\s+/g, ' ').trim().slice(0, n);
@@ -172,10 +172,15 @@ function normalizePath(baseUrl, routePath) {
   return new URL(routePath, baseUrl).toString();
 }
 
+function cliResponse(result) {
+  const status = Number(result.status || 0);
+  return { status, ok: status >= 200 && status < 300, headers: result.headers };
+}
+
 async function fetchText(url, init = {}) {
   if (envFlagEnabled(process.env.OTP_VERCEL_CLI_PROTECTED_REQUESTS)) {
-    const result = vercelProtectedRequest(url, init);
-    return { response: { status: result.status, headers: result.headers }, text: result.text };
+    const result = protectedRequest.vercelProtectedRequest(url, init);
+    return { response: cliResponse(result), text: result.text };
   }
   const headers = { ...(init.headers || {}) };
   const protectionBypass = process.env.OTP_OS_VERCEL_BYPASS_SECRET;
@@ -187,8 +192,8 @@ async function fetchText(url, init = {}) {
 
 async function fetchBinary(url, init = {}) {
   if (envFlagEnabled(process.env.OTP_VERCEL_CLI_PROTECTED_REQUESTS)) {
-    const result = vercelProtectedRequest(url, init, { binary: true });
-    return { response: { status: result.status, headers: result.headers }, bytes: result.bytes };
+    const result = protectedRequest.vercelProtectedRequest(url, init, { binary: true });
+    return { response: cliResponse(result), bytes: result.bytes };
   }
   const headers = { ...(init.headers || {}) };
   const protectionBypass = process.env.OTP_OS_VERCEL_BYPASS_SECRET;
@@ -571,7 +576,8 @@ async function runSweep({
         response,
         text,
         required: true,
-        markers: target.markers || []
+        markers: target.markers || [],
+        expectedStatus: target.expectedStatus || 200
       });
       if (target.kind === 'json' && check.ok) {
         try {

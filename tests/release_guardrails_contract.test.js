@@ -52,6 +52,9 @@ assert.ok(qaSweep.includes('QA_PREVIEW_URL') && qaSweep.includes('OTP_SWEEP_REQU
 assert.ok(qaSweep.includes('/api/qa/readiness') && qaSweep.includes("readiness.environment === 'preview'"), 'QA sweep checks protected Preview readiness before requests');
 assert.ok(qaSweep.includes("backend.supabaseProjectRef === 'tybgpykqaqaeoghdvpet'") && qaSweep.includes("backend.stripeMode === 'test'"), 'QA sweep fails closed unless the backend is the approved Supabase and Stripe Sandbox');
 assert.ok(qaSweep.includes("backend.databaseReadOnlyCheck === 'passed'"), 'QA sweep requires the read-only database probe before authenticated requests');
+assert.ok(qaSweep.indexOf("OTP_SWEEP_QA_DIRECT_DB_DISABLED = '1'") > qaSweep.indexOf('if (!safe)'), 'QA direct-DB fail-closed expectation is enabled only after readiness passes');
+assert.ok(fullSweep.includes('qaDirectDbDisabled') && fullSweep.includes("hostname === QA_PREVIEW_HOST") && fullSweep.includes("'Database Admin Interface Offline'"), 'direct-DB 503 expectation is bound to the QA host and exact fail-closed message');
+assert.ok(!productionWorkflow.includes('OTP_SWEEP_QA_DIRECT_DB_DISABLED'), 'Production workflow never relaxes direct-DB admin expectations');
 assert.ok(liveAnalyticsTest.includes('otp-site-git-feature-nexus-only-true-perspective.vercel.app'), 'analytics live test enforces the permanent QA host');
 assert.ok(!liveAnalyticsTest.includes('definitely-nonexistent-slug'), 'analytics live test never sends a valid-format view POST');
 assert.ok(securityPerfAudit.includes('vercelProtectedRequest(url)') && securityPerfAudit.includes('if (protectedQa)'), 'QA health/performance check authenticates through Vercel and fails on protected-target errors');

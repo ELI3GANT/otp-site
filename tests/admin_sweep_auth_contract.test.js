@@ -115,6 +115,27 @@ function publicAndAdminFetch({ loginStatus = 200, token = 'header.payload.signat
     assert.equal(requiredAuthSweep.ok, false);
     assert.match(requiredAuthSweep.errors.join(' '), /Authenticated sweep is required/);
 
+    const protectedRequest = require('../scripts/vercel_protected_request');
+    const originalProtectedRequest = protectedRequest.vercelProtectedRequest;
+    const originalCliFlag = process.env.OTP_VERCEL_CLI_PROTECTED_REQUESTS;
+    try {
+      process.env.OTP_VERCEL_CLI_PROTECTED_REQUESTS = '1';
+      process.env.OTP_SWEEP_ADMIN_PASSCODE = 'unit-test-passcode';
+      protectedRequest.vercelProtectedRequest = (url, init = {}) => {
+        assert.equal(new URL(String(url)).pathname, '/api/auth/login');
+        assert.equal(JSON.parse(String(init.body)).passcode, 'unit-test-passcode');
+        const text = JSON.stringify({ success: true, token: 'header.payload.signature' });
+        return { status: 200, headers: new Headers({ 'content-type': 'application/json' }), text, bytes: Buffer.from(text) };
+      };
+      const cliLogin = await resolveAdminToken('https://otp-site-git-feature-nexus-only-true-perspective.vercel.app');
+      assert.equal(cliLogin.token, 'header.payload.signature', 'protected CLI login with HTTP 200 must yield the admin token');
+    } finally {
+      protectedRequest.vercelProtectedRequest = originalProtectedRequest;
+      if (originalCliFlag === undefined) delete process.env.OTP_VERCEL_CLI_PROTECTED_REQUESTS;
+      else process.env.OTP_VERCEL_CLI_PROTECTED_REQUESTS = originalCliFlag;
+      delete process.env.OTP_SWEEP_ADMIN_PASSCODE;
+    }
+
     clearSweepAuthEnv();
     process.env.OTP_SWEEP_ADMIN_PASSCODE = 'unit-test-passcode';
     global.fetch = publicAndAdminFetch({ loginStatus: 401 });

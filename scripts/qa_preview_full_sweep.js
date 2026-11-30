@@ -58,6 +58,7 @@ async function main() {
     return;
   }
 
+  process.env.OTP_SWEEP_QA_DIRECT_DB_DISABLED = '1';
   console.log('Protected QA readiness passed; starting authenticated read-only Preview sweep.');
   require('./prod_full_sweep');
 }

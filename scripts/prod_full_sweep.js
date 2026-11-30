@@ -95,13 +95,29 @@ const adminTargets = [
   { name: 'schema-migration', path: '/api/schema-migration', kind: 'text', markers: ['CREATE TABLE', 'ALTER TABLE'] }
 ];
 
+// Isolated QA disables the legacy direct-Supabase writer, so these routes must fail closed there.
+// Only honoured against the protected QA Preview; Production sweeps always require HTTP 200.
+const QA_PREVIEW_HOST = 'otp-site-git-feature-nexus-only-true-perspective.vercel.app';
+const DIRECT_DB_ADMIN_TARGETS = new Set(['admin-knowledge-meta', 'admin-knowledge-files', 'admin-docs-templates-status']);
+const qaDirectDbDisabled = process.env.OTP_SWEEP_QA_DIRECT_DB_DISABLED === '1'
+  && (() => { try { return new URL(BASE_URL).hostname === QA_PREVIEW_HOST; } catch (_) { return false; } })();
+const effectiveAdminTargets = qaDirectDbDisabled
+  ? adminTargets.map((target) => (DIRECT_DB_ADMIN_TARGETS.has(target.name)
+    ? {
+      ...target,
+      expectedStatus: 503,
+      shape: (payload) => Boolean(payload && payload.success === false && payload.message === 'Database Admin Interface Offline')
+    }
+    : target))
+  : adminTargets;
+
 async function main() {
   const { active, deferred } = partitionPublicTargets(publicTargets);
   const sweep = await runSweep({
     baseUrl: BASE_URL,
     schema: 'otp-prod-full-sweep-v2',
     publicTargets: active,
-    adminTargets,
+    adminTargets: effectiveAdminTargets,
     browserSmoke: process.env.OTP_SWEEP_HTTP_ONLY !== '1',
     token: TOKEN
   });
