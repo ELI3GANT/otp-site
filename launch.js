@@ -1157,7 +1157,7 @@
       } else if (statusKey === 'paid' || statusKey === 'deposit_paid') {
         const wsLink = document.createElement('a');
         wsLink.className = 'public-button';
-        wsLink.href = 'https://otp-os.vercel.app/workspace';
+        wsLink.href = '/os/workspace';
         wsLink.textContent = 'Enter Client HQ ↗';
         actions.append(wsLink);
       }
