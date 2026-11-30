@@ -122,7 +122,9 @@ html[data-theme="light"] .otp-genesis-intro .genesis-scroll-cue {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 8px 2px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 12px 8px;
   background: transparent;
   border: 0;
   cursor: pointer;
@@ -158,7 +160,8 @@ html[data-theme="light"] .otp-genesis-intro .genesis-scroll-cue {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 10px;
+  min-height: 44px;
+  padding: 12px 14px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(6, 5, 12, 0.42);
@@ -185,7 +188,8 @@ html[data-theme="light"] .otp-genesis-intro .genesis-scroll-cue {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 10px 4px;
+  min-height: 44px;
+  padding: 12px 4px;
   color: rgba(244, 241, 248, 0.82);
   font: 500 0.72rem/1 var(--font-mono);
   letter-spacing: 0.08em;
@@ -316,8 +320,16 @@ html[data-theme="light"] .genesis-rail {
     width: 20px;
   }
   .genesis-control-btn {
-    padding: 6px 10px;
+    min-height: 44px;
+    padding: 12px 12px;
     font-size: 0.6rem;
+  }
+  .genesis-chapter-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .genesis-quiet-link {
+    min-height: 44px;
   }
   .genesis-rail {
     display: none;
