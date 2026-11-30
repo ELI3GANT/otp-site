@@ -84,6 +84,10 @@
     {
       "command": "npm run qa:preview:sweep",
       "status": "passed; 2026-11-30 against exact 4ab35fd deployment dpl_Gmxr8ZdmLHRcDDwkXwfBCif9Uk5W after readiness confirmed Preview, QA Supabase tybgpykqaqaeoghdvpet, Stripe test and read-only DB: ok=true, 62/62 public and 5/5 admin checks using the QA-only feature/nexus sandbox admin credential. Legacy direct-Supabase admin routes asserted fail-closed (503, Database Admin Interface Offline). Browser smoke omitted by the HTTP-only QA sweep. Evidence: /Users/eli/OTP/release-artifacts/DIAMOND_FINAL_20261129/site-4ab35fd/qa-preview-sweep-4ab35fd.log (SHA-256 8f76b47b4b0700eef7175234c9d67f8442cec2adcbf12ae3cffc74bc954febc3)."
+    },
+    {
+      "command": "node tests/release_guardrails_contract.test.js (release pipeline fetch-depth fix)",
+      "status": "passed; 2026-11-30: Production workflow checkout now fetches full history in both jobs (the shallow checkout made the baseProductionCommit ancestry gate fail closed in run 46381739105, before any deploy). CI-only change; server and runtime files identical to tested 4ab35fd. npm test 60/0 and security scan 465 files re-run on this change."
     }
   ],
   "browserQa": {

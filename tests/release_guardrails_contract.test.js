@@ -86,6 +86,7 @@ assert.ok(!ciWorkflow.includes('npm run prod:terminal-sweep'), 'source-only CI d
 assert.ok(!ciWorkflow.includes('LIVE_API_URL: https://www.onlytrueperspective.tech'), 'source-only CI has no live production target');
 assert.ok(productionWorkflow.includes('confirm_clean_release') && productionWorkflow.includes('CLEAN_RELEASE'), 'production workflow requires explicit clean-release confirmation');
 assert.ok(productionWorkflow.includes('refs/heads/main'), 'production release dispatch is limited to main');
+assert.strictEqual((productionWorkflow.match(/fetch-depth: 0/g) || []).length, 2, 'both release jobs fetch full history so the manifest base commit ancestry check can run');
 assert.ok(productionWorkflow.includes('OTP_QA_SWEEP_ADMIN_PASSCODE'), 'authenticated QA sweep consumes a dedicated QA secret');
 assert.ok(productionWorkflow.includes('npm run release:gate'), 'production workflow blocks deploy behind release gate');
 assert.ok(productionWorkflow.includes('Require authenticated sweep credentials'), 'production workflow requires authenticated sweep credentials');
