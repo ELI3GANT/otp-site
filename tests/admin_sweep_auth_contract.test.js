@@ -19,6 +19,7 @@ const ORIGINAL_ENV = {
   OTP_ADMIN_PASSCODE: process.env.OTP_ADMIN_PASSCODE,
   ADMIN_PASSCODE: process.env.ADMIN_PASSCODE,
   OTP_SITE_ADMIN_PASSCODE: process.env.OTP_SITE_ADMIN_PASSCODE,
+  OTP_SWEEP_REQUIRE_ADMIN: process.env.OTP_SWEEP_REQUIRE_ADMIN,
   JWT_SECRET: process.env.JWT_SECRET,
 };
 const originalFetch = global.fetch;
@@ -102,6 +103,17 @@ function publicAndAdminFetch({ loginStatus = 200, token = 'header.payload.signat
     assert.equal(missingCredsSweep.adminAuth.attempted, false);
     assert.deepEqual(missingCredsSweep.skipped, ['admin-qa-sweep']);
     assert.match(missingCredsSweep.warnings.join(' '), /OTP_SWEEP_ADMIN_PASSCODE|skipping admin-authenticated/i);
+
+    process.env.OTP_SWEEP_REQUIRE_ADMIN = '1';
+    const requiredAuthSweep = await runSweep({
+      baseUrl: 'https://otp-site-git-feature-nexus-only-true-perspective.vercel.app',
+      schema: 'unit-sweep',
+      publicTargets: [{ name: 'public', path: '/public-ok', kind: 'html', markers: ['public marker'] }],
+      adminTargets: [{ name: 'admin-qa-sweep', path: '/api/admin/qa/sweep', kind: 'json' }],
+      browserSmoke: false,
+    });
+    assert.equal(requiredAuthSweep.ok, false);
+    assert.match(requiredAuthSweep.errors.join(' '), /Authenticated sweep is required/);
 
     clearSweepAuthEnv();
     process.env.OTP_SWEEP_ADMIN_PASSCODE = 'unit-test-passcode';

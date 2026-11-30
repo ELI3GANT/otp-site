@@ -11,7 +11,7 @@
     "watch:push": "node scripts/watch_push.js",
     "master_test": "node tests/master_runner.js",
     "master_test:live": "node tests/master_runner.js --live-api-url=https://otp-site.vercel.app",
-    "master_test:ci": "node tests/master_runner.js --live-api-url=https://www.onlytrueperspective.tech",
+    "master_test:ci": "node tests/master_runner.js --live-api-url=https://otp-site-git-feature-nexus-only-true-perspective.vercel.app",
     "build:speed-insights": "npx --yes esbuild@0.24.2 speed-insights-entry.mjs --bundle --platform=browser --format=esm --outfile=speed-insights-bundle.js --define:process.env.NODE_ENV=\\\"production\\\"",
     "test": "node tests/master_runner.js",
     "test:oracle": "node tests/oracle_terminal_contract.test.js && node tests/oracle_master.test.js",
@@ -26,6 +26,7 @@
     "release:scope": "node scripts/verify_release_scope.js --manifest=release-manifest.json",
     "release:gate": "node scripts/verify_release_scope.js --manifest=release-manifest.json --deploy",
     "qa:preview:preflight": "node scripts/qa-preview-preflight.mjs feature/nexus",
+    "qa:preview:sweep": "node scripts/qa_preview_full_sweep.js",
     "vercel:ignore-build": "node scripts/vercel_ignore_build_step.js"
   },
   "keywords": [

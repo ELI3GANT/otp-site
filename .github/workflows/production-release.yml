@@ -16,7 +16,7 @@ permissions:
   contents: read
 
 env:
-  LIVE_API_URL: https://www.onlytrueperspective.tech
+  LIVE_API_URL: https://otp-site-git-feature-nexus-only-true-perspective.vercel.app
 
 jobs:
   gate:
@@ -30,6 +30,13 @@ jobs:
         run: |
           if [ "${{ github.event.inputs.confirm_clean_release }}" != "CLEAN_RELEASE" ]; then
             echo "Production release blocked: confirm_clean_release must be CLEAN_RELEASE."
+            exit 1
+          fi
+
+      - name: Require the protected main release branch
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "Production release blocked: dispatch this workflow from main only."
             exit 1
           fi
 
@@ -57,7 +64,19 @@ jobs:
         run: npm run build:speed-insights
 
       - name: Run live master CI checks
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
         run: npm run master_test:ci
+
+      - name: Run authenticated isolated QA Preview sweep
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          OTP_SWEEP_ADMIN_PASSCODE: ${{ secrets.OTP_QA_SWEEP_ADMIN_PASSCODE }}
+        run: npm run qa:preview:sweep
 
       - name: Install Playwright Browsers
         run: npx playwright install chromium --with-deps

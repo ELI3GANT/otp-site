@@ -106,6 +106,13 @@ async function main() {
     token: TOKEN
   });
 
+  if (process.env.OTP_SWEEP_REQUIRE_ADMIN === '1' && !sweep.adminAuth.configured) {
+    sweep.ok = false;
+    if (!sweep.errors.includes('Authenticated sweep is required but no QA admin credential was available.')) {
+      sweep.errors.push('Authenticated sweep is required but no QA admin credential was available.');
+    }
+  }
+
   if (process.env.OTP_SWEEP_HTTP_ONLY === '1') {
     sweep.skipped.push('terminal-browser-smoke');
     sweep.warnings.push('HTTP-only sweep: authenticated browser smoke intentionally omitted.');

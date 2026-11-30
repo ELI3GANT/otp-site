@@ -12,14 +12,19 @@
     "scripts/prod_bootstrap_qa.js",
     "scripts/prod_full_sweep.js",
     "scripts/prod_sweep_v2_runner.js",
+    "scripts/qa_preview_full_sweep.js",
+    "scripts/vercel_protected_request.js",
     "scripts/verify_release_scope.js",
     "server.js",
+    "tests/admin_sweep_auth_contract.test.js",
     "tests/api_surface_security_contract.test.js",
     "tests/client_portal_render.test.js",
+    "tests/live_analytics_slug.test.js",
     "tests/master_runner.js",
     "tests/portal_route_contract.test.js",
     "tests/release_guardrails_contract.test.js",
-    "tests/release_scope_validation.test.js"
+    "tests/release_scope_validation.test.js",
+    "tests/security_perf_audit.js"
   ],
   "excludedDirtyFiles": [],
   "generatedArtifactsExcluded": [
@@ -50,31 +55,35 @@
     },
     {
       "command": "npm test",
-      "status": "passed; 60 checks and 0 failures. The live API audit was skipped because the isolated local API was offline; a read-only local public sweep was run separately."
+      "status": "passed; 2026-11-30 working tree: 60 checks, 0 failures (test-report.xml). Local live API audit skipped; protected QA live checks recorded under master_test:ci."
     },
     {
       "command": "npm run security:scan",
-      "status": "passed; local secret scan across 462 tracked files."
+      "status": "passed; 2026-11-30 secret scan across 463 files."
     },
     {
       "command": "npm run build:speed-insights",
-      "status": "passed; esbuild completed successfully."
+      "status": "passed; 2026-11-30 esbuild completed; only the generated absolute-path comment changed and was restored."
     },
     {
       "command": "npm run master_test:ci",
-      "status": "not run in this QA-only pass; this command targets the live Production API and is reserved for a separately approved release."
+      "status": "passed; 2026-11-30: 60 checks, 0 failures against the protected feature/nexus QA Preview (https://otp-site-git-feature-nexus-only-true-perspective.vercel.app) through authenticated Vercel CLI requests. The analytics probe sends only one malformed-slug POST, rejected with HTTP 400 before any writer; the protected health check fails closed on non-2xx. No Production host was contacted. server.js is unchanged from the deployed df878e5 runtime."
     },
     {
       "command": "OTP_SWEEP_BASE_URL=http://127.0.0.1:4179 OTP_SWEEP_HTTP_ONLY=1 npm run prod:full-sweep",
       "status": "passed; read-only loopback public sweep returned ok=true, including synthetic portal and document denial checks. Admin-authenticated checks were skipped because no test admin credential was loaded."
     },
     {
-      "command": "git diff --check; node --check server.js; node --check scripts/verify_release_scope.js",
-      "status": "passed; syntax and whitespace checks completed"
+      "command": "git diff --check; node --check scripts/qa_preview_full_sweep.js scripts/vercel_protected_request.js scripts/prod_sweep_v2_runner.js",
+      "status": "passed; 2026-11-30 whitespace and syntax checks completed"
     },
     {
       "command": "env OTP_PRIMARY_CHECKOUT=/tmp/otp-site-diamond-primary npm run release:scope",
       "status": "passed; exact changed-file set matches baseProductionCommit through the current working tree. This is the non-deploy scope check, not the Production release gate."
+    },
+    {
+      "command": "npm run qa:preview:sweep",
+      "status": "pending; requires the feature/nexus Preview QA admin credential, which is not available in any approved local store. The script refuses to run unless protected readiness confirms Preview, QA Supabase tybgpykqaqaeoghdvpet, Stripe test and a read-only database probe."
     }
   ],
   "browserQa": {
@@ -83,11 +92,11 @@
   },
   "authenticatedSweep": {
     "status": "pending",
-    "summary": "Requires the protected QA Preview and sanitized QA readiness evidence."
+    "summary": "Run npm run qa:preview:sweep with the QA-only admin credential against the protected feature/nexus Preview after readiness passes. Never use the Production admin credential."
   },
   "deploymentTarget": {
     "project": "otp-site",
-    "previewUrl": "pending protected feature/nexus Preview deployment; exact URL is recorded in OTP_DIAMOND_FINAL_REPORT.md",
+    "previewUrl": "https://otp-site-git-feature-nexus-only-true-perspective.vercel.app (protected feature/nexus alias; exact deployment ID recorded in OTP_FINAL_IGNITION_REPORT.md)",
     "aliases": [
       "https://www.onlytrueperspective.tech",
       "https://onlytrueperspective.tech"

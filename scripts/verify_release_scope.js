@@ -75,7 +75,7 @@ function requirePassedReleaseEvidence(manifest) {
     'npm run security:scan',
     'npm run build:speed-insights',
     'npm run master_test:ci',
-    'npm run prod:full-sweep',
+    'npm run qa:preview:sweep',
     'git diff --check',
     'node --check'
   ];

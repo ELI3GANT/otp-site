@@ -1,4 +1,5 @@
 /* eslint-disable no-console */
+const { vercelProtectedRequest } = require('./vercel_protected_request');
 
 function short(text, n = 240) {
   return String(text || '').replace(/\s+/g, ' ').trim().slice(0, n);
@@ -172,13 +173,27 @@ function normalizePath(baseUrl, routePath) {
 }
 
 async function fetchText(url, init = {}) {
-  const response = await fetch(url, { redirect: 'manual', ...init });
+  if (envFlagEnabled(process.env.OTP_VERCEL_CLI_PROTECTED_REQUESTS)) {
+    const result = vercelProtectedRequest(url, init);
+    return { response: { status: result.status, headers: result.headers }, text: result.text };
+  }
+  const headers = { ...(init.headers || {}) };
+  const protectionBypass = process.env.OTP_OS_VERCEL_BYPASS_SECRET;
+  if (protectionBypass) headers['x-vercel-protection-bypass'] = protectionBypass;
+  const response = await fetch(url, { redirect: 'manual', ...init, headers });
   const text = await response.text().catch(() => '');
   return { response, text };
 }
 
 async function fetchBinary(url, init = {}) {
-  const response = await fetch(url, { redirect: 'manual', ...init });
+  if (envFlagEnabled(process.env.OTP_VERCEL_CLI_PROTECTED_REQUESTS)) {
+    const result = vercelProtectedRequest(url, init, { binary: true });
+    return { response: { status: result.status, headers: result.headers }, bytes: result.bytes };
+  }
+  const headers = { ...(init.headers || {}) };
+  const protectionBypass = process.env.OTP_OS_VERCEL_BYPASS_SECRET;
+  if (protectionBypass) headers['x-vercel-protection-bypass'] = protectionBypass;
+  const response = await fetch(url, { redirect: 'manual', ...init, headers });
   const bytes = Buffer.from(await response.arrayBuffer().catch(() => new ArrayBuffer(0)));
   return { response, bytes };
 }
@@ -531,6 +546,10 @@ async function runSweep({
       result.errors.push(adminAuth.error || 'Admin sweep authentication failed.');
     } else {
       result.warnings.push(adminAuth.warning || 'No admin sweep credentials provided; skipping admin-authenticated checks.');
+      if (envFlagEnabled(process.env.OTP_SWEEP_REQUIRE_ADMIN)) {
+        result.ok = false;
+        result.errors.push('Authenticated sweep is required but no QA admin credential was available.');
+      }
     }
     result.skipped.push(...adminTargets.map((target) => target.name));
     if (browserSmoke) result.skipped.push('terminal-browser-smoke');

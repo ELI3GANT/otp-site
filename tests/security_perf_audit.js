@@ -1,5 +1,8 @@
 
 const fetch = (...args) => import('node-fetch').then(({default: fetch}) => fetch(...args));
+const { vercelProtectedRequest } = require('../scripts/vercel_protected_request');
+
+const QA_PREVIEW_HOST = 'otp-site-git-feature-nexus-only-true-perspective.vercel.app';
 
 async function runSecurityPerfAudit() {
     console.log('🛡️ STARTING SECURITY & PERFORMANCE AUDIT...');
@@ -12,16 +15,31 @@ async function runSecurityPerfAudit() {
     const url = liveApi
         ? `${liveApi}/api/health`
         : `http://127.0.0.1:${PORT}/api/health`;
+    let protectedQa = false;
+    if (liveApi) {
+        try {
+            protectedQa = new URL(liveApi).hostname === QA_PREVIEW_HOST;
+        } catch (_) {}
+    }
 
     console.log(`📡 Target: ${url}`);
 
     try {
         const start = Date.now();
-        const res = await fetch(url);
+        const res = protectedQa
+            ? vercelProtectedRequest(url)
+            : await fetch(url);
         const latency = Date.now() - start;
+        const status = Number(res.status || 0);
+        const ok = typeof res.ok === 'boolean' ? res.ok : status >= 200 && status < 300;
 
-        if (!res.ok) {
-            console.warn(`⚠️ HTTP ${res.status} — body not JSON health check?`);
+        if (!ok) {
+            const message = `HTTP ${status} — health check failed`;
+            if (protectedQa) {
+                console.error(`❌ Protected QA health check failed: ${message}`);
+                process.exit(1);
+            }
+            console.warn(`⚠️ ${message}`);
         }
 
         console.log(`
