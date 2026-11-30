@@ -88,6 +88,10 @@
     {
       "command": "node tests/release_guardrails_contract.test.js (release pipeline fetch-depth fix)",
       "status": "passed; 2026-11-30: Production workflow checkout now fetches full history in both jobs (the shallow checkout made the baseProductionCommit ancestry gate fail closed in run 46381739105, before any deploy). CI-only change; server and runtime files identical to tested 4ab35fd. npm test 60/0 and security scan 465 files re-run on this change."
+    },
+    {
+      "command": "npm test without LIVE_API_URL (release pipeline live-target fix)",
+      "status": "passed; 2026-11-30: removed the workflow-level LIVE_API_URL so the offline unit step no longer issues unauthenticated protected requests (run 46382153959 failed closed there, before any deploy). 60 checks, 0 failures; read-only public Production sweep rehearsal 26/26. CI-only change; runtime files identical to tested 4ab35fd."
     }
   ],
   "browserQa": {

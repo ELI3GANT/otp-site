@@ -15,9 +15,6 @@ concurrency:
 permissions:
   contents: read
 
-env:
-  LIVE_API_URL: https://otp-site-git-feature-nexus-only-true-perspective.vercel.app
-
 jobs:
   gate:
     name: Clean Scoped Release Gate
