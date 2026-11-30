@@ -2486,7 +2486,10 @@ function rewriteOtpOsHtml(html) {
             || /^(?:app|client|bookings|document-renderer|pricing-config|client-portal-utils)\.js$/i.test(pathPart)
             || /^(?:styles|client|bookings)\.css$/i.test(pathPart)
             || /^(?:manifest\.json|site\.webmanifest|icon\.svg|favicon\.png|favicon\.ico|apple-touch-icon\.png)$/i.test(pathPart)
-            || /\.(?:css|js|json|svg|png|jpg|jpeg|gif|ico|webmanifest)$/i.test(pathPart);
+            || /\.(?:css|js|json|svg|png|jpg|jpeg|gif|ico|webmanifest)$/i.test(pathPart)
+            // Keep Founder HQ / BLACK CARD / Client HQ navigations on the /os proxy.
+            // Without this, bare /founder and /black-card hit the public Site 404/shell.
+            || /^(?:founder|nexus|black-card|workspace|client-hq)(?:\/|$)/i.test(pathPart);
 
         return shouldPrefix ? `${attr}="/os/${cleanTarget}"` : match;
     });
