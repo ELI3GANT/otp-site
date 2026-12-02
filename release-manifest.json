@@ -1,11 +1,18 @@
 {
-  "releaseName": "signal-new-era-2026-12-02",
-  "baseProductionCommit": "c4af760ecaeb4d12f4dce7e1bd3c0e0844301709",
+  "releaseName": "operation-ignition-conversion-2026-12-02",
+  "baseProductionCommit": "c02bd6e2b9eef3e5b07859c326b9597c23dd31f8",
   "includedFiles": [
+    "bookings.html",
+    "bookings.js",
+    "index.html",
+    "launch-context.js",
+    "launch.html",
+    "launch.js",
     "release-manifest.json",
-    "signal-config.js",
-    "signal.html",
-    "tests/signal_contract.test.js"
+    "scripts/prod_full_sweep.js",
+    "tests/booking_conversion_flow.test.js",
+    "tests/bookings_contract.test.js",
+    "tests/launch_storefront_contract.test.js"
   ],
   "excludedDirtyFiles": [],
   "generatedArtifactsExcluded": [
@@ -20,40 +27,40 @@
   "testsRun": [
     {
       "command": "npm run contracts:verify",
-      "status": "passed (offline contract verification)"
+      "status": "pending"
     },
     {
       "command": "npm test",
-      "status": "passed (PR CI 46958947480 and merged CI 46959302619)"
+      "status": "pending"
     },
     {
       "command": "npm run security:scan",
-      "status": "passed (offline scan and merged CI)"
+      "status": "pending"
     },
     {
       "command": "npm run build:speed-insights",
-      "status": "passed (merged CI 46959302619)"
+      "status": "pending"
     },
     {
       "command": "npm run master_test:ci",
-      "status": "passed (protected Preview live contracts, job 143742446160)"
+      "status": "pending"
     },
     {
       "command": "npm run qa:preview:sweep",
-      "status": "passed (authenticated read-only Preview sweep, job 143742446160)"
+      "status": "pending"
     },
     {
-      "command": "git diff --check; node --check signal.js; node --check signal-config.js; node tests/signal_contract.test.js",
-      "status": "passed"
+      "command": "git diff --check; node --check bookings.js; node --check launch-context.js; node tests/booking_conversion_flow.test.js; node --check launch.js; node tests/launch_storefront_contract.test.js",
+      "status": "passed (isolated syntax and mocked Booking Conversion Flow plus Launch Storefront Contract; no production writes)"
     }
   ],
   "browserQa": {
-    "status": "passed",
-    "summary": "Local Express and Chromium at 320px, 390px, 1440px: no retired PROTOCOL copy or links, LORE stays first and opens the official SoundCloud URL, preview and both audio formats still serve with HTTP 206."
+    "status": "pending",
+    "summary": "No production forms or payments submitted. Browser QA awaits the approved release process."
   },
   "authenticatedSweep": {
-    "status": "passed",
-    "summary": "GitHub Actions run 46959302619 checked out the exact merged candidate d063c31. Protected Preview live contracts and the authenticated read-only sweep passed, with ok: true. The production workflow reruns the gates."
+    "status": "pending",
+    "summary": "Protected preview readiness and read-only sweep required before production release."
   },
   "deploymentTarget": {
     "project": "otp-site",
@@ -63,9 +70,10 @@
       "https://onlytrueperspective.tech"
     ],
     "verificationRoutes": [
-      "/signal",
-      "/assets/audio/blackbox-signal.m4a",
-      "/assets/audio/blackbox-signal.mp3"
+      "/",
+      "/launch",
+      "/start-project",
+      "/bookings"
     ]
   }
 }

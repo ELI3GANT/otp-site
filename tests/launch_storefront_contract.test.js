@@ -64,6 +64,55 @@ for (const id of ['lc-hero-direct-btn', 'lc-pathway-direct']) {
 assert.match(launchCss, /@media\s*\(min-width:\s*1025px\)[\s\S]*?\.launch-hero \.public-title\s*\{[^}]*font-size:\s*clamp\(3\.2rem,\s*6\.2vw,\s*5\.15rem\)/, 'Desktop Launch hero keeps heading scale compact enough for first-screen checkout visibility');
 assert.match(launchCss, /@media\s*\(min-width:\s*1025px\)[\s\S]*?\.launch-pathway-card\s*\{[^}]*min-height:\s*92px/, 'Desktop Launch pathways use a compact row while preserving all three start options');
 
+// Returning visitors: direct from-$199 homepage links cannot inherit a paid enhancement.
+function returningLaunch(query) {
+  const page = new JSDOM(launchHtml, {
+    url: 'https://www.onlytrueperspective.tech/launch?' + query,
+    runScripts: 'outside-only'
+  });
+  const w = page.window;
+  w.OTP_LAUNCH_CATALOG = catalog;
+  w.fetch = () => { throw new Error('Review must not call live APIs'); };
+  w.eval(read('launch-context.js'));
+  w.OTP_LAUNCH_CONTEXT.save({
+    service_id: 'ecommerce-experience',
+    features: catalog.findService('ecommerce-experience').defaultFeatures,
+    enhancements: ['priority-turnaround'],
+    name: 'Returning Studio',
+    email: 'returning@studio.example'
+  });
+  w.eval(read('launch.js'));
+  return page;
+}
+
+for (const source of ['ascension-v2', 'homepage-hero', 'homepage-cta']) {
+  const page = returningLaunch('service=starter-website&source=' + source);
+  const w = page.window;
+  const doc = w.document;
+  let confirms = 0;
+  w.confirm = () => { confirms += 1; return false; };
+  assert.equal(doc.getElementById('lc-service').value, 'starter-website');
+  assert.equal(doc.getElementById('lc-name').value, 'Returning Studio');
+  assert.equal(doc.getElementById('lc-email').value, 'returning@studio.example');
+  assert.equal(doc.getElementById('lc-checkout-btn').disabled, false);
+  assert.match(doc.getElementById('lc-summary-price').textContent, /\$199/);
+  assert.equal(doc.querySelector('input[value="priority-turnaround"]').checked, false);
+  doc.getElementById('lc-hero-direct-btn').click();
+  const review = doc.getElementById('lc-order-review-modal');
+  assert.ok(review, 'Returning visitor reaches Order Review');
+  assert.equal(confirms, 0, 'No destructive reset confirmation');
+  assert.match(review.textContent, /Approved Amount Due Today\s*\$199(?:\.00)?/);
+  assert.equal(review.querySelector('#lc-review-email').value, 'returning@studio.example');
+  w.close();
+}
+const restored = returningLaunch('source=homepage-services');
+const restoredDocument = restored.window.document;
+assert.equal(restoredDocument.getElementById('lc-service').value, 'ecommerce-experience');
+assert.equal(restoredDocument.querySelector('input[value="priority-turnaround"]').checked, true);
+assert.equal(restoredDocument.getElementById('lc-checkout-btn').disabled, true);
+assert.equal(restoredDocument.getElementById('lc-email').value, 'returning@studio.example');
+restored.window.close();
+
 // Independent card accordion test: expanding one card leaves all 8 others collapsed with accurate aria-expanded
 const t1 = dom.window.document.getElementById('lc-card-toggle-starter-website');
 const t2 = dom.window.document.getElementById('lc-card-toggle-artist-epk');
@@ -168,7 +217,9 @@ assert.ok(bookingsJs.includes("'Request a planning call'"), 'planning call mode 
 assert.ok(launchHtml.includes('launch-context.js'), 'Launch loads shared session context bridge');
 assert.ok(bookingsHtml.includes('id="booking-launch-bridge"'), 'Start a Project / Bookings hosts Launch bridge');
 assert.ok(bookingsHtml.includes('launch-context.js'), 'Bookings loads shared Launch context bridge');
-assert.ok(indexHtml.includes('/launch?source=homepage-hero'), 'Homepage integrates Launch discovery CTA');
+for (const source of ['ascension-v2', 'homepage-hero', 'homepage-cta']) {
+  assert.ok(indexHtml.includes('/launch?source=' + source + '&amp;service=starter-website'), 'Homepage $199 CTA preserves attribution and explicitly selects Starter: ' + source);
+}
 assert.ok(!indexHtml.includes('Configure on Launch ($199+)'), 'Homepage replaces old $199+ copy with customer-facing Launch CTA');
 assert.ok(indexHtml.includes('Build my project — from $199'), 'Homepage exposes plain-language Build my project CTA');
 assert.ok(indexHtml.includes('Help me plan'), 'Homepage exposes complementary Help me plan CTA');

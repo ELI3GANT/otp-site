@@ -29,18 +29,39 @@
     'AI / Automation': 'custom-web-app',
     'Video / Content': 'artist-epk',
     'Same-Day Reel': 'redesign-repair',
-    'Emergency Booking/Client Flow Fix': 'redesign-repair',
-    'website-business-fix': 'redesign-repair',
-    'product-design': 'native-app',
-    'artist-campaign': 'artist-epk',
-    'event-community-rollout': 'artist-epk',
-    'business-systems': 'custom-web-app'
+    'Emergency Booking/Client Flow Fix': 'redesign-repair'
   };
+
+  const BOOKING_LINK_SERVICES = new Map([
+    ['website-business-fix', { booking: 'Website Cleanup', launch: 'redesign-repair' }],
+    ['website-brand-fix', { booking: 'Website Cleanup', launch: 'redesign-repair' }],
+    ['product-design', { booking: 'Custom Build', launch: 'native-app' }],
+    ['artist-campaign', { booking: 'Music / Artist Rollout', launch: 'artist-epk' }],
+    ['event-community-rollout', { booking: 'Event Promo', launch: 'artist-epk' }],
+    ['business-systems', { booking: 'Business System', launch: 'custom-web-app' }],
+    ['same-day-signal', { booking: 'Same-Day Reel', launch: 'business-website' }],
+    ['launch-package', { booking: 'Brand Launch', launch: 'business-website' }]
+  ]);
+
+  function findBookingLinkService(raw) {
+    return BOOKING_LINK_SERVICES.get(String(raw || '').trim().toLowerCase().replace(/_/g, '-'));
+  }
+
+  function resolveBookingLinkService(raw, availableValues) {
+    const alias = findBookingLinkService(raw);
+    const requested = (alias?.booking || String(raw || '').replace(/[_-]/g, ' ')).trim().toLowerCase();
+    if (!requested) return '';
+    const candidates = Array.from(availableValues || []).filter(Boolean);
+    return candidates.find((value) => value.toLowerCase() === requested)
+      || (!alias && candidates.find((value) => value.toLowerCase().includes(requested))) || '';
+  }
 
   function mapBookingServiceToLaunch(raw = '') {
     const val = String(raw || '').trim();
     if (!val) return '';
-    if (BOOKING_TO_LAUNCH_MAP[val]) return BOOKING_TO_LAUNCH_MAP[val];
+    const directLink = findBookingLinkService(val);
+    if (directLink) return directLink.launch;
+    if (Object.hasOwn(BOOKING_TO_LAUNCH_MAP, val)) return BOOKING_TO_LAUNCH_MAP[val];
     const lower = val.toLowerCase();
     if (lower.includes('starter') || lower.includes('199')) return 'starter-website';
     if (lower.includes('artist') || lower.includes('music') || lower.includes('epk')) return 'artist-epk';
@@ -564,6 +585,7 @@
     STORAGE_KEY,
     BOOKING_TOKEN_KEY,
     mapBookingServiceToLaunch,
+    resolveBookingLinkService,
     load,
     save,
     clear,
