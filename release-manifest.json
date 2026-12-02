@@ -1,14 +1,18 @@
 {
-  "releaseName": "starter-checkout-hotfix-2026-12-01",
-  "baseProductionCommit": "55f4a4fcf9ccbf52e360463138b42c18c34788ba",
+  "releaseName": "final-ignition-ascension-v2-launch-2026-12-01",
+  "baseProductionCommit": "589bd66da629709f93a9d0eca396c9752416292a",
   "includedFiles": [
-    ".github/workflows/ci.yml",
+    "genesis-experience.css",
+    "genesis-experience.js",
+    "index.html",
     "launch.html",
     "launch.js",
-    "package-lock.json",
     "release-manifest.json",
-    "tests/e2e/adversarial_qa.js",
-    "tests/launch_storefront_contract.test.js"
+    "src/ascension-v2/audio.js",
+    "src/ascension-v2/chapters.js",
+    "src/ascension-v2/index.js",
+    "src/ascension-v2/shaders.js",
+    "src/ascension-v2/universe.js"
   ],
   "excludedDirtyFiles": [],
   "generatedArtifactsExcluded": [
