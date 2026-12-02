@@ -91,3 +91,41 @@ jobs:
 
       - name: Dependency audit
         run: npm audit --omit=dev --audit-level=low
+
+  protected-preview-qa:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify protected Preview live contracts
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: npm run master_test:ci
+
+      - name: Authenticated read-only Preview sweep
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          OTP_SWEEP_ADMIN_PASSCODE: ${{ secrets.OTP_QA_SWEEP_ADMIN_PASSCODE }}
+        run: npm run qa:preview:sweep
+
+      - name: Verify source syntax and whitespace
+        run: |
+          node --check launch.js
+          node --check tests/e2e/adversarial_qa.js
+          git diff --check 55f4a4fcf9ccbf52e360463138b42c18c34788ba HEAD

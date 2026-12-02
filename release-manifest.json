@@ -7,6 +7,7 @@
     "launch.js",
     "package-lock.json",
     "release-manifest.json",
+    "tests/e2e/adversarial_qa.js",
     "tests/launch_storefront_contract.test.js"
   ],
   "excludedDirtyFiles": [],
@@ -22,23 +23,23 @@
   "testsRun": [
     {
       "command": "npm ci; npm audit --omit=dev --audit-level=low",
-      "status": "pending after patched ws 8.23.0 lockfile update; official registry metadata verified in isolated sandbox"
+      "status": "passed on runtime hotfix 968ba78, GitHub Actions run 46798166169; rerun on new QA evidence candidate pending"
     },
     {
       "command": "npm run contracts:verify",
-      "status": "pending on final candidate; previous checkout-only candidate verified 4 pinned contracts"
+      "status": "passed on runtime hotfix 968ba78, GitHub Actions run 46798166169; rerun on new QA evidence candidate pending"
     },
     {
       "command": "npm test",
-      "status": "pending"
+      "status": "passed on runtime hotfix 968ba78, GitHub Actions run 46798166169; rerun on new QA evidence candidate pending"
     },
     {
       "command": "npm run security:scan",
-      "status": "pending"
+      "status": "passed on runtime hotfix 968ba78, GitHub Actions run 46798166169; rerun on new QA evidence candidate pending"
     },
     {
       "command": "npm run build:speed-insights",
-      "status": "pending"
+      "status": "passed on runtime hotfix 968ba78, GitHub Actions run 46798166169; rerun on new QA evidence candidate pending"
     },
     {
       "command": "npm run master_test:ci",
@@ -51,11 +52,15 @@
     {
       "command": "git diff --check; node --check launch.js",
       "status": "pending"
+    },
+    {
+      "command": "npm run test:e2e",
+      "status": "pending targeted Starter checkout browser regression; prior general 51/51 checks passed"
     }
   ],
   "browserQa": {
     "status": "pending",
-    "summary": "Verify direct Starter review from hero and pathway, email validation, custom scope confirmation, failure recovery and Safari/mobile layout; no production payment."
+    "summary": "Targeted Chromium desktop and mobile viewport checkout tests with mocked payment errors; pending. Real iPhone Safari not tested."
   },
   "authenticatedSweep": {
     "status": "pending",

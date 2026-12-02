@@ -235,6 +235,48 @@ async function runAdversarialQA() {
       report('Mobile menu closes on Escape', !(await menu.evaluate((element) => element.open)));
     }
 
+
+    // 11. Direct Starter checkout: real browser interactions, mock every payment request.
+    {
+      const checkoutContext = await browser.newContext({ serviceWorkers: 'block' });
+      try {
+        const checkoutPage = await checkoutContext.newPage();
+        const launchErrors = [];
+        checkoutPage.on('pageerror', err => launchErrors.push(err.message));
+        let checkoutRequests = 0;
+        await checkoutPage.route('**/api/launch/checkout', async route => {
+          checkoutRequests++;
+          await route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ message: 'QA simulated checkout outage' }) });
+        });
+        for (const viewport of [{width:390,height:844}, {width:1440,height:900}]) {
+          await checkoutPage.setViewportSize(viewport);
+          await checkoutPage.goto(baseUrl + '/launch', {waitUntil:'domcontentloaded'});
+          for (const id of ['lc-hero-direct-btn','lc-pathway-direct']) {
+            const before = checkoutRequests;
+            await checkoutPage.locator('#' + id).click({timeout:10000});
+            const review = checkoutPage.locator('#lc-order-review-modal');
+            await review.waitFor({state:'visible',timeout:10000});
+            const reviewText = await review.innerText();
+            report('Starter review opens from ' + id + ' at ' + viewport.width, reviewText.includes('$199') && reviewText.includes('$0'));
+            const email = review.locator('#lc-review-email');
+            await email.fill('invalid');
+            await review.locator('#lc-review-proceed-btn').click();
+            report('Invalid email blocks checkout at ' + viewport.width, checkoutRequests === before && !(await email.evaluate(el => el.checkValidity())));
+            await email.fill('qa-starter@example.invalid');
+            await review.locator('#lc-review-proceed-btn').click();
+            await review.getByText('QA simulated checkout outage', {exact:true}).waitFor({state:'visible',timeout:10000});
+            report('Checkout failure stays visible and retryable at ' + viewport.width, checkoutRequests === before + 1 && await review.locator('#lc-review-proceed-btn').isEnabled());
+            await review.getByRole('button', {name:'Close order review'}).click();
+            report('Starter review closes at ' + viewport.width, await review.count() === 0);
+          }
+          report('Launch fits viewport ' + viewport.width, await checkoutPage.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
+        }
+        report('Starter flow has no uncaught browser errors', launchErrors.length === 0, launchErrors.join('; '));
+      } finally {
+        await checkoutContext.close();
+      }
+    }
+
   } catch (err) {
     console.error('Fatal error during adversarial QA:', err);
     report('Adversarial QA Suite Run', false, err.message);
