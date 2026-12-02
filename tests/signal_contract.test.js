@@ -1,5 +1,5 @@
 /**
- * LORE SIGNAL contract: route, first-screen identity, audio privacy, responsive
+ * LORE SIGNAL contract: route, released track, audio privacy, responsive
  * behavior, accessible controls, and reduced-motion/background lifecycle.
  */
 const assert = require('assert');
@@ -25,12 +25,12 @@ assert.match(server, /app\.get\('\/signal\.html',\s*\(req,\s*res\)\s*=>\s*res\.r
 assert.ok(vercel.routes.some((route) => route.src === '^/signal\\.html$' && route.status === 308 && route.headers.Location === '/signal'), 'Vercel preserves canonical route redirect');
 assert.ok(sitemap.includes('<loc>https://www.onlytrueperspective.tech/signal</loc>'), 'sitemap contains canonical Signal URL');
 
-assert.match(html, /<title>LORE \/\/ SIGNAL 001 — ELI3GANT<\/title>/, 'page metadata identifies LORE');
+assert.match(html, /<title>LORE OUT NOW \/\/ SIGNAL 001 — ELI3GANT<\/title>/, 'page metadata identifies LORE');
 assert.match(html, /rel="canonical" href="https:\/\/www\.onlytrueperspective\.tech\/signal"/, 'canonical URL remains unchanged');
 assert.match(html, /property="og:image" content="https:\/\/www\.onlytrueperspective\.tech\/assets\/otp-social-preview\.png"/, 'social preview image is configured');
 assert.match(html, /name="twitter:card" content="summary_large_image"/, 'large social card is configured');
-assert.match(html, /signal\.css\?v=20261111-lore-signal-v4/);
-assert.match(html, /signal\.js\?v=20261111-lore-signal-v4/);
+assert.match(html, /signal\.css\?v=20261202-lore-release-v1/);
+assert.match(html, /signal\.js\?v=20261202-lore-release-v1/);
 
 assert.strictEqual(config.teaserDurationSeconds, 24, 'production teaser remains 24 seconds');
 assert.strictEqual(config.audioSources[0].src, '/assets/audio/blackbox-signal.m4a', 'Safari-first M4A is the primary source');
@@ -48,9 +48,9 @@ assert.strictEqual(doc.querySelector('#signal-title').textContent.trim(), 'LORE'
 assert.strictEqual(doc.querySelector('#signal-title').getAttribute('data-text'), 'LORE', 'glitch layer duplicates LORE only');
 assert.ok(doc.querySelector('.signal-identity-row').textContent.includes('ELI3GANT'), 'artist identity is visible in the hero');
 assert.ok(doc.querySelector('.signal-identity-code').textContent.includes('L / 0 / R / 3'), 'hero carries the LORE code signature');
-assert.ok(doc.querySelector('.signal-subline').textContent.includes('ROLLOUT'), 'rollout label is present');
+assert.ok(doc.querySelector('.signal-subline').textContent.includes('OUT NOW'), 'release badge is present');
 assert.strictEqual(doc.querySelector('#signal-play-btn').getAttribute('type'), 'button', 'player control is a button');
-assert.strictEqual(doc.querySelector('#signal-play-btn').getAttribute('aria-label'), 'Play LORE signal', 'play control is labeled accessibly');
+assert.strictEqual(doc.querySelector('#signal-play-btn').getAttribute('aria-label'), 'Play LORE preview', 'play control is labeled accessibly');
 assert.strictEqual(doc.querySelector('#signal-progress-bar').getAttribute('role'), 'slider', 'progress supports keyboard seeking');
 assert.strictEqual(doc.querySelector('#signal-time-display').textContent.trim(), '0:00 / 0:24', 'initial duration display is accurate');
 assert.strictEqual(doc.querySelector('#signal-audio').getAttribute('preload'), 'none', 'full media is not requested before interaction');
@@ -59,7 +59,17 @@ assert.strictEqual(doc.querySelector('#signal-audio').hasAttribute('playsinline'
 assert.ok(!html.includes('<audio controls') && !html.includes('download='), 'audio is not exposed as a downloadable browser control');
 assert.ok(!html.includes('LORE.m4a') && !html.includes('LORE.wav'), 'source master filename is not exposed in public HTML');
 
-assert.ok(doc.querySelectorAll('.release-row').length === 2, 'released tracks use two compact editorial rows');
+assert.ok(doc.querySelectorAll('.release-row').length === 3, 'LORE and both prior releases have compact editorial rows');
+const loreLink = 'https://on.soundcloud.com/6lPmamar0vJAmHiE02';
+const primaryReleaseLink = doc.querySelector('.signal-release-cta');
+assert.strictEqual(primaryReleaseLink.getAttribute('href'), loreLink, 'hero streams the full track from the official artist link');
+assert.strictEqual(primaryReleaseLink.getAttribute('target'), '_blank', 'full track opens without interrupting the Signal preview');
+assert.ok(primaryReleaseLink.getAttribute('rel').includes('noopener'), 'external listening link is isolated');
+assert.ok(primaryReleaseLink.compareDocumentPosition(doc.querySelector('#signal-play-btn')) & dom.window.Node.DOCUMENT_POSITION_FOLLOWING, 'full track CTA comes before the preview');
+assert.strictEqual(doc.querySelector('#release-lore a').getAttribute('href'), loreLink, 'release list links to the full song');
+assert.strictEqual(config.currentReleases[0].url, loreLink, 'release configuration agrees with the public page');
+assert.ok(!/unreleased session|24 SEC INTERCEPT/i.test(html), 'retired teaser copy is absent');
+
 assert.ok(doc.body.textContent.includes('CURRENT TRANSMISSIONS'), 'current release section remains visible');
 assert.ok(doc.body.textContent.includes('NOT EVERYTHING IS MEANT'), 'vault closing section is present');
 assert.ok(doc.querySelector('.signal-timeline [aria-current="step"]'), 'active Signal step is announced');

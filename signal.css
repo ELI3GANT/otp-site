@@ -79,6 +79,9 @@ body[data-playback="playing"] .visualizer-center { transform: translate(-50%, -5
 .signal-play-button:hover { transform: translateY(-1px); background: rgba(21, 34, 28, .94); }
 .signal-play-button:focus-visible, .signal-progress:focus-visible { outline: 2px solid var(--signal-teal); outline-offset: 4px; }
 .signal-play-button:active { transform: scale(.99); }
+.signal-release-cta { width: min(100%, 520px); margin-top: clamp(20px, 4vw, 35px); min-height: 60px; padding: 12px 18px; color: var(--signal-bg); background: var(--signal-acid); text-align: center; text-decoration: none; }
+.signal-release-cta:hover { color: var(--signal-bg); background: #efffa8; }
+.signal-release-cta + .signal-visualizer { height: clamp(44px, 8vw, 80px); margin-block: 8px; }
 .play-beacon { width: 10px; height: 10px; flex: 0 0 auto; border-radius: 50%; background: var(--signal-acid); box-shadow: 0 0 15px rgba(216, 255, 91, .65); }
 .signal-play-button[data-state="playing"] .play-beacon { background: var(--signal-teal); box-shadow: 0 0 15px rgba(104, 217, 187, .6); }
 .play-icon { width: 16px; height: 16px; fill: currentColor; }
@@ -159,7 +162,7 @@ body[data-playback="playing"] .visualizer-center { transform: translate(-50%, -5
   .signal-hero { justify-content: flex-start; min-height: calc(100svh - 72px); padding: clamp(60px, 9svh, 84px) 24px 28px; }
   .signal-title { margin-top: 28px; font-size: clamp(6.05rem, 26vw, 10.8rem); }
   .signal-subline { margin-top: 24px; font-size: 10px; letter-spacing: .11em; }
-  .signal-number { gap: 7px; font-size: 8px; }
+  .signal-number { gap: 7px; font-size: 8px; white-space: nowrap; }
   .signal-tagline { max-width: 32ch; margin: 14px auto 0; font-size: 14px; }
   .signal-visualizer { height: 74px; margin-top: 14px; margin-bottom: 12px; }
   .signal-play-button { min-height: 58px; gap: 12px; font-size: 12px; letter-spacing: .17em; }
@@ -201,6 +204,7 @@ body[data-playback="playing"] .visualizer-center { transform: translate(-50%, -5
   .signal-subline { font-size: 9px; }
   .signal-number { font-size: 7px; }
   .signal-player-meta { font-size: 9px; }
+  .signal-releases .section-heading h2 { font-size: clamp(2rem, 10vw, 2.4rem); }
   .release-row { grid-template-columns: 20px 1fr auto; gap: 9px; }
 }
 @media (prefers-reduced-motion: reduce) {

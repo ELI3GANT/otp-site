@@ -5,23 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#050807" />
   <meta name="color-scheme" content="dark" />
-  <title>LORE // SIGNAL 001 — ELI3GANT</title>
-  <meta name="description" content="Enter the LORE transmission. Listen to the first 24 seconds of ELI3GANT’s unreleased track." />
+  <title>LORE OUT NOW // SIGNAL 001 — ELI3GANT</title>
+  <meta name="description" content="LORE by ELI3GANT is out now on SoundCloud. Stream the full track or play the 24-second Signal 001 preview." />
   <link rel="canonical" href="https://www.onlytrueperspective.tech/signal" />
-  <meta property="og:title" content="LORE // SIGNAL 001 — ELI3GANT" />
-  <meta property="og:description" content="A transmission from the ELI3GANT LORE rollout. Listen to the first 24 seconds." />
+  <meta property="og:title" content="LORE OUT NOW // SIGNAL 001 — ELI3GANT" />
+  <meta property="og:description" content="LORE by ELI3GANT is out now. Stream the full Signal 001 release on SoundCloud." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="OnlyTruePerspective" />
   <meta property="og:url" content="https://www.onlytrueperspective.tech/signal" />
   <meta property="og:image" content="https://www.onlytrueperspective.tech/assets/otp-social-preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="LORE // SIGNAL 001 — ELI3GANT" />
-  <meta name="twitter:description" content="A transmission from the ELI3GANT LORE rollout. Listen to the first 24 seconds." />
+  <meta name="twitter:title" content="LORE OUT NOW // SIGNAL 001 — ELI3GANT" />
+  <meta name="twitter:description" content="LORE by ELI3GANT is out now. Stream the full Signal 001 release on SoundCloud." />
   <meta name="twitter:image" content="https://www.onlytrueperspective.tech/assets/otp-social-preview.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="/signal.css?v=20261111-lore-signal-v4" />
-  <script src="/signal-config.js?v=20261111-lore-signal-v4"></script>
+  <link rel="stylesheet" href="/signal.css?v=20261202-lore-release-v1" />
+  <script src="/signal-config.js?v=20261202-lore-release-v1"></script>
 </head>
 <body class="signal-page" data-playback="idle">
   <a class="signal-skip" href="#signal-main">Skip to LORE transmission</a>
@@ -71,33 +71,36 @@
         <h1 class="signal-title" id="signal-title" data-text="LORE" aria-label="LORE">LORE</h1>
 
         <div class="signal-subline">
-          <p>ROLLOUT <span aria-hidden="true">//</span> OTP SIGNAL</p>
-          <span class="signal-number">SIGNAL 001 <i aria-hidden="true"></i> ACTIVE</span>
+          <p>RELEASE <span aria-hidden="true">//</span> OTP SIGNAL</p>
+          <span class="signal-number">SIGNAL 001 <i aria-hidden="true"></i> OUT NOW</span>
         </div>
 
-        <p class="signal-tagline">Signal intercepted from an unreleased session.</p>
+        <p class="signal-tagline">The signal is out. Stream LORE by ELI3GANT on SoundCloud.</p>
+        <a class="signal-play-button signal-release-cta" href="https://on.soundcloud.com/6lPmamar0vJAmHiE02" target="_blank" rel="noopener noreferrer" aria-label="Listen to the full track LORE on SoundCloud">
+          <span>LISTEN ON SOUNDCLOUD</span><span aria-hidden="true">↗</span>
+        </a>
 
         <div class="signal-visualizer" id="visualizer-wrapper">
           <canvas id="signal-canvas" width="900" height="180" aria-hidden="true"></canvas>
           <span class="visualizer-center" aria-hidden="true"></span>
         </div>
 
-        <div class="signal-player" role="group" aria-label="LORE first 24 seconds">
+        <div class="signal-player" role="group" aria-label="LORE 24-second preview">
           <audio id="signal-audio" preload="none" playsinline></audio>
-          <button class="signal-play-button" id="signal-play-btn" type="button" data-state="idle" aria-label="Play LORE signal">
+          <button class="signal-play-button" id="signal-play-btn" type="button" data-state="idle" aria-label="Play LORE preview">
             <span class="play-beacon" aria-hidden="true"></span>
             <svg class="play-icon" id="signal-btn-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.7v12.6L16 10z" /></svg>
-            <span id="signal-btn-label">PLAY SIGNAL</span>
+            <span id="signal-btn-label">PLAY 24-SECOND PREVIEW</span>
           </button>
-          <div class="signal-progress" id="signal-progress-bar" role="slider" tabindex="0" aria-label="LORE teaser progress" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0">
+          <div class="signal-progress" id="signal-progress-bar" role="slider" tabindex="0" aria-label="LORE preview progress" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0">
             <span class="signal-progress-fill" id="signal-progress-fill"></span>
             <span class="signal-progress-knob" aria-hidden="true"></span>
           </div>
           <div class="signal-player-meta">
             <span class="signal-time" id="signal-time-display">0:00 / 0:24</span>
-            <span class="signal-duration">[ 24 SEC INTERCEPT ]</span>
+            <span class="signal-duration">[ 24 SEC PREVIEW ]</span>
           </div>
-          <p class="signal-player-error" id="signal-player-error" role="status" hidden>Signal unavailable. Try again in a moment.</p>
+          <p class="signal-player-error" id="signal-player-error" role="status" hidden>Preview unavailable. You can still listen to the full track on SoundCloud above.</p>
         </div>
       </div>
       <a class="signal-scroll-cue" href="#transmissions" aria-label="Scroll to current transmissions"><span></span> SCROLL TO DECODE</a>
@@ -110,13 +113,18 @@
         <p class="section-intro">Official releases active across the network.</p>
       </div>
       <div class="release-list">
-        <article class="release-row">
+        <article class="release-row" id="release-lore">
           <div class="release-index">01</div>
+          <div class="release-main"><h3>LORE</h3><p>SINGLE <span aria-hidden="true">·</span> OUT NOW ON SOUNDCLOUD</p></div>
+          <a href="https://on.soundcloud.com/6lPmamar0vJAmHiE02" target="_blank" rel="noopener noreferrer" class="release-link" aria-label="Listen to LORE on SoundCloud"><span>LISTEN</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10" /></svg></a>
+        </article>
+        <article class="release-row">
+          <div class="release-index">02</div>
           <div class="release-main"><h3>PROTOCOL</h3><p>5-TRACK EP <span aria-hidden="true">·</span> OUT NOW</p></div>
           <a href="https://distrokid.com/hyperfollow/eli711/protocol?ref=release" target="_blank" rel="noopener noreferrer" class="release-link"><span>LISTEN</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10" /></svg></a>
         </article>
         <article class="release-row">
-          <div class="release-index">02</div>
+          <div class="release-index">03</div>
           <div class="release-main"><h3>LET’S GET LIT</h3><p>SINGLE <span aria-hidden="true">·</span> SOUNDCLOUD</p></div>
           <a href="https://soundcloud.com/eli3gant/lgl-lets-get-lit" target="_blank" rel="noopener noreferrer" class="release-link"><span>LISTEN</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10" /></svg></a>
         </article>
@@ -130,7 +138,7 @@
       </div>
       <ol class="signal-timeline" aria-label="ELI3GANT release sequence">
         <li class="timeline-step is-complete"><span class="timeline-marker" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10 4 4 8-8" /></svg></span><span class="timeline-name">PROTOCOL</span><span class="timeline-state">OUT NOW</span></li>
-        <li class="timeline-step is-active" aria-current="step"><span class="timeline-marker" aria-hidden="true"><i></i></span><span class="timeline-name">SIGNAL 001</span><span class="timeline-state">ACTIVE</span></li>
+        <li class="timeline-step is-active" aria-current="step"><span class="timeline-marker" aria-hidden="true"><i></i></span><span class="timeline-name">LORE</span><span class="timeline-state">OUT NOW</span></li>
         <li class="timeline-step is-locked"><span class="timeline-marker" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="4.5" y="9" width="11" height="8" rx="1"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg></span><span class="timeline-name">[ REDACTED ]</span><span class="timeline-state">ENCRYPTED</span></li>
       </ol>
     </section>
@@ -149,6 +157,6 @@
     <nav aria-label="Footer"><a href="/archive">ARCHIVE</a><a href="/studio">STUDIO</a><a href="/start-project?source=signal">START A PROJECT</a></nav>
   </footer>
 
-  <script src="/signal.js?v=20261111-lore-signal-v4" defer></script>
+  <script src="/signal.js?v=20261202-lore-release-v1" defer></script>
 </body>
 </html>
