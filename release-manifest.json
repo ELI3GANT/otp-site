@@ -5,6 +5,7 @@
     ".github/workflows/ci.yml",
     "launch.html",
     "launch.js",
+    "package-lock.json",
     "release-manifest.json",
     "tests/launch_storefront_contract.test.js"
   ],
@@ -19,6 +20,10 @@
     "*.har"
   ],
   "testsRun": [
+    {
+      "command": "npm ci; npm audit --omit=dev --audit-level=low",
+      "status": "pending after patched ws 8.23.0 lockfile update; official registry metadata verified in isolated sandbox"
+    },
     {
       "command": "npm run contracts:verify",
       "status": "pending on final candidate; previous checkout-only candidate verified 4 pinned contracts"
