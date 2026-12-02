@@ -168,7 +168,9 @@ assert.ok(bookingsJs.includes("'Request a planning call'"), 'planning call mode 
 assert.ok(launchHtml.includes('launch-context.js'), 'Launch loads shared session context bridge');
 assert.ok(bookingsHtml.includes('id="booking-launch-bridge"'), 'Start a Project / Bookings hosts Launch bridge');
 assert.ok(bookingsHtml.includes('launch-context.js'), 'Bookings loads shared Launch context bridge');
-assert.ok(indexHtml.includes('/launch?source=homepage-hero'), 'Homepage integrates Launch discovery CTA');
+for (const source of ['ascension-v2', 'homepage-hero', 'homepage-cta']) {
+  assert.ok(indexHtml.includes('/launch?source=' + source + '&amp;service=starter-website'), 'Homepage $199 CTA preserves attribution and explicitly selects Starter: ' + source);
+}
 assert.ok(!indexHtml.includes('Configure on Launch ($199+)'), 'Homepage replaces old $199+ copy with customer-facing Launch CTA');
 assert.ok(indexHtml.includes('Build my project — from $199'), 'Homepage exposes plain-language Build my project CTA');
 assert.ok(indexHtml.includes('Help me plan'), 'Homepage exposes complementary Help me plan CTA');

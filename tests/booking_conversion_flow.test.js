@@ -7,6 +7,7 @@ const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'bookings.html'), 'utf8')
     .replace(/<script\b[^>]*\bsrc=[^>]*><\/script>/gi, '');
 const bookingScript = fs.readFileSync(path.join(root, 'bookings.js'), 'utf8');
+const launchContext = fs.readFileSync(path.join(root, 'launch-context.js'), 'utf8');
 
 function response(body, { ok = true, status = 200 } = {}) {
     return { ok, status, json: async () => body };
@@ -20,11 +21,11 @@ async function waitFor(predicate, label, timeoutMs = 1000) {
     }
 }
 
-function createBookingPage({ submitResponse, submitWait } = {}) {
+function createBookingPage({ submitResponse, submitWait, query = 'utm_source=conversion-test&utm_campaign=flow-check', savedService } = {}) {
     const requests = [];
     const analytics = [];
     const dom = new JSDOM(html, {
-        url: 'https://www.onlytrueperspective.tech/start-project?utm_source=conversion-test&utm_campaign=flow-check',
+        url: 'https://www.onlytrueperspective.tech/start-project?' + query,
         runScripts: 'outside-only',
         pretendToBeVisual: true
     });
@@ -43,6 +44,8 @@ function createBookingPage({ submitResponse, submitWait } = {}) {
             writerEvidence: { writer: 'otp_os', status: 'persisted' }
         });
     };
+    window.eval(launchContext);
+    if (savedService) window.OTP_LAUNCH_CONTEXT.save({ booking_service_type: savedService });
     window.eval(bookingScript);
     return { dom, window, requests, analytics };
 }
@@ -228,6 +231,32 @@ async function run() {
     setValue(mapping.window, '#booking-service', 'Event Promo', 'change');
     assert.equal(mapping.window.document.querySelector('#quick-service').value, 'Video / Content', 'event promo maps to the content category');
     mapping.dom.window.close();
+
+    const aliases = {
+        'website-business-fix': 'Website Cleanup',
+        'website-brand-fix': 'Website Cleanup',
+        'product-design': 'Custom Build',
+        'artist-campaign': 'Music / Artist Rollout',
+        'event-community-rollout': 'Event Promo',
+        'business-systems': 'Business System',
+        'same-day-signal': 'Same-Day Reel',
+        'launch-package': 'Brand Launch'
+    };
+    for (const [slug, bookingService] of Object.entries(aliases)) {
+        const link = createBookingPage({ query: 'service=' + slug, savedService: 'Logo / Brand Identity' });
+        await waitFor(() => link.window.document.querySelector('#booking-service').value === bookingService, 'prefill for ' + slug);
+        assert.equal(link.requests.length, 0, 'arriving from a portfolio CTA does not submit');
+        link.dom.window.close();
+    }
+
+    for (const status of ['deposit_paid', 'deposit_ready']) {
+        const legacy = createBookingPage({ query: 'status=' + status });
+        const statusRegion = legacy.window.document.querySelector('#booking-status');
+        await waitFor(() => /cannot be confirmed/i.test(statusRegion.textContent), 'neutral payment notice');
+        assert.doesNotMatch(statusRegion.textContent, /received|slot is locked|deposit is ready/i);
+        assert.equal(legacy.requests.length, 0, 'legacy payment return submits nothing');
+        legacy.dom.window.close();
+    }
 
     console.log('OTP BOOKING CONVERSION FLOW OK');
 }

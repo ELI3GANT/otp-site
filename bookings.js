@@ -2080,16 +2080,6 @@ async function init() {
     openDetailedBrief({ scroll: false });
   }
 
-  if (fastParam && els.service) {
-    const cleanFast = fastParam.replace(/_/g, ' ').replace(/-/g, ' ');
-    const matchedService = Array.from(els.service.options).find(opt => opt.value.toLowerCase() === cleanFast.toLowerCase() || opt.value.toLowerCase().includes(cleanFast.toLowerCase()));
-    if (matchedService) {
-      els.service.value = matchedService.value;
-      setQuickServiceIfAvailable(matchedService.value);
-      updateSummaries();
-    }
-  }
-
   if (clientParam && els.business) {
     els.business.value = clientParam;
     if (els.description && !els.description.value) {
@@ -2100,10 +2090,22 @@ async function init() {
 
   hydrateLaunchBridge(urlParams);
 
-  if (statusParam === 'deposit_paid') {
-    showStatus('⚡ Deposit Received! Your Fast-Lane priority slot is locked. OTP team will confirm scope details with you shortly.');
-  } else if (statusParam === 'deposit_ready') {
-    showStatus('⚡ Your Fast-Lane booking deposit is ready. Select your preferred payment option.');
+  if (fastParam && els.service && !urlParams.get('launch_service')) {
+    const availableServices = Array.from(els.service.options, (option) => option.value);
+    const resolver = window.OTP_LAUNCH_CONTEXT?.resolveBookingLinkService;
+    const legacyQuery = fastParam.replace(/[_-]/g, ' ').trim().toLowerCase();
+    const matchedService = resolver
+      ? resolver(fastParam, availableServices)
+      : legacyQuery && availableServices.find((value) => value.toLowerCase().includes(legacyQuery));
+    if (matchedService && setSelectIfAvailable(els.service, matchedService)) {
+      setQuickServiceIfAvailable(matchedService);
+      updateSummaries();
+    }
+  }
+
+  if (statusParam === 'deposit_paid' || statusParam === 'deposit_ready') {
+    // Legacy return URLs are not proof of payment. Never confirm payment or hold a slot here.
+    showStatus('Payment status cannot be confirmed here. Check your payment receipt or contact OTP before paying again.');
   }
 }
 
