@@ -20,27 +20,27 @@
   "testsRun": [
     {
       "command": "npm run contracts:verify",
-      "status": "pending"
+      "status": "passed (offline contract verification)"
     },
     {
       "command": "npm test",
-      "status": "pending"
+      "status": "passed (PR CI 46958947480 and merged CI 46959302619)"
     },
     {
       "command": "npm run security:scan",
-      "status": "pending"
+      "status": "passed (offline scan and merged CI)"
     },
     {
       "command": "npm run build:speed-insights",
-      "status": "pending"
+      "status": "passed (merged CI 46959302619)"
     },
     {
       "command": "npm run master_test:ci",
-      "status": "pending"
+      "status": "passed (protected Preview live contracts, job 143742446160)"
     },
     {
       "command": "npm run qa:preview:sweep",
-      "status": "pending"
+      "status": "passed (authenticated read-only Preview sweep, job 143742446160)"
     },
     {
       "command": "git diff --check; node --check signal.js; node --check signal-config.js; node tests/signal_contract.test.js",
@@ -52,8 +52,8 @@
     "summary": "Local Express and Chromium at 320px, 390px, 1440px: no retired PROTOCOL copy or links, LORE stays first and opens the official SoundCloud URL, preview and both audio formats still serve with HTTP 206."
   },
   "authenticatedSweep": {
-    "status": "pending",
-    "summary": "Verify the new candidate on protected Preview after the scoped merge."
+    "status": "passed",
+    "summary": "GitHub Actions run 46959302619 checked out the exact merged candidate d063c31. Protected Preview live contracts and the authenticated read-only sweep passed, with ok: true. The production workflow reruns the gates."
   },
   "deploymentTarget": {
     "project": "otp-site",
