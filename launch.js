@@ -1345,12 +1345,13 @@
     window.location.href = dest.pathname + dest.search;
   }
 
-  function restoreFromContext() {
-    const saved = launchCtx && typeof launchCtx.load === 'function' ? launchCtx.load() : null;
+  function restoreFromContext(saved, { keepSavedOptions = true } = {}) {
     if (!saved) return;
     if (Array.isArray(saved.objectives)) state.objectives = new Set(saved.objectives);
-    if (Array.isArray(saved.features) && saved.features.length) state.features = new Set(saved.features);
-    if (Array.isArray(saved.enhancements)) state.enhancements = new Set(saved.enhancements);
+    if (keepSavedOptions) {
+      if (Array.isArray(saved.features) && saved.features.length) state.features = new Set(saved.features);
+      if (Array.isArray(saved.enhancements)) state.enhancements = new Set(saved.enhancements);
+    }
     const setVal = (id, v) => {
       const el = document.getElementById(id);
       if (el && v && !el.value) el.value = String(v);
@@ -1387,7 +1388,10 @@
       ? launchCtx.mapBookingServiceToLaunch(rawSvc)
       : rawSvc;
 
-    restoreFromContext();
+    // A homepage price CTA promises the fixed offer, not a previously configured quote.
+    const homepageFixedStarter = params.get('service') === 'starter-website'
+      && ['ascension-v2', 'homepage-hero', 'homepage-cta'].includes(params.get('source'));
+    restoreFromContext(saved, { keepSavedOptions: !homepageFixedStarter });
 
     if (els.heroDeviceStage && launchProof && launchMedia) {
       try {
@@ -1399,7 +1403,8 @@
 
     if (mappedSvc) {
       const targetId = mappedSvc === 'starter-website-199' ? 'starter-website' : mappedSvc;
-      const shouldPreserveFeatures = Array.isArray(saved?.features) && saved.features.length > 0 && saved.service_id === targetId;
+      const shouldPreserveFeatures = !homepageFixedStarter
+        && Array.isArray(saved?.features) && saved.features.length > 0 && saved.service_id === targetId;
       selectService(targetId, false, { preserveFeatures: shouldPreserveFeatures });
     } else {
       renderCatalog();

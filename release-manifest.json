@@ -6,6 +6,8 @@
     "bookings.js",
     "index.html",
     "launch-context.js",
+    "launch.html",
+    "launch.js",
     "release-manifest.json",
     "scripts/prod_full_sweep.js",
     "tests/booking_conversion_flow.test.js",
@@ -48,8 +50,8 @@
       "status": "pending"
     },
     {
-      "command": "git diff --check; node --check bookings.js; node --check launch-context.js; node tests/booking_conversion_flow.test.js",
-      "status": "passed (local isolated syntax checks and mocked OTP Booking Conversion Flow; no live writes)"
+      "command": "git diff --check; node --check bookings.js; node --check launch-context.js; node tests/booking_conversion_flow.test.js; node --check launch.js; node tests/launch_storefront_contract.test.js",
+      "status": "passed (isolated syntax and mocked Booking Conversion Flow plus Launch Storefront Contract; no production writes)"
     }
   ],
   "browserQa": {
