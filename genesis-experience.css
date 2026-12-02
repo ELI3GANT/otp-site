@@ -363,3 +363,35 @@ html[data-theme="light"] .genesis-rail {
     display: none !important;
   }
 }
+
+/* Ascension V2 Subtitle & Replay Polish */
+.genesis-subtitle {
+  margin: 0;
+  font-size: clamp(0.86rem, 1.4vw, 0.98rem);
+  line-height: 1.45;
+  color: rgba(244, 241, 248, 0.78);
+  text-shadow: 0 1px 14px rgba(4, 3, 10, 0.85);
+  max-width: 52ch;
+}
+@media (max-width: 800px) {
+  .genesis-topbar {
+    gap: 6px 8px;
+    flex-wrap: wrap;
+  }
+  .genesis-nav-cluster {
+    padding: 4px 8px;
+    gap: 6px;
+  }
+  .genesis-controls {
+    gap: 6px;
+    margin-left: auto;
+  }
+  .genesis-control-btn {
+    padding: 5px 8px;
+    font-size: 0.55rem;
+    letter-spacing: 0.05em;
+  }
+  .genesis-subtitle {
+    font-size: 0.82rem;
+  }
+}
