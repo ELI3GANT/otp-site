@@ -42,6 +42,25 @@ const cards = dom.window.document.querySelectorAll('.launch-service-card');
 assert.equal(cards.length, 9, 'Storefront renders all 9 service cards');
 assert.ok(dom.window.document.getElementById('lc-summary-price').textContent.includes('$199'));
 assert.equal(dom.window.document.getElementById('lc-checkout-btn').disabled, false, 'Pure $199 starter enables checkout button');
+for (const id of ['lc-hero-direct-btn', 'lc-pathway-direct']) {
+  const starterCTA = dom.window.document.getElementById(id);
+  assert.equal(starterCTA.getAttribute('href'), '#configurator', 'Starter CTA retains native fallback navigation');
+  starterCTA.click();
+  const directReview = dom.window.document.getElementById('lc-order-review-modal');
+  assert.ok(directReview, 'Fresh visitor can open Starter order review without entering contact details first');
+  assert.ok(directReview.textContent.includes('$199'));
+  const email = directReview.querySelector('#lc-review-email');
+  assert.equal(email.required, true);
+  assert.equal(email.value, '');
+  assert.equal(email.checkValidity(), false);
+  email.value = 'invalid';
+  assert.equal(email.checkValidity(), false);
+  email.value = 'buyer@studio.example';
+  assert.equal(email.checkValidity(), true);
+  directReview.querySelector('[aria-label="Close order review"]').click();
+  assert.equal(dom.window.document.getElementById('lc-order-review-modal'), null);
+}
+
 assert.match(launchCss, /@media\s*\(min-width:\s*1025px\)[\s\S]*?\.launch-hero \.public-title\s*\{[^}]*font-size:\s*clamp\(3\.2rem,\s*6\.2vw,\s*5\.15rem\)/, 'Desktop Launch hero keeps heading scale compact enough for first-screen checkout visibility');
 assert.match(launchCss, /@media\s*\(min-width:\s*1025px\)[\s\S]*?\.launch-pathway-card\s*\{[^}]*min-height:\s*92px/, 'Desktop Launch pathways use a compact row while preserving all three start options');
 
