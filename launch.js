@@ -335,7 +335,12 @@
         'digital-templates': 'studio',
         'maintenance-enhancements': 'systems'
       };
-      heroStageController.selectPreset(presetMap[svc.id] || 'websites');
+      try {
+        heroStageController.selectPreset(presetMap[svc.id] || 'websites');
+      } catch (error) {
+        console.warn('Launch hero preset unavailable:', error);
+        heroStageController = null;
+      }
     }
     if (els.heroImg && svc.previewImage) {
       els.heroImg.src = svc.previewImage;
@@ -848,6 +853,8 @@
   }
 
   function openOrderReviewDialog({ service, requirements, onConfirm }) {
+    if (document.getElementById('lc-order-review-modal')) return;
+    const opener = document.activeElement;
     const backdrop = document.createElement('div');
     backdrop.className = 'launch-review-backdrop';
     backdrop.setAttribute('role', 'presentation');
@@ -858,6 +865,7 @@
     dialog.setAttribute('role', 'dialog');
     dialog.setAttribute('aria-modal', 'true');
     dialog.setAttribute('aria-labelledby', 'lc-review-title');
+    dialog.tabIndex = -1;
 
     const head = document.createElement('div');
     head.className = 'launch-review-head';
@@ -942,34 +950,77 @@
     cancelBtn.textContent = 'Edit Build';
     actions.append(confirmBtn, cancelBtn);
 
-    dialog.append(head, hero, incHeading, ul, totals, walletNote, actions);
+    const emailField = document.createElement('label');
+    emailField.className = 'launch-field';
+    const emailLabel = document.createElement('span');
+    emailLabel.textContent = 'Email address for your order';
+    const reviewEmail = document.createElement('input');
+    reviewEmail.id = 'lc-review-email';
+    reviewEmail.type = 'email';
+    reviewEmail.autocomplete = 'email';
+    reviewEmail.required = true;
+    reviewEmail.placeholder = 'you@domain.com';
+    reviewEmail.value = currentPayload().email;
+    emailField.append(emailLabel, reviewEmail);
+    const reviewStatus = document.createElement('p');
+    reviewStatus.className = 'launch-status';
+    reviewStatus.setAttribute('role', 'alert');
+    reviewStatus.hidden = true;
+
+    dialog.append(head, hero, incHeading, ul, totals, emailField, walletNote, reviewStatus, actions);
     backdrop.append(dialog);
     document.body.append(backdrop);
 
     const cleanup = () => {
       document.removeEventListener('keydown', onKey);
       backdrop.remove();
+      opener?.focus?.({ preventScroll: true });
     };
     const onKey = (e) => {
-      if (e.key === 'Escape') cleanup();
+      if (e.key === 'Escape' && !confirmBtn.disabled) cleanup();
     };
     document.addEventListener('keydown', onKey);
     closeBtn.addEventListener('click', cleanup);
     cancelBtn.addEventListener('click', cleanup);
     backdrop.addEventListener('click', (e) => {
-      if (e.target === backdrop) cleanup();
+      if (e.target === backdrop && !confirmBtn.disabled) cleanup();
     });
     confirmBtn.addEventListener('click', async () => {
+      if (confirmBtn.disabled || !reviewEmail.reportValidity()) return;
+      const emailEl = document.getElementById('lc-email');
+      if (!emailEl) return;
+      emailEl.value = reviewEmail.value.trim();
       confirmBtn.disabled = true;
+      closeBtn.disabled = true;
+      cancelBtn.disabled = true;
+      reviewEmail.disabled = true;
+      reviewStatus.hidden = true;
       confirmBtn.textContent = 'Connecting to Stripe...';
-      cleanup();
-      await onConfirm();
+      let error;
+      try {
+        error = await onConfirm();
+      } catch {
+        error = 'Unable to start checkout. Please try again.';
+      }
+      if (!error) return; // Successful checkout navigates to Stripe.
+      reviewStatus.textContent = error;
+      reviewStatus.classList.add('is-error');
+      reviewStatus.hidden = false;
+      confirmBtn.disabled = false;
+      closeBtn.disabled = false;
+      cancelBtn.disabled = false;
+      reviewEmail.disabled = false;
+      confirmBtn.textContent = 'Continue to Stripe Checkout →';
     });
+    dialog.focus({ preventScroll: true });
   }
 
   async function executeStarterCheckout() {
     const input = currentPayload();
     const { requirements } = catalog.computeLaunchEstimate(input);
+    if (!requirements.checkout_eligible || !input.email) {
+      return 'Please review your eligible Starter build and enter your email.';
+    }
     setStatus('Preparing secure Stripe checkout session...');
     if (els.checkoutBtn) els.checkoutBtn.disabled = true;
 
@@ -991,7 +1042,7 @@
       const data = await response.json().catch(() => ({}));
       if (data.ok && data.checkout_url) {
         window.location.href = data.checkout_url;
-        return;
+        return null;
       }
       if (data.code === 'stripe_not_configured' || data.code === 'checkout_temporarily_disabled') {
         const paused = data.code === 'checkout_temporarily_disabled';
@@ -1005,11 +1056,15 @@
           paused ? 'Checkout Temporarily Paused' : 'Checkout Preview Notice',
           data.blocker || 'Checkout is unavailable right now. Your project configuration can still be saved via proposal request or consultation.'
         );
-        return;
+        return paused
+          ? 'Online checkout is temporarily paused. Close this review to request a proposal or planning call.'
+          : 'Checkout is unavailable right now. Close this review to request a proposal or planning call.';
       }
       throw new Error(data.message || 'Checkout unavailable.');
     } catch (err) {
-      setStatus(err.message || 'Unable to start checkout.', true);
+      const message = err.message || 'Unable to start checkout.';
+      setStatus(message, true);
+      return message;
     } finally {
       updateSummary();
     }
@@ -1020,10 +1075,6 @@
     const { requirements } = catalog.computeLaunchEstimate(input);
     if (!requirements.checkout_eligible) {
       setStatus('This custom build requires owner approval before payment.', true);
-      return;
-    }
-    if (!input.email) {
-      setStatus('Please enter your email address before starting $199 Starter checkout.', true);
       return;
     }
     const service = catalog.findService(input.service_id);
@@ -1308,7 +1359,11 @@
     restoreFromContext();
 
     if (els.heroDeviceStage && launchProof && launchMedia) {
-      heroStageController = launchProof.renderHardwareStage(els.heroDeviceStage, { category: 'websites' });
+      try {
+        heroStageController = launchProof.renderHardwareStage(els.heroDeviceStage, { category: 'websites' });
+      } catch (error) {
+        console.warn('Launch hero preview unavailable:', error);
+      }
     }
 
     if (mappedSvc) {
@@ -1321,30 +1376,35 @@
     }
     contextReady = true;
     updateSummary();
-    renderProof();
-    launchProof?.observeReveals?.();
-
     els.serviceSelect?.addEventListener('change', (e) => selectService(e.target.value, false));
     els.form?.addEventListener('input', updateSummary);
     els.assetsInput?.addEventListener('change', (e) => handleAssetUpload(e.target.files));
     els.submitBtn?.addEventListener('click', submitProposalRequest);
     els.checkoutBtn?.addEventListener('click', startStarterCheckout);
-    const jumpDirectStarter = () => {
-      if (els.serviceSelect) {
-        els.serviceSelect.value = 'starter-website';
-        els.serviceSelect.dispatchEvent(new Event('change'));
+    const jumpDirectStarter = (event) => {
+      event.preventDefault();
+      if (document.getElementById('lc-order-review-modal')) return;
+      const current = catalog.computeLaunchEstimate(currentPayload()).requirements;
+      if (!current.checkout_eligible) {
+        if (!window.confirm('Switch to the fixed $199 Starter Website? Custom features and enhancements will be removed from this build.')) return;
+        state.enhancements.clear();
+        els.enhancements?.querySelectorAll('input[type="checkbox"]').forEach((box) => {
+          box.checked = false;
+          box.closest('.launch-feature-tile')?.classList.remove('is-checked');
+        });
+        selectService('starter-website', false);
       }
-      const emailEl = document.getElementById('lc-email');
-      if (emailEl && emailEl.value.trim()) {
-        startStarterCheckout();
-      } else {
-        document.getElementById('configurator')?.scrollIntoView({ behavior: 'smooth' });
-        setTimeout(() => document.getElementById('lc-name')?.focus(), 250);
-      }
+      startStarterCheckout();
     };
     document.getElementById('lc-hero-direct-btn')?.addEventListener('click', jumpDirectStarter);
     document.getElementById('lc-pathway-direct')?.addEventListener('click', jumpDirectStarter);
     els.consultBtn?.addEventListener('click', bookConsultationWithScope);
+    try {
+      renderProof();
+      launchProof?.observeReveals?.();
+    } catch (error) {
+      console.warn('Launch portfolio preview unavailable:', error);
+    }
     if (params.get('checkout')) {
       handleCheckoutReturn(params);
     }
