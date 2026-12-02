@@ -26,7 +26,7 @@
     },
     {
       "command": "npm test",
-      "status": "pending final run"
+      "status": "passed (60 local checks; CI 46956180279 also passed)"
     },
     {
       "command": "npm run security:scan",
@@ -38,11 +38,11 @@
     },
     {
       "command": "npm run master_test:ci",
-      "status": "pending protected Preview CI"
+      "status": "passed (protected Preview live contracts, job 143731003467)"
     },
     {
       "command": "npm run qa:preview:sweep",
-      "status": "pending protected Preview CI"
+      "status": "passed (authenticated read-only Preview sweep, job 143731003467)"
     },
     {
       "command": "git diff --check; node --check signal.js; node --check signal-config.js; node tests/signal_contract.test.js",
@@ -54,8 +54,8 @@
     "summary": "Local Express /signal in headless Chromium at 320, 390, and 1440px. Verified hero CTA and full-track URL, no horizontal overflow, accessible preview control, and 206 range responses for the existing M4A and MP3. Artist short link independently resolves to SoundCloud /eli3gant/lore."
   },
   "authenticatedSweep": {
-    "status": "pending",
-    "summary": "The production gate remains closed until protected Preview verification is recorded."
+    "status": "passed",
+    "summary": "GitHub Actions run 46956180279, job 143731003467, completed successfully on merged LORE candidate 61d753e. Protected Preview live contracts passed and the authenticated read-only sweep returned ok: true. The production release workflow reruns these gates before deployment."
   },
   "deploymentTarget": {
     "project": "otp-site",
