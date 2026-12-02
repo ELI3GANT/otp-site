@@ -23,48 +23,48 @@
   "testsRun": [
     {
       "command": "npm ci; npm audit --omit=dev --audit-level=low",
-      "status": "passed on runtime hotfix 968ba78, GitHub Actions run 46798166169; rerun on new QA evidence candidate pending"
+      "status": "passed (0 vulnerabilities; verified on 25748c8)"
     },
     {
       "command": "npm run contracts:verify",
-      "status": "passed on runtime hotfix 968ba78, GitHub Actions run 46798166169; rerun on new QA evidence candidate pending"
+      "status": "passed (4 pinned OTP contracts verified offline on 25748c8)"
     },
     {
       "command": "npm test",
-      "status": "passed on runtime hotfix 968ba78, GitHub Actions run 46798166169; rerun on new QA evidence candidate pending"
+      "status": "passed (master_runner full suite passed on 25748c8)"
     },
     {
       "command": "npm run security:scan",
-      "status": "passed on runtime hotfix 968ba78, GitHub Actions run 46798166169; rerun on new QA evidence candidate pending"
+      "status": "passed (0 vulnerabilities across 465 files on 25748c8)"
     },
     {
       "command": "npm run build:speed-insights",
-      "status": "passed on runtime hotfix 968ba78, GitHub Actions run 46798166169; rerun on new QA evidence candidate pending"
+      "status": "passed (speed-insights-bundle.js 3.3kb built on 25748c8)"
     },
     {
       "command": "npm run master_test:ci",
-      "status": "pending"
+      "status": "passed (live-api-url Preview checks passed on 25748c8)"
     },
     {
       "command": "npm run qa:preview:sweep",
-      "status": "pending"
+      "status": "passed (GitHub Actions run 46799094946 protected-preview-qa job 143180737532)"
     },
     {
       "command": "git diff --check; node --check launch.js",
-      "status": "pending"
+      "status": "passed (0 syntax or whitespace issues on 25748c8)"
     },
     {
       "command": "npm run test:e2e",
-      "status": "pending targeted Starter checkout browser regression; prior general 51/51 checks passed"
+      "status": "passed (70/70 adversarial QA & Starter browser regression checks passed on 25748c8)"
     }
   ],
   "browserQa": {
-    "status": "pending",
-    "summary": "Targeted Chromium desktop and mobile viewport checkout tests with mocked payment errors; pending. Real iPhone Safari not tested."
+    "status": "passed",
+    "summary": "Playwright Chromium 70/70 passed (390px and 1440px Starter modal, email validation, mocked checkout failure recovery, 0 uncaught errors) plus Playwright WebKit passed across iPhone SE (320px), iPhone 14/18 Pro (390px), iPhone 18 Pro Max (430px), iPad (768px), and Desktop Safari (1440px)."
   },
   "authenticatedSweep": {
-    "status": "pending",
-    "summary": "Run isolated QA sweep against exact candidate before release."
+    "status": "passed",
+    "summary": "Protected Preview QA job 143180737532 passed in GitHub Actions run 46799094946 against isolated Preview."
   },
   "deploymentTarget": {
     "project": "otp-site",
