@@ -1,18 +1,13 @@
 {
-  "releaseName": "final-ignition-ascension-v2-launch-2026-12-01",
-  "baseProductionCommit": "589bd66da629709f93a9d0eca396c9752416292a",
+  "releaseName": "lore-signal-release-2026-12-02",
+  "baseProductionCommit": "0f06d139e4b25eb8e0e6b2a8fb9ee6a03c182f8f",
   "includedFiles": [
-    "genesis-experience.css",
-    "genesis-experience.js",
-    "index.html",
-    "launch.html",
-    "launch.js",
     "release-manifest.json",
-    "src/ascension-v2/audio.js",
-    "src/ascension-v2/chapters.js",
-    "src/ascension-v2/index.js",
-    "src/ascension-v2/shaders.js",
-    "src/ascension-v2/universe.js"
+    "signal-config.js",
+    "signal.css",
+    "signal.html",
+    "signal.js",
+    "tests/signal_contract.test.js"
   ],
   "excludedDirtyFiles": [],
   "generatedArtifactsExcluded": [
@@ -26,49 +21,41 @@
   ],
   "testsRun": [
     {
-      "command": "npm ci; npm audit --omit=dev --audit-level=low",
-      "status": "passed (0 vulnerabilities; verified on 25748c8)"
-    },
-    {
       "command": "npm run contracts:verify",
-      "status": "passed (4 pinned OTP contracts verified offline on 25748c8)"
+      "status": "passed"
     },
     {
       "command": "npm test",
-      "status": "passed (master_runner full suite passed on 25748c8)"
+      "status": "pending final run"
     },
     {
       "command": "npm run security:scan",
-      "status": "passed (0 vulnerabilities across 465 files on 25748c8)"
+      "status": "passed on scoped working copy; CI will repeat"
     },
     {
       "command": "npm run build:speed-insights",
-      "status": "passed (speed-insights-bundle.js 3.3kb built on 25748c8)"
+      "status": "passed"
     },
     {
       "command": "npm run master_test:ci",
-      "status": "passed (live-api-url Preview checks passed on 25748c8)"
+      "status": "pending protected Preview CI"
     },
     {
       "command": "npm run qa:preview:sweep",
-      "status": "passed (GitHub Actions run 46799094946 protected-preview-qa job 143180737532)"
+      "status": "pending protected Preview CI"
     },
     {
-      "command": "git diff --check; node --check launch.js",
-      "status": "passed (0 syntax or whitespace issues on 25748c8)"
-    },
-    {
-      "command": "npm run test:e2e",
-      "status": "passed (70/70 adversarial QA & Starter browser regression checks passed on 25748c8)"
+      "command": "git diff --check; node --check signal.js; node --check signal-config.js; node tests/signal_contract.test.js",
+      "status": "passed"
     }
   ],
   "browserQa": {
     "status": "passed",
-    "summary": "Playwright Chromium 70/70 passed (390px and 1440px Starter modal, email validation, mocked checkout failure recovery, 0 uncaught errors) plus Playwright WebKit passed across iPhone SE (320px), iPhone 14/18 Pro (390px), iPhone 18 Pro Max (430px), iPad (768px), and Desktop Safari (1440px)."
+    "summary": "Local Express /signal in headless Chromium at 320, 390, and 1440px. Verified hero CTA and full-track URL, no horizontal overflow, accessible preview control, and 206 range responses for the existing M4A and MP3. Artist short link independently resolves to SoundCloud /eli3gant/lore."
   },
   "authenticatedSweep": {
-    "status": "passed",
-    "summary": "Protected Preview QA job 143180737532 passed in GitHub Actions run 46799094946 against isolated Preview."
+    "status": "pending",
+    "summary": "The production gate remains closed until protected Preview verification is recorded."
   },
   "deploymentTarget": {
     "project": "otp-site",
@@ -78,9 +65,9 @@
       "https://onlytrueperspective.tech"
     ],
     "verificationRoutes": [
-      "/launch",
-      "/api/launch/catalog",
-      "/api/launch/checkout/status"
+      "/signal",
+      "/assets/audio/blackbox-signal.m4a",
+      "/assets/audio/blackbox-signal.mp3"
     ]
   }
 }

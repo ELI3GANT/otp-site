@@ -73,8 +73,8 @@
     playButton.setAttribute('data-state', state);
     if (buttonLabel) {
       var labels = {
-        idle: 'PLAY SIGNAL', loading: 'ACQUIRING SIGNAL...', playing: 'PAUSE SIGNAL',
-        paused: 'RESUME SIGNAL', ended: 'REPLAY SIGNAL', error: 'RETRY SIGNAL'
+        idle: 'PLAY 24-SECOND PREVIEW', loading: 'LOADING PREVIEW...', playing: 'PAUSE PREVIEW',
+        paused: 'RESUME PREVIEW', ended: 'REPLAY PREVIEW', error: 'RETRY PREVIEW'
       };
       buttonLabel.textContent = labels[state] || labels.idle;
     }
@@ -87,7 +87,7 @@
         buttonIcon.innerHTML = '<path d="M6 3.7v12.6L16 10z" />';
       }
     }
-    var names = { idle: 'Play LORE signal', loading: 'Acquiring signal', playing: 'Pause LORE signal', paused: 'Resume LORE signal', ended: 'Replay LORE signal from the beginning', error: 'Retry LORE signal' };
+    var names = { idle: 'Play LORE preview', loading: 'Loading LORE preview', playing: 'Pause LORE preview', paused: 'Resume LORE preview', ended: 'Replay LORE preview from the beginning', error: 'Retry LORE preview' };
     playButton.setAttribute('aria-label', names[state] || names.idle);
   }
 

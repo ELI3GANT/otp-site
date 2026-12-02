@@ -1,7 +1,7 @@
 /**
  * BLACKBOX SIGNAL — Release Pipeline & Signal Configuration
  *
- * This configuration controls the active unreleased vault transmission,
+ * This configuration controls the active Signal release,
  * supported audio codecs, current releases, and the evolving music timeline.
  *
  * Supported Audio Input Formats:
@@ -21,8 +21,8 @@ const BLACKBOX_SIGNAL_CONFIG = {
   transmissionStatus: 'TRANSMISSION ACTIVE',
   offlineStatus: 'SIGNAL OFFLINE',
   transmissionBadge: 'LORE // SIGNAL 001',
-  tagline: 'Signal intercepted from an unreleased session.',
-  sourceModeLabel: '[ 24 SEC INTERCEPT ]',
+  tagline: 'The signal is out. Stream LORE by ELI3GANT on SoundCloud.',
+  sourceModeLabel: '[ 24 SEC PREVIEW ]',
 
   // Audio Teaser Sources
   // Supports multi-codec candidate list with automatic browser capability detection:
@@ -45,6 +45,15 @@ const BLACKBOX_SIGNAL_CONFIG = {
 
   // Current Releases (Graduated from the Vault)
   currentReleases: [
+    {
+      id: 'lore',
+      title: 'LORE',
+      format: 'Single',
+      badge: 'OUT NOW',
+      url: 'https://on.soundcloud.com/6lPmamar0vJAmHiE02',
+      platform: 'SoundCloud',
+      ctaLabel: 'Listen to LORE on SoundCloud'
+    },
     {
       id: 'protocol',
       title: 'PROTOCOL',
@@ -73,9 +82,9 @@ const BLACKBOX_SIGNAL_CONFIG = {
       statusText: 'OUT NOW'
     },
     {
-      name: 'SIGNAL 001',
+      name: 'LORE',
       state: 'active',
-      statusText: 'ACTIVE'
+      statusText: 'OUT NOW'
     },
     {
       name: '[ REDACTED ]',
