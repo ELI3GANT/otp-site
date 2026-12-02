@@ -27,6 +27,9 @@ jobs:
           node-version: "24"
           cache: npm
 
+      - name: Read patched WebSocket package metadata
+        run: npm view ws@8.23.0 version dist.integrity dist.tarball engines peerDependencies peerDependenciesMeta --json
+
       - name: Install dependencies
         run: npm ci
 
