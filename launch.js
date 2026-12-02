@@ -622,8 +622,12 @@
     if (els.mobileService) els.mobileService.textContent = requirements.service_name;
     if (els.mobilePrice) {
       els.mobilePrice.textContent = requirements.checkout_eligible
-        ? '$199 Fixed Offer'
-        : `${catalog.formatUsd(requirements.estimate_min_cents)}–${catalog.formatUsd(requirements.estimate_max_cents)} est.`;
+        ? '$199 Fixed Offer · Instant Checkout'
+        : `${catalog.formatUsd(requirements.estimate_min_cents)}–${catalog.formatUsd(requirements.estimate_max_cents)} est. · Owner Approval`;
+    }
+    const mobileCta = document.getElementById('lc-mobile-cta');
+    if (mobileCta) {
+      mobileCta.textContent = requirements.checkout_eligible ? 'Review $199 Plan ↗' : 'Review Estimate ↗';
     }
 
     if (els.summaryRows) {
@@ -785,8 +789,19 @@
 
   async function submitProposalRequest() {
     const input = currentPayload();
-    if (!input.name || (!input.email && !input.phone) || !input.project_description) {
-      setStatus('Please enter your name, email or phone, and a short description of your project.', true);
+    if (!input.name) {
+      setStatus('Please enter your name before requesting a proposal.', true);
+      document.getElementById('lc-name')?.focus();
+      return;
+    }
+    if (!input.email && !input.phone) {
+      setStatus('Please enter your email address or phone number so we can send your proposal.', true);
+      document.getElementById('lc-email')?.focus();
+      return;
+    }
+    if (!input.project_description) {
+      setStatus('Please share a short description of your project goals.', true);
+      document.getElementById('lc-notes')?.focus();
       return;
     }
 
@@ -971,17 +986,28 @@
     backdrop.append(dialog);
     document.body.append(backdrop);
 
-    const cleanup = () => {
+    const cleanup = ({ skipOpenerFocus = false } = {}) => {
       document.removeEventListener('keydown', onKey);
       backdrop.remove();
-      opener?.focus?.({ preventScroll: true });
+      if (!skipOpenerFocus) opener?.focus?.({ preventScroll: true });
     };
     const onKey = (e) => {
       if (e.key === 'Escape' && !confirmBtn.disabled) cleanup();
     };
     document.addEventListener('keydown', onKey);
-    closeBtn.addEventListener('click', cleanup);
-    cancelBtn.addEventListener('click', cleanup);
+    closeBtn.addEventListener('click', () => cleanup());
+    cancelBtn.addEventListener('click', () => {
+      const enteredEmail = reviewEmail.value.trim();
+      const emailEl = document.getElementById('lc-email');
+      if (enteredEmail && emailEl) emailEl.value = enteredEmail;
+      updateSummary();
+      cleanup({ skipOpenerFocus: true });
+      selectService(service.id, true);
+      requestAnimationFrame(() => {
+        const targetField = document.getElementById('lc-service') || document.getElementById('lc-name');
+        targetField?.focus?.({ preventScroll: true });
+      });
+    });
     backdrop.addEventListener('click', (e) => {
       if (e.target === backdrop && !confirmBtn.disabled) cleanup();
     });
@@ -1398,6 +1424,14 @@
     };
     document.getElementById('lc-hero-direct-btn')?.addEventListener('click', jumpDirectStarter);
     document.getElementById('lc-pathway-direct')?.addEventListener('click', jumpDirectStarter);
+    document.getElementById('lc-pathway-custom')?.addEventListener('click', (event) => {
+      event.preventDefault();
+      const currentSvc = els.serviceSelect?.value || '';
+      const fallbackCustom = catalog.SERVICES.find((s) => s.pricingMode !== 'fixed_offer')?.id || 'custom-website';
+      const targetSvc = !currentSvc || currentSvc === 'starter-website' ? fallbackCustom : currentSvc;
+      selectService(targetSvc, true);
+      requestAnimationFrame(() => document.getElementById('lc-service')?.focus({ preventScroll: true }));
+    });
     els.consultBtn?.addEventListener('click', bookConsultationWithScope);
     try {
       renderProof();
