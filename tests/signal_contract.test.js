@@ -38,7 +38,9 @@ assert.strictEqual(config.audioSources[1].src, '/assets/audio/blackbox-signal.mp
 assert.deepStrictEqual(config.audioSources.map((source) => source.type), ['audio/mp4', 'audio/mpeg'], 'public sources are M4A and MP3 only');
 assert.ok(!config.audioSources.some((source) => source.src.includes('.wav')), 'uncompressed WAV is not publicly configured');
 assert.ok(!fs.existsSync(path.join(root, 'assets/audio/blackbox-signal.wav')), 'public WAV is removed');
-assert.ok(config.currentReleases.some((release) => release.id === 'protocol' && release.url.includes('distrokid.com')), 'PROTOCOL keeps its verified listening link');
+assert.doesNotMatch(html, /\bPROTOCOL\b|distrokid\.com/i, 'retired PROTOCOL promotion and links are absent from Signal');
+assert.doesNotMatch(JSON.stringify(config), /\bPROTOCOL\b|distrokid\.com/i, 'retired release is absent from Signal data');
+assert.match(html, /signal-config\.js\?v=20261202-new-era-v2/, 'new-era release data bypasses old cached configuration');
 assert.strictEqual(config.currentReleases.find((release) => release.id === 'lets-get-lit').url, 'https://soundcloud.com/eli3gant/lgl-lets-get-lit', 'LET’S GET LIT keeps its verified SoundCloud link');
 
 const dom = new JSDOM(html, { url: 'https://www.onlytrueperspective.tech/signal' });
@@ -59,7 +61,7 @@ assert.strictEqual(doc.querySelector('#signal-audio').hasAttribute('playsinline'
 assert.ok(!html.includes('<audio controls') && !html.includes('download='), 'audio is not exposed as a downloadable browser control');
 assert.ok(!html.includes('LORE.m4a') && !html.includes('LORE.wav'), 'source master filename is not exposed in public HTML');
 
-assert.ok(doc.querySelectorAll('.release-row').length === 3, 'LORE and both prior releases have compact editorial rows');
+assert.ok(doc.querySelectorAll('.release-row').length === 2, 'LORE and LET’S GET LIT have compact editorial rows');
 const loreLink = 'https://on.soundcloud.com/6lPmamar0vJAmHiE02';
 const primaryReleaseLink = doc.querySelector('.signal-release-cta');
 assert.strictEqual(primaryReleaseLink.getAttribute('href'), loreLink, 'hero streams the full track from the official artist link');

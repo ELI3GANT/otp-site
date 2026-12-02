@@ -55,15 +55,6 @@ const BLACKBOX_SIGNAL_CONFIG = {
       ctaLabel: 'Listen to LORE on SoundCloud'
     },
     {
-      id: 'protocol',
-      title: 'PROTOCOL',
-      format: '5-Track EP',
-      badge: 'OUT NOW',
-      url: 'https://distrokid.com/hyperfollow/eli711/protocol?ref=release',
-      platform: 'All Platforms',
-      ctaLabel: 'Stream PROTOCOL'
-    },
-    {
       id: 'lets-get-lit',
       title: "LET'S GET LIT",
       format: 'Single',
@@ -76,11 +67,6 @@ const BLACKBOX_SIGNAL_CONFIG = {
 
   // Music Timeline (Minimal & Mysterious)
   timeline: [
-    {
-      name: 'PROTOCOL',
-      state: 'complete',
-      statusText: 'OUT NOW'
-    },
     {
       name: 'LORE',
       state: 'active',
