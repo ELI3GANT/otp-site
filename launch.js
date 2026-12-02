@@ -627,7 +627,7 @@
     }
     const mobileCta = document.getElementById('lc-mobile-cta');
     if (mobileCta) {
-      mobileCta.textContent = requirements.checkout_eligible ? 'Review $199 Plan ↗' : 'Review Estimate ↗';
+      mobileCta.textContent = requirements.checkout_eligible ? 'Review $199 Plan ↗' : 'Request Build ↗';
     }
 
     if (els.summaryRows) {
@@ -691,9 +691,10 @@
 
     if (els.checkoutBtn) {
       els.checkoutBtn.disabled = !requirements.checkout_eligible;
+      els.checkoutBtn.hidden = !requirements.checkout_eligible;
       els.checkoutBtn.querySelector('span').textContent = requirements.checkout_eligible
         ? 'Start $199 Starter Now'
-        : 'Unlocked After Owner Approval';
+        : 'Available after scope confirmation';
     }
 
     if (launchCtx && typeof launchCtx.save === 'function') {
@@ -1100,7 +1101,11 @@
     const input = currentPayload();
     const { requirements } = catalog.computeLaunchEstimate(input);
     if (!requirements.checkout_eligible) {
-      setStatus('This custom build requires owner approval before payment.', true);
+      if (els.submitBtn) {
+        const span = els.submitBtn.querySelector('span');
+        if (span) span.textContent = requirements.checkout_eligible ? 'Or Request Custom Build' : 'Request My Build';
+      }
+      setStatus('Custom configurations are reviewed by our team—submit below to receive your personal checkout link.', true);
       return;
     }
     const service = catalog.findService(input.service_id);
