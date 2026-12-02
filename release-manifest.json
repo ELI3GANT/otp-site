@@ -1,30 +1,13 @@
 {
-  "releaseName": "operation-diamond-site-safety-2026-11-29",
-  "baseProductionCommit": "3dbb8b30c3455e4f784d3ba82f3a11e2a63b99a3",
+  "releaseName": "starter-checkout-hotfix-2026-12-01",
+  "baseProductionCommit": "55f4a4fcf9ccbf52e360463138b42c18c34788ba",
   "includedFiles": [
-    ".github/workflows/production-release.yml",
-    "docs/OTP_CLEAN_RELEASE_GUARDRAILS.md",
-    "docs/OTP_RELEASE_MANIFEST_GUIDE.md",
-    "docs/OTP_UNIFIED_DEPLOYMENT.md",
-    "docs/OTP_UNIFIED_ENV_AUDIT.md",
-    "package.json",
+    ".github/workflows/ci.yml",
+    "launch.html",
+    "launch.js",
+    "package-lock.json",
     "release-manifest.json",
-    "scripts/prod_bootstrap_qa.js",
-    "scripts/prod_full_sweep.js",
-    "scripts/prod_sweep_v2_runner.js",
-    "scripts/qa_preview_full_sweep.js",
-    "scripts/vercel_protected_request.js",
-    "scripts/verify_release_scope.js",
-    "server.js",
-    "tests/admin_sweep_auth_contract.test.js",
-    "tests/api_surface_security_contract.test.js",
-    "tests/client_portal_render.test.js",
-    "tests/live_analytics_slug.test.js",
-    "tests/master_runner.js",
-    "tests/portal_route_contract.test.js",
-    "tests/release_guardrails_contract.test.js",
-    "tests/release_scope_validation.test.js",
-    "tests/security_perf_audit.js"
+    "tests/launch_storefront_contract.test.js"
   ],
   "excludedDirtyFiles": [],
   "generatedArtifactsExcluded": [
@@ -38,85 +21,57 @@
   ],
   "testsRun": [
     {
-      "command": "node tests/client_portal_render.test.js",
-      "status": "passed; synthetic Production-mode rows are filtered and ordinary client rows still resolve"
+      "command": "npm ci; npm audit --omit=dev --audit-level=low",
+      "status": "pending after patched ws 8.23.0 lockfile update; official registry metadata verified in isolated sandbox"
     },
     {
-      "command": "node tests/api_surface_security_contract.test.js",
-      "status": "passed; Production fixture writer is disabled and synthetic portal route is denied"
-    },
-    {
-      "command": "node tests/release_guardrails_contract.test.js",
-      "status": "passed; Production deploy bypass is absent and changed-file scope validation is required"
-    },
-    {
-      "command": "node tests/portal_route_contract.test.js",
-      "status": "passed; production sweep now asserts synthetic document denial"
+      "command": "npm run contracts:verify",
+      "status": "pending on final candidate; previous checkout-only candidate verified 4 pinned contracts"
     },
     {
       "command": "npm test",
-      "status": "passed; 2026-11-30 at 4ab35fd: 60 checks, 0 failures. Local live API audit skipped; protected QA live checks recorded under master_test:ci."
+      "status": "pending"
     },
     {
       "command": "npm run security:scan",
-      "status": "passed; 2026-11-30 at 4ab35fd: secret scan across 465 files."
+      "status": "pending"
     },
     {
       "command": "npm run build:speed-insights",
-      "status": "passed; 2026-11-30 esbuild completed; only the generated absolute-path comment changed and was restored."
+      "status": "pending"
     },
     {
       "command": "npm run master_test:ci",
-      "status": "passed; 2026-11-30 against exact 4ab35fd deployment dpl_Gmxr8ZdmLHRcDDwkXwfBCif9Uk5W behind the protected feature/nexus alias: 60 checks, 0 failures via authenticated Vercel CLI requests. One malformed-slug analytics POST rejected with HTTP 400; no Production host contacted. Evidence: /Users/eli/OTP/release-artifacts/DIAMOND_FINAL_20261129/site-4ab35fd/master-test-ci-4ab35fd.log (SHA-256 027cce4949e0f557e718589ae83125404935a0f05a9d81a1e0b0d337506b38da)."
-    },
-    {
-      "command": "OTP_SWEEP_BASE_URL=http://127.0.0.1:4179 OTP_SWEEP_HTTP_ONLY=1 npm run prod:full-sweep",
-      "status": "passed; read-only loopback public sweep returned ok=true, including synthetic portal and document denial checks. Admin-authenticated checks were skipped because no test admin credential was loaded."
-    },
-    {
-      "command": "git diff --check; node --check scripts/qa_preview_full_sweep.js scripts/vercel_protected_request.js scripts/prod_sweep_v2_runner.js",
-      "status": "passed; 2026-11-30 at 4ab35fd whitespace and syntax checks completed"
-    },
-    {
-      "command": "env OTP_PRIMARY_CHECKOUT=/tmp/otp-site-diamond-primary npm run release:scope",
-      "status": "passed; exact changed-file set matches baseProductionCommit through the current working tree. This is the non-deploy scope check, not the Production release gate."
+      "status": "pending"
     },
     {
       "command": "npm run qa:preview:sweep",
-      "status": "passed; 2026-11-30 against exact 4ab35fd deployment dpl_Gmxr8ZdmLHRcDDwkXwfBCif9Uk5W after readiness confirmed Preview, QA Supabase tybgpykqaqaeoghdvpet, Stripe test and read-only DB: ok=true, 62/62 public and 5/5 admin checks using the QA-only feature/nexus sandbox admin credential. Legacy direct-Supabase admin routes asserted fail-closed (503, Database Admin Interface Offline). Browser smoke omitted by the HTTP-only QA sweep. Evidence: /Users/eli/OTP/release-artifacts/DIAMOND_FINAL_20261129/site-4ab35fd/qa-preview-sweep-4ab35fd.log (SHA-256 8f76b47b4b0700eef7175234c9d67f8442cec2adcbf12ae3cffc74bc954febc3)."
+      "status": "pending"
     },
     {
-      "command": "node tests/release_guardrails_contract.test.js (release pipeline fetch-depth fix)",
-      "status": "passed; 2026-11-30: Production workflow checkout now fetches full history in both jobs (the shallow checkout made the baseProductionCommit ancestry gate fail closed in run 46381739105, before any deploy). CI-only change; server and runtime files identical to tested 4ab35fd. npm test 60/0 and security scan 465 files re-run on this change."
-    },
-    {
-      "command": "npm test without LIVE_API_URL (release pipeline live-target fix)",
-      "status": "passed; 2026-11-30: removed the workflow-level LIVE_API_URL so the offline unit step no longer issues unauthenticated protected requests (run 46382153959 failed closed there, before any deploy). 60 checks, 0 failures; read-only public Production sweep rehearsal 26/26. CI-only change; runtime files identical to tested 4ab35fd."
+      "command": "git diff --check; node --check launch.js",
+      "status": "pending"
     }
   ],
   "browserQa": {
-    "status": "passed",
-    "summary": "Actual local Express UI inspected with Playwright at 320, 390, 768, and 1280 CSS px. Home, Bookings, and OTP Launch rendered; document width matched viewport width at 320, 390, and 768. The quote CTA reached the inquiry form and an empty submit focused the first required field without sending a request. No browser-console errors or warnings. Screenshots: output/playwright/diamond/site/.playwright-cli/page-2026-11-29T04-33-46-289Z.png (home desktop), page-2026-11-29T04-34-06-137Z.png (home mobile), page-2026-11-29T04-34-41-727Z.png (home tablet), page-2026-11-29T04-35-28-885Z.png (bookings mobile), page-2026-11-29T04-36-20-965Z.png (inquiry section), page-2026-11-29T04-37-50-513Z.png (Launch at 320px). This is local UI evidence; protected Preview browser QA remains pending."
+    "status": "pending",
+    "summary": "Verify direct Starter review from hero and pathway, email validation, custom scope confirmation, failure recovery and Safari/mobile layout; no production payment."
   },
   "authenticatedSweep": {
-    "status": "passed",
-    "summary": "npm run qa:preview:sweep passed on 2026-11-30 against exact Site 4ab35fd (dpl_Gmxr8ZdmLHRcDDwkXwfBCif9Uk5W) with the QA-only sandbox admin credential: login, admin QA sweep, schema migration and fail-closed direct-DB routes passed. The Production workflow still runs its own authenticated Production sweep after deployment."
+    "status": "pending",
+    "summary": "Run isolated QA sweep against exact candidate before release."
   },
   "deploymentTarget": {
     "project": "otp-site",
-    "previewUrl": "https://otp-site-git-feature-nexus-only-true-perspective.vercel.app (protected feature/nexus alias; code candidate 4ab35fd deployment dpl_Gmxr8ZdmLHRcDDwkXwfBCif9Uk5W)",
+    "previewUrl": "https://otp-site-git-feature-nexus-only-true-perspective.vercel.app",
     "aliases": [
       "https://www.onlytrueperspective.tech",
       "https://onlytrueperspective.tech"
     ],
     "verificationRoutes": [
-      "/",
-      "/bookings",
-      "/portal",
-      "/client/:portalToken",
-      "/api/client-portal/:token",
-      "/api/client/portal/:token/documents/:type/:format",
-      "/os"
+      "/launch",
+      "/api/launch/catalog",
+      "/api/launch/checkout/status"
     ]
   }
 }
