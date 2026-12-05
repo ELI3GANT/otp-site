@@ -33,8 +33,15 @@ for (const [file, active] of [['index.html', 'Home'], ['archive.html', 'Archive'
   dom.window.close();
 }
 const home = new JSDOM(read('index.html')).window.document;
+assert.equal(home.querySelector('main > section').id, 'home-hero');
+assert.ok(home.querySelector('.home-hero-proof[href="/projects/floivation"]'));
+assert.match(home.querySelector('.home-hero-actions .public-button').textContent, /\$199 Starter Website/);
+assert.equal(home.querySelector('#otp-universe').open, false);
+assert.ok(home.querySelector('#otp-universe #otp-genesis [data-genesis-skip]'));
+assert.ok(home.querySelector('[data-open-universe][href="#otp-universe"]'));
+assert.equal(home.querySelector('script[src*="genesis-experience.js"]'), null, 'loads animation only on demand');
 assert.equal(home.querySelectorAll('main form').length, 0, 'Home introduces the brand; intake lives on booking');
-const previews = home.querySelectorAll('main a[href^="/projects/"]');
+const previews = home.querySelectorAll('#work a[href^="/projects/"]');
 assert.ok(previews.length >= 3 && previews.length <= 4, 'Home shows three to four curated previews');
 assert.equal(home.querySelectorAll('[data-archive-projects], [data-video-feed]').length, 0, 'full portfolio is owned by Archive');
 assert.ok(home.querySelector('main a[href="/archive"]'));
