@@ -165,3 +165,23 @@ for (const [query, expected] of [
     page.window.close();
 }
 console.log('Cross-origin public display preferences accept allowlisted values and preserve automatic mode.');
+
+{
+    const page = new JSDOM('<html data-public-system-theme><head><meta name="theme-color"></head><body></body></html>', {
+        url: 'https://www.onlytrueperspective.tech/', runScripts: 'outside-only'
+    });
+    const w = page.window;
+    let onSystemChange;
+    const query = { matches: true, addEventListener(type, fn) { if (type === 'change') onSystemChange = fn; } };
+    w.matchMedia = () => query;
+    w.eval(themeSource);
+    assert.equal(w.OTP.getPublicThemeState().theme, 'dark');
+    assert.equal(w.document.documentElement.style.colorScheme, 'dark only');
+    query.matches = false;
+    onSystemChange();
+    assert.equal(w.OTP.getPublicThemeState().theme, 'light');
+    w.OTP.setTheme('dark');
+    onSystemChange();
+    assert.equal(w.OTP.getPublicThemeState().theme, 'dark', 'Explicit theme beats system preference');
+    w.close();
+}
