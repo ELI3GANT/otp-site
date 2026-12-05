@@ -415,7 +415,7 @@ function getAttributionTracking() {
   try {
     if (window.OTPAttribution && typeof window.OTPAttribution.getSourceTrackingPayload === 'function') {
       window.OTPAttribution.captureOnLoad();
-      return window.OTPAttribution.getSourceTrackingPayload();
+      return { ...buildSourceTrackingFallback(), ...window.OTPAttribution.getSourceTrackingPayload() };
     }
   } catch (_) {
     /* non-blocking — fall through to URL-only fallback */
@@ -451,9 +451,9 @@ function buildSourceTrackingFallback() {
     landing_page: cleanTrackingValue(`${window.location.pathname || ''}${window.location.search || ''}`, 240),
     captured_at: new Date().toISOString()
   };
+  if (params.get('mode') || bridgeCtx?.mode) sourceTracking.launch_mode = cleanTrackingValue(params.get('mode') || bridgeCtx.mode, 60);
   if (bridgeCtx?.service_id || params.get('launch_service')) {
     sourceTracking.launch_service_id = cleanTrackingValue(params.get('launch_service') || bridgeCtx?.service_id || '', 80);
-    sourceTracking.launch_mode = cleanTrackingValue(params.get('mode') || bridgeCtx?.mode || 'consultation', 60);
     if (bridgeCtx?.estimate_display) sourceTracking.launch_estimate = cleanTrackingValue(bridgeCtx.estimate_display, 140);
   }
   return sourceTracking;
@@ -1518,7 +1518,7 @@ function syncQuickToDetailed(field = '') {
     ['budget', els.quickBudget, els.budget]
   ];
   pairs.forEach(([key, source, destination]) => {
-    if (!field || field === key) syncValue(source, destination, { preferSource: Boolean(field) });
+    if ((!field || field === key) && (key !== 'phone' || !consultationRequestMode())) syncValue(source, destination, { preferSource: Boolean(field) });
   });
   if (!field && (els.quickConsent.checked || els.consent.checked)) {
     els.quickConsent.checked = true;
@@ -1543,7 +1543,7 @@ function syncDetailedToQuick(field = '') {
     ['budget', els.budget, els.quickBudget]
   ];
   pairs.forEach(([key, source, destination]) => {
-    if (!field || field === key) syncValue(source, destination, { preferSource: Boolean(field) });
+    if ((!field || field === key) && (key !== 'phone' || !consultationRequestMode())) syncValue(source, destination, { preferSource: Boolean(field) });
   });
   if (!field && (els.consent.checked || els.quickConsent.checked)) {
     els.quickConsent.checked = true;
@@ -1610,24 +1610,29 @@ function payload(path = 'detailed_brief') {
   const selectedOffer = fastLaneOfferForService(selectedService);
   const fastLanePackage = selectedOffer ? fastLanePackageFitFor(selectedService) : '';
   const selectedPackage = isQuick ? state.selectedPackage : els.package.value;
+  const planning = consultationRequestMode();
+  const preference = planning ? planningPreference() : null;
+  const description = (isQuick ? els.quickDescription.value : els.description.value).trim();
   return {
     booking_token: state.bookingToken,
-    source_tracking: { ...state.sourceTracking, intake_path: path },
+    source_tracking: { ...state.sourceTracking, intake_path: path, ...(planning ? { launch_mode: 'consultation' } : {}) },
     otp_company_website: isQuick
       ? (els.quickHoneypot ? els.quickHoneypot.value.trim() : '')
       : (els.honeypot ? els.honeypot.value.trim() : ''),
     name: (isQuick ? els.quickName.value : els.name.value).trim(),
     email: (isQuick ? els.quickEmail.value : els.email.value).trim(),
-    phone: (isQuick ? els.quickPhone.value : els.phone.value).trim(),
+    ...(planning ? {} : { phone: (isQuick ? els.quickPhone.value : els.phone.value).trim() }),
     business_name: isQuick ? '' : els.business.value.trim(),
-    preferred_contact_method: isQuick ? '' : els.contactMethod.value.trim(),
+    preferred_contact_method: planning ? 'Email' : (isQuick ? '' : els.contactMethod.value.trim()),
     social_link: isQuick ? els.quickLink.value.trim() : els.social.value.trim(),
     service_type: String(selectedService || '').trim(),
     project_type: isQuick ? '' : els.projectType.value.trim(),
-    package_interest: String(selectedPackage || (isQuick ? 'Not Sure Yet' : '')).trim(),
-    selected_fast_offer: selectedOffer ? selectedOffer.label : '',
-    fast_lane_package: fastLanePackage,
-    project_description: (isQuick ? els.quickDescription.value : els.description.value).trim(),
+    package_interest: planning ? 'Not Sure Yet' : String(selectedPackage || (isQuick ? 'Not Sure Yet' : '')).trim(),
+    selected_fast_offer: !planning && selectedOffer ? selectedOffer.label : '',
+    fast_lane_package: planning ? '' : fastLanePackage,
+    project_description: preference?.label
+      ? `Online planning meeting requested. Preferred time: ${preference.label}. Please confirm and send the meeting link by email. Project brief: ${description}`
+      : description,
     desired_deliverables: isQuick ? '' : els.deliverables.value.trim(),
     reference_link: isQuick ? '' : els.reference.value.trim(),
     budget_range: (isQuick ? els.quickBudget.value : els.budget.value).trim(),
@@ -1636,7 +1641,7 @@ function payload(path = 'detailed_brief') {
     deposit_readiness: isQuick ? '' : els.deposit.value.trim(),
     location: isQuick ? '' : els.location.value.trim(),
     referral_source: isQuick ? '' : els.referralSource.value.trim(),
-    preferred_next_step: isQuick ? 'Send me the best next step' : els.nextStep.value.trim(),
+    preferred_next_step: planning ? 'Request an online planning meeting' : (isQuick ? 'Send me the best next step' : els.nextStep.value.trim()),
     contact_consent: Boolean(isQuick ? els.quickConsent.checked : els.consent.checked)
   };
 }
@@ -1659,10 +1664,13 @@ function quickInquiryMissing() {
   const p = payload('quick_inquiry');
   const missing = [];
   if (!p.service_type) missing.push('service');
-  if (!p.project_description) missing.push('project description');
-  else if (p.project_description.length < 12) missing.push('a little more project detail');
+  const description = els.quickDescription.value.trim();
+  if (!description) missing.push('project description');
+  else if (description.length < 12) missing.push('a little more project detail');
   if (!p.name) missing.push('name');
-  if (!p.email && !p.phone) missing.push('email or phone');
+  const planning = consultationRequestMode();
+  if (!p.email && (planning || !p.phone)) missing.push(planning ? 'email' : 'email or phone');
+  if (planning) { const preference = planningPreference(); if (preference.error) missing.push(preference.error); }
   if (p.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email)) missing.push('valid email');
   if (!p.contact_consent) missing.push('contact consent');
   return missing;
@@ -1674,7 +1682,9 @@ function focusQuickInquiryError(missing) {
     : first === 'project description' || first === 'a little more project detail' ? els.quickDescription
       : first === 'name' ? els.quickName
         : first === 'email or phone' ? (els.quickEmail.value ? els.quickPhone : els.quickEmail)
-          : first === 'valid email' ? els.quickEmail
+          : first === 'email' || first === 'valid email' ? els.quickEmail
+            : first.includes('date') ? $('planning-date')
+              : first.includes('time') ? $('planning-time')
             : first === 'contact consent' ? els.quickConsent : null;
   if (target && typeof target.focus === 'function') target.focus();
 }
@@ -1813,14 +1823,20 @@ function renderSuccess(data, path = 'detailed_brief') {
   els.success.classList.remove('hidden');
   els.success.classList.toggle('partial', !recommendation);
   els.form.classList.add('submitted');
-  els.successTitle.textContent = path === 'quick_inquiry'
+  const planning = consultationRequestMode();
+  els.successTitle.textContent = planning ? 'Your online meeting request reached OTP.' : path === 'quick_inquiry'
     ? 'Your inquiry reached OTP.'
     : 'Your full brief reached OTP.';
-  els.successCopy.textContent = 'OTP will review the scope and follow up with questions, a package recommendation, or a proposed next step. This inquiry is not a confirmed booking or purchase.';
+  els.successCopy.textContent = planning
+    ? 'This time is not reserved yet. OTP will review your request and email a confirmed time and meeting link, or suggest another time.'
+    : 'OTP will review the scope and follow up with questions, a package recommendation, or a proposed next step. This inquiry is not a confirmed booking or purchase.';
   els.successMeta.replaceChildren();
   els.successActions.replaceChildren();
 
-  const rows = [
+  const rows = planning ? [
+    ['Requested time', planningPreference().label || 'See your request'],
+    ['Status', 'Waiting for confirmation by email']
+  ] : [
     ['Status', recommendation ? 'Request received with OTP recommendation' : 'Request received. OTP recommendation is pending review.'],
     ['Recommended Package', recommendation ? text(recommendation.recommendedPackage) : 'Recommendation pending review'],
     ['Quote Range', recommendation ? text(recommendation.quoteRange, 'Scope based') : 'Pending review'],
@@ -1839,7 +1855,7 @@ function renderSuccess(data, path = 'detailed_brief') {
     els.successMeta.append(row);
   });
 
-  if (recommendation?.reason) {
+  if (!planning && recommendation?.reason) {
     const reason = document.createElement('p');
     reason.className = 'recommendation-reason';
     reason.textContent = recommendation.reason;
@@ -1847,7 +1863,7 @@ function renderSuccess(data, path = 'detailed_brief') {
   }
 
   const depositInfo = data.depositCheckout || null;
-  if (depositInfo && depositInfo.enabled) {
+  if (!planning && depositInfo && depositInfo.enabled) {
     const depositCard = document.createElement('div');
     depositCard.className = 'fast-lane-deposit-card';
 
@@ -1913,12 +1929,12 @@ function renderSuccess(data, path = 'detailed_brief') {
   const portalLink = document.createElement('a');
   portalLink.href = portalHref || '/portal';
   portalLink.textContent = portalHref ? '🏛️ Open Private Portal Room →' : '🏛️ Access Client Portal →';
-  els.successActions.append(portalLink);
+  if (!planning) els.successActions.append(portalLink);
 
   const newBooking = document.createElement('button');
   newBooking.type = 'button';
-  newBooking.textContent = 'Start Another Booking';
-  newBooking.addEventListener('click', () => window.location.reload());
+  newBooking.textContent = planning ? 'Back to project options' : 'Start Another Booking';
+  newBooking.addEventListener('click', () => { if (planning) window.location.href = '/start-project'; else window.location.reload(); });
   els.successActions.append(newBooking);
   els.submit.disabled = true;
   els.submit.textContent = 'Request Submitted';
@@ -1930,7 +1946,7 @@ function renderSuccess(data, path = 'detailed_brief') {
 
 async function submitIntake(event, path) {
   event.preventDefault();
-  if (state.submitting || state.submitted) return;
+  if (state.submitting || state.submitted || (consultationRequestMode() && path !== 'quick_inquiry')) return;
   const isQuick = path === 'quick_inquiry';
   state.sourceTracking = getAttributionTracking();
 
@@ -1997,13 +2013,79 @@ async function submitIntake(event, path) {
       els.submit.disabled = false;
       els.quickSubmit.disabled = false;
       els.submit.textContent = 'Submit Booking Request';
-      if (els.quickSubmitCopy) els.quickSubmitCopy.textContent = consultationRequestMode() ? 'Request a planning call' : 'Request My Quote';
+      const retryLabel = consultationRequestMode() ? 'Request an online planning meeting' : 'Request My Quote';
+      if (els.quickSubmitCopy?.isConnected) els.quickSubmitCopy.textContent = retryLabel;
+      else els.quickSubmit.textContent = retryLabel;
     }
   }
 }
 
 function consultationRequestMode() {
   return new URLSearchParams(window.location.search || '').get('mode') === 'consultation';
+}
+
+const planningTimezone = 'America/New_York';
+
+function easternParts(date) {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: planningTimezone, year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+  }).formatToParts(date);
+  return Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+}
+
+function planningPreference() {
+  const date = $('planning-date')?.value || '';
+  const time = $('planning-time')?.value || '';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return { error: 'a preferred date' };
+  if (!/^\d{2}:\d{2}$/.test(time)) return { error: 'a preferred time' };
+  const localAsUtc = Date.parse(`${date}T${time}:00Z`);
+  if (!Number.isFinite(localAsUtc)) return { error: 'a valid date and time' };
+  const matches = [4, 5].map(offset => new Date(localAsUtc + offset * 3600000)).filter(candidate => {
+    const p = easternParts(candidate);
+    return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}` === `${date}T${time}`;
+  });
+  if (matches.length !== 1) return { error: 'a time outside the clock change' };
+  if (matches[0].getTime() <= Date.now()) return { error: 'a date and time in the future' };
+  return { label: `${date} at ${time} Eastern Time (${planningTimezone})` };
+}
+
+function configureEntryPathUI() {
+  const params = new URLSearchParams(window.location.search || '');
+  const planning = consultationRequestMode();
+  const quote = $('booking-hero-quote');
+  const meeting = $('booking-hero-meeting');
+  const updateLink = (link, mode) => {
+    if (!link) return;
+    const next = new URLSearchParams({ mode, source: params.get('source') || 'start-project' });
+    for (const key of ['cta_source', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'ref', 'campaign', 'launch_service']) {
+      if (params.get(key)) next.set(key, params.get(key));
+    }
+    link.href = `/start-project?${next.toString()}#quick-inquiry`;
+  };
+  updateLink(meeting, 'consultation');
+  if (!planning) return;
+  document.documentElement.dataset.bookingMode = 'consultation';
+  updateLink(quote, 'proposal');
+  if (meeting) meeting.setAttribute('aria-current', 'page');
+  [$('quick-phone'), $('booking-phone'), $('booking-contact-method')].forEach(input => {
+    if (!input) return;
+    input.value = '';
+    input.disabled = true;
+    input.closest('label')?.remove();
+  });
+  for (const id of ['service-selector', 'detailed-brief']) {
+    const section = $(id);
+    if (section) section.hidden = true;
+  }
+  if (els.quickEmail) els.quickEmail.required = true;
+  $('quick-email-required-copy').textContent = 'Required';
+  $('planning-preference').hidden = false;
+  const p = easternParts(new Date());
+  $('planning-date').min = `${p.year}-${p.month}-${p.day}`;
+  $('planning-date').required = true;
+  $('planning-time').required = true;
+  $('quick-inquiry-footnote').textContent = 'Online only. No payment required. OTP emails the meeting link after confirming a time.';
 }
 
 function submitBooking(event) {
@@ -2178,6 +2260,7 @@ if (bookingThemeToggle && window.OTP && typeof window.OTP.applyPaletteForTheme =
   syncBookingThemeToggle();
 }
 
+configureEntryPathUI();
 init();
 
 function enhanceBookingSelects() {
@@ -2237,7 +2320,7 @@ function enhanceBookingSelects() {
 
 function syncBookingFieldsToLaunchContext() {
   const ctx = window.OTP_LAUNCH_CONTEXT;
-  if (!ctx || typeof ctx.save !== 'function') return;
+  if (consultationRequestMode() || !ctx || typeof ctx.save !== 'function') return;
   const activeService = els.service?.value || els.quickService?.value || '';
   const prev = ctx.load?.() || {};
   const mappedServiceId = activeService
@@ -2283,14 +2366,13 @@ function hydrateLaunchBridge(urlParams) {
   const launchServiceParam = urlParams.get('launch_service') || '';
   const modeParam = urlParams.get('mode') || '';
   if (modeParam === 'consultation') {
-    if (els.bookingContextLabel) els.bookingContextLabel.textContent = 'Planning call · scope guidance';
-    if (els.bookingHeroQuoteCopy) els.bookingHeroQuoteCopy.textContent = 'Request a planning call';
-    if (els.bookingNavQuote) els.bookingNavQuote.textContent = 'Request a call';
-    if (els.quickInquiryEyebrowCopy) els.quickInquiryEyebrowCopy.textContent = 'Planning call · no payment';
-    if (els.quickInquiryTitle) els.quickInquiryTitle.textContent = 'Request a planning call.';
-    if (els.quickInquiryIntro) els.quickInquiryIntro.textContent = 'Tell us what you’re exploring. OTP will review your goals and confirm a time if a call is the right next step.';
+    if (els.bookingContextLabel) els.bookingContextLabel.textContent = 'Online planning meeting';
+    if (els.bookingNavQuote) els.bookingNavQuote.textContent = 'Request a meeting';
+    if (els.quickInquiryEyebrowCopy) els.quickInquiryEyebrowCopy.textContent = 'Online meeting · no payment';
+    if (els.quickInquiryTitle) els.quickInquiryTitle.textContent = 'Request an online planning meeting.';
+    if (els.quickInquiryIntro) els.quickInquiryIntro.textContent = 'Share your idea and a preferred time. OTP will confirm the time and send an online meeting link by email.';
     if (els.quickFitPreview) els.quickFitPreview.hidden = true;
-    if (els.quickSubmitCopy) els.quickSubmitCopy.textContent = 'Request a planning call';
+    if (els.quickSubmitCopy) els.quickSubmitCopy.textContent = 'Request an online planning meeting';
     [els.bookingPackageHeading, els.bookingPackageGrid, els.bookingFastLanes, els.bookingFastLaneGrid, els.bookingPackageSummary].forEach((element) => {
       if (element) element.hidden = true;
     });
@@ -2301,7 +2383,7 @@ function hydrateLaunchBridge(urlParams) {
   if (svc || (saved && (saved.summary_text || saved.estimate_display || saved.name || saved.email || saved.project_description))) {
     if (saved?.name && els.name && !els.name.value) els.name.value = saved.name;
     if (saved?.email && els.email && !els.email.value) els.email.value = saved.email;
-    if (saved?.phone && els.phone && !els.phone.value) els.phone.value = saved.phone;
+    if (modeParam !== 'consultation' && saved?.phone && els.phone && !els.phone.value) els.phone.value = saved.phone;
     if (saved?.business_name && els.business && !els.business.value) els.business.value = saved.business_name;
     if (saved?.social_links && els.social && !els.social.value) els.social.value = saved.social_links;
     if (saved?.existing_website && els.reference && !els.reference.value) els.reference.value = saved.existing_website;
@@ -2321,7 +2403,7 @@ function hydrateLaunchBridge(urlParams) {
     if (saved?.budget_range && els.budget) setSelectIfAvailable(els.budget, saved.budget_range);
     if (saved?.budget_range && els.quickBudget) setSelectIfAvailable(els.quickBudget, saved.budget_range);
     if (saved?.urgency_level && els.urgency) setSelectIfAvailable(els.urgency, saved.urgency_level);
-    if (saved?.preferred_contact_method && els.contactMethod) setSelectIfAvailable(els.contactMethod, saved.preferred_contact_method);
+    if (modeParam !== 'consultation' && saved?.preferred_contact_method && els.contactMethod) setSelectIfAvailable(els.contactMethod, saved.preferred_contact_method);
     if (saved?.project_type && els.projectType) setSelectIfAvailable(els.projectType, saved.project_type);
     if (saved?.ideal_deadline && els.deadline && !els.deadline.value) els.deadline.value = saved.ideal_deadline;
     if (els.nextStep && (modeParam === 'consultation' || saved?.mode === 'consultation')) {
@@ -2332,7 +2414,7 @@ function hydrateLaunchBridge(urlParams) {
     updateSummaries();
   }
 
-  if (!bridge) return;
+  if (!bridge || modeParam === 'consultation') return;
   bridge.replaceChildren();
   const bridgeMedia = document.createElement('div');
   bridgeMedia.className = 'launch-bridge-thumb';

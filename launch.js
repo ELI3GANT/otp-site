@@ -620,16 +620,18 @@
 
     if (els.summaryService) els.summaryService.textContent = requirements.service_name;
     if (els.summaryBadge) {
-      els.summaryBadge.textContent = requirements.checkout_eligible ? 'Instant Starter' : 'Custom Quote';
+      els.summaryBadge.textContent = requirements.checkout_eligible ? 'Fixed price' : 'Estimated range';
     }
-    if (els.summaryPrice) els.summaryPrice.textContent = requirements.estimate_display;
+    if (els.summaryPrice) els.summaryPrice.textContent = requirements.checkout_eligible ? catalog.formatUsd(requirements.fixed_price_cents || 19900) : requirements.estimate_display;
     if (els.summaryPolicy) {
       els.summaryPolicy.textContent = requirements.checkout_eligible
-        ? 'Fixed $199 price—ready for immediate booking or proposal request.'
-        : (requirements.scope_upgrade_triggered
-          ? 'Custom capabilities added: OTP reviews scope and approves exact pricing before payment.'
-          : 'Tailored estimate: OTP reviews your brief and sends a private proposal & payment link.');
+        ? 'One page. One-time payment. Send your materials after checkout.'
+        : 'This is an estimate. OTP will review your brief and email a tailored quote before any payment.';
     }
+    const summaryNext = document.getElementById('lc-summary-next');
+    if (summaryNext) summaryNext.textContent = requirements.checkout_eligible
+      ? 'No quote or approval needed. Review the order before paying.'
+      : 'No payment today. You decide whether to accept the quote.';
     const optionNote = document.getElementById('lc-option-note');
     if (optionNote) optionNote.hidden = state.selectedServiceId !== 'starter-website';
     if (els.mobileService) els.mobileService.textContent = requirements.service_name;
@@ -654,8 +656,7 @@
       });
       els.summaryRows.replaceChildren();
       [
-        ['Studio Tier', requirements.recommended_package],
-        ['Target Timeline', requirements.timeline]
+        ['Estimated timeline', requirements.timeline]
       ].forEach(([k, v]) => {
         const row = document.createElement('div');
         const dt = document.createElement('dt');
@@ -694,20 +695,19 @@
       };
 
       addChipRow('Capabilities', featureNames, 'Core defaults');
-      addChipRow('Enhancements', enhancementNames, 'None added');
-      addChipRow(
-        'Brand Files',
-        state.uploadedAssets.map((a) => a.name),
-        'None attached'
-      );
+      if (enhancementNames.length) addChipRow('Extras', enhancementNames, '');
+      if (state.uploadedAssets.length) addChipRow('Attached files', state.uploadedAssets.map((a) => a.name), '');
     }
 
     if (els.checkoutBtn) {
       els.checkoutBtn.disabled = !requirements.checkout_eligible;
       els.checkoutBtn.hidden = !requirements.checkout_eligible;
-      els.checkoutBtn.querySelector('span').textContent = requirements.checkout_eligible
-        ? 'Start $199 Starter Now'
-        : 'Available after scope confirmation';
+      els.checkoutBtn.querySelector('span').textContent = 'Get started for $199';
+    }
+    if (els.submitBtn) {
+      els.submitBtn.hidden = requirements.checkout_eligible;
+      if (requirements.checkout_eligible) els.submitBtn.disabled = true;
+      else if (els.submitBtn.dataset.submitting !== 'true') els.submitBtn.disabled = false;
     }
 
     if (launchCtx && typeof launchCtx.save === 'function') {
@@ -846,6 +846,7 @@
 
   async function submitProposalRequest() {
     const input = currentPayload();
+    if (catalog.computeLaunchEstimate(input).requirements.checkout_eligible || els.submitBtn?.dataset.submitting === 'true') return;
     if (!input.name) {
       setStatus('Please enter your name before requesting a proposal.', true);
       document.getElementById('lc-name')?.focus();
@@ -875,7 +876,7 @@
       : {};
 
     setStatus('Sending your build plan to OnlyTruePerspective...');
-    if (els.submitBtn) els.submitBtn.disabled = true;
+    if (els.submitBtn) { els.submitBtn.disabled = true; els.submitBtn.dataset.submitting = 'true'; }
 
     try {
       const uploadedIds = state.uploadedAssets.map((a) => a.id).filter(Boolean);
@@ -927,7 +928,7 @@
     } catch (err) {
       setStatus(err.message || 'Submission failed. Please try again.', true);
     } finally {
-      if (els.submitBtn) els.submitBtn.disabled = false;
+      if (els.submitBtn) { delete els.submitBtn.dataset.submitting; els.submitBtn.disabled = catalog.computeLaunchEstimate(currentPayload()).requirements.checkout_eligible; }
     }
   }
 
@@ -1177,17 +1178,17 @@
         const paused = data.code === 'checkout_temporarily_disabled';
         setStatus(
           paused
-            ? 'Online checkout is temporarily paused. Submit your request or book a consultation cleanly without losing your build.'
+            ? 'Online checkout is temporarily paused. Request an online planning meeting without losing your build.'
             : 'Stripe checkout is currently in local preview mode. Submit your request above to save your build in OTP OS.',
           false
         );
         showResult(
           paused ? 'Checkout Temporarily Paused' : 'Checkout Preview Notice',
-          data.blocker || 'Checkout is unavailable right now. Your project configuration can still be saved via proposal request or consultation.'
+          data.blocker || 'Checkout is unavailable right now. You can still request an online meeting about this build.'
         );
         return paused
-          ? 'Online checkout is temporarily paused. Close this review to request a proposal or planning call.'
-          : 'Checkout is unavailable right now. Close this review to request a proposal or planning call.';
+          ? 'Online checkout is temporarily paused. Close this review to request an online meeting.'
+          : 'Checkout is unavailable right now. Close this review to request an online meeting.';
       }
       throw new Error(data.message || 'Checkout unavailable.');
     } catch (err) {
@@ -1203,10 +1204,6 @@
     const input = currentPayload();
     const { requirements } = catalog.computeLaunchEstimate(input);
     if (!requirements.checkout_eligible) {
-      if (els.submitBtn) {
-        const span = els.submitBtn.querySelector('span');
-        if (span) span.textContent = requirements.checkout_eligible ? 'Or Request Custom Build' : 'Request My Build';
-      }
       setStatus('Custom configurations are reviewed by our team—submit below to receive your personal checkout link.', true);
       return;
     }
@@ -1443,7 +1440,6 @@
     dest.searchParams.set('launch_service', svc.id);
     dest.searchParams.set('service', svc.bookingServiceType);
     dest.searchParams.set('package', requirements.recommended_package);
-    if (input.business_name || input.name) dest.searchParams.set('client', input.business_name || input.name);
     window.location.href = dest.pathname + dest.search;
   }
 

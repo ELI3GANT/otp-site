@@ -2560,3 +2560,8 @@ html:not([data-theme="light"]) .launch-page .launch-service-card :is(.launch-car
 .launch-reference-box > p { margin: 0; line-height: 1.35; }
 .launch-reference-box #lc-reference-links { font-size: 16px; }
 .launch-reference-box [hidden] { display: none !important; }
+
+.launch-summary-actions > [hidden] { display: none !important; }
+.launch-summary-actions { grid-template-columns: 1fr; }
+.launch-summary-actions > :is(.public-button,.launch-secondary-btn) { width: 100%; justify-content: space-between; }
+.launch-summary-card .launch-consult-card { background: transparent; }

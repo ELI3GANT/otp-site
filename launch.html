@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <script src="/theme-chrono.js?v=20261205-theme-preference"></script>
   <link rel="stylesheet" href="/public-system.css?v=20261127-ascension-v1" />
-  <link rel="stylesheet" href="/launch.css?v=20261205-starter-references" />
+  <link rel="stylesheet" href="/launch.css?v=20261205-unified-entry" />
   <link rel="stylesheet" href="/launch-proof.css?v=20261127-ascension-v1" />
   <script src="/otp-motion-controller.js?v=20261125-otp-motion-v1" defer></script>
   <script src="/public-motion.js?v=20261125-otp-commerce-v5" defer></script>
@@ -27,7 +27,7 @@
   <script src="/launch-media-manifest.js?v=20261125-otp-commerce-v5" defer></script>
   <script src="/launch-proof-components.js?v=20261125-otp-commerce-v5" defer></script>
   <script src="/launch-context.js?v=20261125-otp-commerce-v5" defer></script>
-  <script src="/launch.js?v=20261205-starter-references" defer></script>
+  <script src="/launch.js?v=20261205-unified-entry" defer></script>
 <style>
 .starter-proof-layout{row-gap:18px;align-items:start}
 @media(min-width:1025px){.starter-proof-layout .starter-proof{grid-column:2;grid-row:1 / span 2;align-self:start}.starter-proof-details{grid-column:1}}
@@ -121,7 +121,7 @@
         <div class="starter-next">
           <a id="lc-pathway-custom" href="#configurator">Need more than one page? Get a custom quote</a>
           <a href="/start-project?source=launch-starter">Confirm your domain, hosting, or revision needs before ordering</a>
-          <a href="/start-project?source=launch-pathway&amp;mode=consultation">Request a planning call</a>
+          <a href="/start-project?source=launch-pathway&amp;mode=consultation">Request an online planning meeting</a>
           <a class="starter-gallery-link" href="#starter-examples">See all website examples</a>
         </div>
       </div>
@@ -307,26 +307,26 @@
           <dl id="lc-summary-rows" class="launch-summary-rows"></dl>
 
           <div class="launch-summary-actions">
-            <button id="lc-checkout-btn" type="button" class="launch-secondary-btn">
-              <span>Start $199 Starter Now</span>
+            <button id="lc-checkout-btn" type="button" class="public-button">
+              <span>Get started for $199</span>
               <span aria-hidden="true">→</span>
             </button>
-            <button id="lc-submit-proposal-btn" type="button" class="public-button">
-              <span>Request My Build</span>
+            <button id="lc-submit-proposal-btn" type="button" class="public-button" hidden disabled>
+              <span>Get my custom quote</span>
               <span aria-hidden="true">↗</span>
             </button>
           </div>
           <div class="launch-consult-card">
             <div class="launch-consult-copy">
               <svg class="launch-icon launch-consult-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="21" rx="2"/><path d="M4 12h24M10 4v4M22 4v4M11 18l3 3 7-6"/></svg>
-              <span>Need help planning your project? <strong>Let’s talk.</strong></span>
+              <span>Want to talk it through? <strong>Meet with OTP online.</strong></span>
             </div>
             <button id="lc-consult-btn" type="button" class="launch-consult-btn">
-              <span>Request a planning call</span>
+              <span>Request an online planning meeting</span>
               <span aria-hidden="true">→</span>
             </button>
           </div>
-          <p class="launch-summary-footnote">$199 Starter checks out immediately. Custom builds show an estimated range and receive a private review &amp; checkout link after submission.</p>
+          <p class="launch-summary-footnote" id="lc-summary-next">No quote or approval needed. Review the order before paying.</p>
           <div id="lc-result-box" class="launch-result-box hidden" aria-live="polite"></div>
         </aside>
       </div>
@@ -378,7 +378,7 @@
   }
   document.addEventListener('DOMContentLoaded', () => {
     const params = new URLSearchParams(location.search);
-    if (params.get('source') !== 'starter-black-card' || params.get('service') !== 'starter-website' || location.hash !== '#starter-order') return;
+    if (!['starter-black-card','start-project'].includes(params.get('source')) || params.get('service') !== 'starter-website' || location.hash !== '#starter-order') return;
     history.replaceState(history.state, '', location.pathname + location.search);
     document.getElementById('lc-hero-direct-btn')?.click();
   }, {once:true});

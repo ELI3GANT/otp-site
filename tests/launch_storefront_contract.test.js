@@ -57,6 +57,8 @@ assert.ok(dom.window.document.querySelector('#lc-assets').disabled);
 assert.match(launchHtml, /Up to 8 links/);
 
 assert.equal(dom.window.document.getElementById('lc-checkout-btn').disabled, false, 'Pure $199 starter enables checkout button');
+assert.ok(dom.window.document.getElementById('lc-submit-proposal-btn').hidden, 'Starter has only one primary action');
+assert.ok(dom.window.document.getElementById('lc-checkout-btn').textContent.includes('Get started for $199'));
 assert.equal(dom.window.document.querySelectorAll('[data-starter-demo-open]').length, 2);
 assert.ok([...dom.window.document.querySelectorAll('[data-starter-demo-open]')].every(el => el.getAttribute('href') === '/starter-tide-and-torque.html'));
 const exampleHtml = read('starter-tide-and-torque.html');
@@ -219,13 +221,13 @@ assert.equal(launchContext.mapBookingServiceToLaunch('Website Cleanup'), 'redesi
 assert.equal(launchContext.mapBookingServiceToLaunch('Music / Artist Rollout'), 'artist-epk');
 assert.equal(launchContext.mapBookingServiceToLaunch('Business System'), 'custom-web-app');
 assert.ok(launchHtml.includes('id="lc-consult-btn"'), 'Launch exposes direct consultation booking CTA');
-assert.ok(launchHtml.includes('Need help planning your project?'), 'Launch shows complementary planning consultation prompt');
-assert.ok(launchHtml.includes('Request a planning call'), 'Launch consultation CTA describes the inquiry before a time is confirmed');
-assert.ok(launchHtml.includes('mode=consultation">Request a planning call</a>'), 'Launch consultation pathway does not promise live availability');
+assert.ok(launchHtml.includes('Want to talk it through?'), 'Launch shows complementary planning consultation prompt');
+assert.ok(launchHtml.includes('Request an online planning meeting'), 'Launch consultation CTA describes the inquiry before a time is confirmed');
+assert.ok(launchHtml.includes('mode=consultation">Request an online planning meeting</a>'), 'Launch consultation pathway does not promise live availability');
 assert.ok(!launchHtml.includes('Live founder availability &amp; timezone sync'), 'Launch does not claim a live appointment scheduler that is not present');
 assert.ok(launchHtml.includes('mode=consultation'), 'Launch consultation handoff carries its consultation mode to the intake route');
 assert.ok(bookingsJs.includes("modeParam !== 'consultation'"), 'planning calls do not auto-select a separately priced quote package');
-assert.ok(bookingsJs.includes("'Request a planning call'"), 'planning call mode has explicit CTA and form labels');
+assert.ok(bookingsJs.includes("'Request an online planning meeting'"), 'planning call mode has explicit CTA and form labels');
 assert.ok(launchHtml.includes('launch-context.js'), 'Launch loads shared session context bridge');
 assert.ok(bookingsHtml.includes('id="booking-launch-bridge"'), 'Start a Project / Bookings hosts Launch bridge');
 assert.ok(bookingsHtml.includes('launch-context.js'), 'Bookings loads shared Launch context bridge');
