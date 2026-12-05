@@ -101,6 +101,26 @@ const QA_PREVIEW_HOST = 'otp-site-git-feature-nexus-only-true-perspective.vercel
 const DIRECT_DB_ADMIN_TARGETS = new Set(['admin-knowledge-meta', 'admin-knowledge-files', 'admin-docs-templates-status']);
 const qaDirectDbDisabled = process.env.OTP_SWEEP_QA_DIRECT_DB_DISABLED === '1'
   && (() => { try { return new URL(BASE_URL).hostname === QA_PREVIEW_HOST; } catch (_) { return false; } })();
+// The fixed, isolated feature/nexus QA deployment intentionally serves its
+// existing booking shell. Keep its full older UI assertions and all admin
+// checks. Production continues to require all new release markers.
+const legacyBookingsKey = '20261112-budget-fit-preview-v2';
+const effectivePublicTargets = qaDirectDbDisabled
+  ? publicTargets.map((target) => {
+    if (target.name === 'bookings') {
+      return {
+        ...target,
+        markers: target.markers
+          .filter((marker) => !['booking-entry-paths', 'planning-preference'].includes(marker))
+          .map((marker) => marker.replace('20261205-three-paths-v1', legacyBookingsKey))
+      };
+    }
+    if (target.name === 'bookings-css' || target.name === 'bookings-js') {
+      return { ...target, path: target.path.replace('20261205-three-paths-v1', legacyBookingsKey) };
+    }
+    return target;
+  })
+  : publicTargets;
 const effectiveAdminTargets = qaDirectDbDisabled
   ? adminTargets.map((target) => (DIRECT_DB_ADMIN_TARGETS.has(target.name)
     ? {
@@ -112,7 +132,7 @@ const effectiveAdminTargets = qaDirectDbDisabled
   : adminTargets;
 
 async function main() {
-  const { active, deferred } = partitionPublicTargets(publicTargets);
+  const { active, deferred } = partitionPublicTargets(effectivePublicTargets);
   const sweep = await runSweep({
     baseUrl: BASE_URL,
     schema: 'otp-prod-full-sweep-v2',
