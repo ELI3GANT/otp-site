@@ -2546,3 +2546,10 @@ html:not([data-theme="light"]) .launch-page .launch-service-card :is(.launch-car
  .launch-review-footer .launch-review-actions { grid-template-columns: minmax(0,1fr) auto; }
  .launch-review-handoff { font-size: .72rem; }
 }
+
+/* Answer cost and scope questions at the point of decision. */
+.launch-review-starter-terms h4 { display: flex; align-items: center; gap: 7px; margin: 0; font-size: .94rem; line-height: 1.2; }
+.launch-review-starter-terms dl { display: grid; gap: 4px; margin: 7px 0 0; }
+.launch-review-starter-terms dl div { display: grid; grid-template-columns: 4.7rem minmax(0,1fr); gap: 4px; align-items: baseline; }
+.launch-review-starter-terms dt { font-size: .8rem; font-weight: 750; }
+.launch-review-starter-terms dd { margin: 0; font-size: .8rem; color: var(--text-secondary); line-height: 1.3; }

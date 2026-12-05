@@ -166,6 +166,11 @@ assert.ok(systemsLink.textContent.includes('Not part of the $199 Starter'));
 
 assert.ok(reviewDialog.querySelector('a[href^="/start-project?source=starter-review-help"]'));
 assert.ok(reviewDialog.querySelector('a[href="/terms"]'));
+const termsPanel = reviewDialog.querySelector('.launch-review-price + .launch-review-starter-terms');
+assert.ok(termsPanel, 'Domain, hosting, and revisions are listed directly below the price');
+assert.deepEqual([...termsPanel.querySelectorAll('dt')].map(term => term.textContent), ['Domain', 'Hosting', 'Revisions']);
+assert.match(termsPanel.textContent, /Pre-launch review is included/);
+
 assert.equal(reviewDialog.querySelector('.launch-review-scope').open, false);
 assert.equal(reviewDialog.querySelectorAll('.launch-review-amount').length, 1);
 dom.window.close();

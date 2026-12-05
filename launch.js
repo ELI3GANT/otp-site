@@ -957,11 +957,23 @@
     });
     const timeline = document.createElement('p');
     timeline.textContent = `Estimated build: ${service.timeline}. Timing is confirmed after we review your materials.`;
-    scope.append(ul, timeline);
+    const outsideScope = document.createElement('p');
+    outsideScope.textContent = 'Extra pages, stores, and custom features are quoted separately.';
+    scope.append(ul, timeline, outsideScope);
 
-    const questions = document.createElement('div');
-    questions.className = 'launch-review-questions';
-    questions.innerHTML = `<strong>${reviewIcon('M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20m0-11v5m0-8h.01')} Before you pay</strong><p>Confirm domain, hosting, or revisions with OTP if needed. Extra pages, stores, and custom features are quoted separately.</p><div class="launch-review-help-links"><a href="/start-project?source=starter-review-help" target="_blank" rel="noopener noreferrer" aria-label="Ask OTP (opens in a new tab)">Ask OTP</a><a href="/terms" target="_blank" rel="noopener noreferrer" aria-label="Terms and refunds (opens in a new tab)">Terms and refunds</a></div>`;
+    const questions = document.createElement('section');
+    questions.className = 'launch-review-questions launch-review-starter-terms';
+    questions.setAttribute('aria-labelledby', 'lc-review-terms-title');
+    questions.innerHTML = `<h4 id="lc-review-terms-title">${reviewIcon('M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20m0-11v5m0-8h.01')} Domain, hosting &amp; revisions</h4>
+      <dl>
+        <div><dt>Domain</dt><dd>Confirm setup and any registration fees.</dd></div>
+        <div><dt>Hosting</dt><dd>Confirm the plan and any ongoing costs.</dd></div>
+        <div><dt>Revisions</dt><dd>Pre-launch review is included. Confirm revision rounds.</dd></div>
+      </dl>
+      <div class="launch-review-help-links">
+        <a href="/start-project?source=starter-review-help" target="_blank" rel="noopener noreferrer" aria-label="Ask OTP (opens in a new tab)">Ask OTP</a>
+        <a href="/terms" target="_blank" rel="noopener noreferrer" aria-label="Terms and refunds (opens in a new tab)">Terms and refunds</a>
+      </div>`;
 
     const walletNote = document.createElement('p');
     walletNote.className = 'launch-review-wallets';
@@ -1001,7 +1013,7 @@
 
     const reviewBody = document.createElement('div');
     reviewBody.className = 'launch-review-scroll';
-    reviewBody.append(price, next, scope, questions);
+    reviewBody.append(price, questions, next, scope);
     const reviewFooter = document.createElement('div');
     reviewFooter.className = 'launch-review-footer';
     const handoffNote = document.createElement('p');
