@@ -52,12 +52,15 @@ assert.equal(dom.window.document.querySelector('.launch-starter-details').open, 
 
 assert.ok(dom.window.document.getElementById('lc-summary-price').textContent.includes('$199'));
 assert.equal(dom.window.document.getElementById('lc-checkout-btn').disabled, false, 'Pure $199 starter enables checkout button');
+assert.equal(dom.window.document.querySelectorAll('[data-starter-demo-open]').length, 2);
+assert.equal(dom.window.document.querySelector('#starter-proof-dialog form'), null, 'Example cannot collect or submit a quote');
+assert.ok(dom.window.document.getElementById('lc-pathway-custom'), 'Custom projects keep their own path');
 const disclosures = [...dom.window.document.querySelectorAll('details.launch-options')];
 assert.equal(disclosures.length, 2);
 assert.ok(disclosures.every(panel => !panel.open), 'Optional controls stay collapsed until requested');
 assert.ok(disclosures[0].querySelector('input[value="mobile-responsive"]').checked, 'Collapsing options preserves Starter defaults');
 assert.equal(dom.window.document.getElementById('lc-mobile-price').textContent, '$199 fixed');
-for (const id of ['lc-hero-direct-btn', 'lc-pathway-direct', 'lc-mobile-cta']) {
+for (const id of ['lc-hero-direct-btn', 'lc-mobile-cta']) {
   const starterCTA = dom.window.document.getElementById(id);
   assert.equal(starterCTA.getAttribute('href'), id === 'lc-mobile-cta' ? '#launch-summary-panel' : '#configurator', 'Starter CTA retains native fallback navigation');
   starterCTA.click();
@@ -181,7 +184,7 @@ assert.equal(launchContext.mapBookingServiceToLaunch('Business System'), 'custom
 assert.ok(launchHtml.includes('id="lc-consult-btn"'), 'Launch exposes direct consultation booking CTA');
 assert.ok(launchHtml.includes('Need help planning your project?'), 'Launch shows complementary planning consultation prompt');
 assert.ok(launchHtml.includes('Request a planning call'), 'Launch consultation CTA describes the inquiry before a time is confirmed');
-assert.ok(launchHtml.includes('<small>Request a time</small>'), 'Launch consultation pathway does not promise live availability');
+assert.ok(launchHtml.includes('mode=consultation">Request a planning call</a>'), 'Launch consultation pathway does not promise live availability');
 assert.ok(!launchHtml.includes('Live founder availability &amp; timezone sync'), 'Launch does not claim a live appointment scheduler that is not present');
 assert.ok(launchHtml.includes('mode=consultation'), 'Launch consultation handoff carries its consultation mode to the intake route');
 assert.ok(bookingsJs.includes("modeParam !== 'consultation'"), 'planning calls do not auto-select a separately priced quote package');
@@ -229,8 +232,8 @@ proofDom.window.OTP_LAUNCH_MEDIA = mediaManifest;
 proofDom.window.OTP_LAUNCH_CATALOG = catalog;
 proofDom.window.eval(read('launch-proof-components.js'));
 proofDom.window.eval(read('launch.js'));
-assert.ok(proofDom.window.document.querySelector('#launch-hero-device-stage .otp-macbook'), 'Launch renders MacBook device presentation');
-assert.ok(proofDom.window.document.querySelector('#launch-hero-device-stage .otp-iphone'), 'Launch renders iPhone device presentation');
+assert.ok(proofDom.window.document.querySelector('.starter-proof svg[role="img"]'), 'Launch shows the Starter example in its hero');
+assert.ok(proofDom.window.document.querySelector('#starter-proof-dialog .starter-quote-link'), 'Example demonstrates the inquiry path');
 assert.ok(proofDom.window.document.querySelector('#launch-compare-stage input[type="range"]'), 'Launch renders Before/After interactive comparison');
 proofDom.window.close();
 console.log('   OK: OTP LAUNCH V1.3 visual proof, distinct card imagery & device framing');
