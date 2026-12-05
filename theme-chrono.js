@@ -6,7 +6,9 @@
     window.OTP = window.OTP || {};
     function applyBrowserThemeHints(theme, palette) {
         try {
-            document.documentElement.style.colorScheme = theme === 'light' ? 'light' : 'dark';
+            var selectedScheme = theme === 'light' ? 'light' : 'dark';
+            document.documentElement.style.colorScheme = selectedScheme
+                + (document.documentElement.hasAttribute('data-public-system-theme') ? ' only' : '');
             var metaTheme = document.querySelector('meta[name="theme-color"]');
             if (metaTheme) {
                 metaTheme.setAttribute('content', theme === 'light'
@@ -103,6 +105,9 @@
                 storageRemove('theme_manual_time');
             }
         } catch (eTheme) { /* fall through to chrono */ }
+        if (document.documentElement.hasAttribute('data-public-system-theme') && window.matchMedia) {
+            return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
         return window.OTP.calculateChronoTheme();
     };
 
@@ -336,6 +341,10 @@
         var effectiveTheme = window.OTP.getEffectiveThemeForPaint();
         var currentTheme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
         if (effectiveTheme !== currentTheme) window.OTP.applyPaletteForTheme(effectiveTheme);
+    }
+    if (document.documentElement.hasAttribute('data-public-system-theme') && window.matchMedia) {
+        var systemThemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        if (systemThemeQuery.addEventListener) systemThemeQuery.addEventListener('change', syncStoredTheme);
     }
     window.addEventListener('storage', function (event) {
         if (event.key === 'theme' || event.key === 'theme_manual' || event.key === 'theme_manual_time') syncStoredTheme();
