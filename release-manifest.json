@@ -59,11 +59,11 @@
   ],
   "browserQa": {
     "status": "passed",
-    "summary": "Isolated Chromium at 320, 390 and 1440 px. System night mode, white logo, day override and persistence, dark portfolio sections, collapsed optional settings with preserved Starter defaults, direct mobile order review at $199, and existing Archive, VAULT, Portal, Booking and Signal routes. No payment or physical iPhone test."
+    "summary": "Isolated Chromium at 320, 390 and 1440 px. System night mode, white logo, day override and persistence, dark portfolio sections, collapsed optional settings with preserved Starter defaults, direct mobile order review at $199, and existing Archive, VAULT, Portal, Booking and Signal routes. No payment or physical iPhone test. Added Launch icon-led paths, four quick scope items, and theme-aware catalog tabs. Verified 17.14:1 for inactive dark service tab text, catalog filters, and Starter review; detailed scope remains expandable."
   },
   "authenticatedSweep": {
     "status": "pending",
-    "summary": "The earlier candidate passed CI 47512135230. The dark-mode and Launch follow-up must complete its final protected CI before production."
+    "summary": "Earlier candidate checked separately. The visual Launch follow-up needs its own final authenticated check before production."
   },
   "deploymentTarget": {
     "project": "otp-site",
