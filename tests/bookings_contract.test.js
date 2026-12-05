@@ -82,6 +82,9 @@ for (const sweep of [fullProductionSweep, terminalProductionSweep]) {
     assert.ok(!sweep.includes('Start a Project with OTP.'), 'production sweeps do not require the retired booking hero');
 }
 assert.ok(fullProductionSweep.includes("path: '/bookings.css?v=20261205-three-paths-v1'") && fullProductionSweep.includes("path: '/bookings.js?v=20261205-three-paths-v1'"), 'public sweep verifies the same cache-busted booking assets that the page loads');
+assert.ok(fullProductionSweep.includes("const legacyBookingsKey = '20261112-budget-fit-preview-v2'"));
+assert.ok(fullProductionSweep.includes('const effectivePublicTargets = qaDirectDbDisabled'), 'legacy assets are restricted to verified isolated QA mode');
+assert.ok(fullProductionSweep.includes('partitionPublicTargets(effectivePublicTargets)'), 'isolated and production sweeps both assert the appropriate public shell');
 assert.ok(html.includes('class="skip-link"') && html.includes('href="#quick-inquiry"'), 'booking page provides a keyboard skip link to the recommended quick inquiry');
 assert.ok(/<form[^>]+id="booking-form"[^>]+tabindex="-1"/.test(html), 'skip-link target can receive programmatic keyboard focus');
 assert.ok(html.includes('Choose the next step that fits your project.'), 'booking hero directs buyers to the matching path');
