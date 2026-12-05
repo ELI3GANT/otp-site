@@ -42,11 +42,11 @@
     },
     {
       "command": "npm run master_test:ci",
-      "status": "pending (protected preview credentials)"
+      "status": "passed (protected Preview live contracts in GitHub Actions run 47512135230)"
     },
     {
       "command": "npm run qa:preview:sweep",
-      "status": "pending (authenticated preview credentials)"
+      "status": "passed (authenticated read-only Preview sweep in GitHub Actions run 47512135230)"
     },
     {
       "command": "git diff --check; node --check home-universe.js",
@@ -55,15 +55,15 @@
   ],
   "browserQa": {
     "status": "passed",
-    "summary": "Isolated Chromium at 320, 390 and 1440 px: homepage, motion opt-in and return, dark/light on desktop, Starter order review, brand case study link, VAULT and existing Archive, Portal, Booking and Signal routes. No checkout submission. Physical phone not tested."
+    "summary": "Isolated Chromium at 320, 390 and 1440 px: homepage, motion opt-in and return, dark/light on desktop, Starter order review, brand case study link, VAULT and existing Archive, Portal, Booking and Signal routes. No checkout submission. Physical phone not tested. The hosted candidate returned expected content on Home, Launch, VAULT, Archive, Booking, Portal, Signal, and the Universe loader."
   },
   "authenticatedSweep": {
-    "status": "pending",
-    "summary": "Cloud workspace lacks credentials for the protected preview and production checks. Production release remains gated."
+    "status": "passed",
+    "summary": "GitHub Actions run 47512135230 on merged candidate d154f7c completed protected Preview contract checks and authenticated read-only sweep. The production workflow reruns its gates."
   },
   "deploymentTarget": {
     "project": "otp-site",
-    "previewUrl": "https://otp-site-git-feature-nexus-only-true-perspective.vercel.app",
+    "previewUrl": "https://otp-site-nifmcnceb-only-true-perspective.vercel.app",
     "aliases": [
       "https://www.onlytrueperspective.tech",
       "https://onlytrueperspective.tech"
