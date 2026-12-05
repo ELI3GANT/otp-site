@@ -34,7 +34,7 @@
     },
     {
       "command": "npm test",
-      "status": "pending (final dark mode candidate CI)"
+      "status": "passed (Linux and Windows GitHub Actions 47513641854)"
     },
     {
       "command": "npm run security:scan",
@@ -46,11 +46,11 @@
     },
     {
       "command": "npm run master_test:ci",
-      "status": "pending (protected preview credentials)"
+      "status": "passed (protected preview contracts, GitHub Actions 47513641854)"
     },
     {
       "command": "npm run qa:preview:sweep",
-      "status": "pending (authenticated preview credentials)"
+      "status": "passed (authenticated read-only protected preview sweep, GitHub Actions 47513641854)"
     },
     {
       "command": "git diff --check; node --check home-universe.js",
@@ -62,12 +62,12 @@
     "summary": "Isolated Chromium at 320, 390 and 1440 px. System night mode, white logo, day override and persistence, dark portfolio sections, collapsed optional settings with preserved Starter defaults, direct mobile order review at $199, and existing Archive, VAULT, Portal, Booking and Signal routes. No payment or physical iPhone test. Added Launch icon-led paths, four quick scope items, and theme-aware catalog tabs. Verified 17.14:1 for inactive dark service tab text, catalog filters, and Starter review; detailed scope remains expandable."
   },
   "authenticatedSweep": {
-    "status": "pending",
-    "summary": "Earlier candidate checked separately. The visual Launch follow-up needs its own final authenticated check before production."
+    "status": "passed",
+    "summary": "CI 47513641854 on merged 96f0ef5 completed its protected Preview contracts and authenticated read-only sweep; production workflow reruns both."
   },
   "deploymentTarget": {
     "project": "otp-site",
-    "previewUrl": "https://otp-site-git-feature-nexus-only-true-perspective.vercel.app",
+    "previewUrl": "https://otp-site-br8br1ixc-only-true-perspective.vercel.app",
     "aliases": [
       "https://www.onlytrueperspective.tech",
       "https://onlytrueperspective.tech"
