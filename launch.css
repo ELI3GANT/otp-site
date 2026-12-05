@@ -2314,3 +2314,27 @@ html[data-theme="light"] .launch-journey-strip span {
 .launch-starter-scope { max-width: 62ch; margin-block: 10px 0; color: var(--text-secondary); font-size: .875rem; line-height: 1.5; }
 .launch-starter-scope strong { color: var(--text-primary); }
 .launch-starter-scope a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Short, expandable configuration and an unclipped order action on phones. */
+.launch-option-note { color: var(--text-secondary); font-size: .875rem; }
+.launch-options { border: 1px solid var(--border-default); border-radius: 12px; padding-inline: 14px; }
+.launch-options summary { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 48px; font-size: .9rem; font-weight: 600; list-style: none; }
+.launch-options summary::-webkit-details-marker { display: none; }
+.launch-options summary::after { content: '+'; margin-inline-start: auto; font-size: 1.1rem; }
+.launch-options[open] summary::after { content: '−'; }
+.launch-options > .launch-tile-grid { padding-bottom: 14px; }
+.launch-feature-tile:focus-within, .launch-pill-tile:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
+html:not([data-theme="light"]) .launch-page {
+  --surface-primary: #101114;
+  --surface-secondary: #191b21;
+  --text-primary: #f5f4ef;
+  --text-secondary: #c0c4cf;
+  --border-default: #383d49;
+}
+html:not([data-theme="light"]) .launch-page .public-brand img { filter: brightness(0) invert(1); }
+html:not([data-theme="light"]) .launch-page .public-paper { background: var(--surface-secondary); color: var(--text-primary); --paper-muted: var(--text-secondary); }
+@media (max-width: 1024px) {
+  .launch-mobile-bar-meta span { color: inherit; }
+  .launch-mobile-bar .public-button { min-height: 44px; gap: 8px; }
+  html[data-theme="light"] .launch-mobile-bar { background: #fff; color: #181914; border-color: #c8cdc0; }
+}
