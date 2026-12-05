@@ -13,7 +13,11 @@ async function main() {
   window.eval(read('vault/launch.js'));
   const page = window.document;
   const schema = JSON.parse(page.querySelector('script[type="application/ld+json"]').textContent);
-  assert.equal(schema.operatingSystem, 'iOS 26.0 or later');
+  assert.equal(schema.operatingSystem, 'iOS 18.0 or later, iPadOS 18.0 or later');
+  assert.equal(schema.softwareVersion, '1.4.0');
+  assert.equal(schema.offers.price, '9.99');
+  assert.match(page.querySelector('.intro').textContent, /Snippet Studio/);
+  assert.doesNotMatch(page.body.textContent, /VAULT 1\.0|iOS 26/);
   assert.equal(page.querySelector('.explore').href, 'https://apps.apple.com/app/id6814101540');
   assert.ok(page.querySelector('.answers a[href="https://apps.apple.com/app/id6814101540"]'), 'App Store is reachable after the product overview');
   for (const name of ['library', 'signal', 'artist-setup', 'onboarding', 'player']) {

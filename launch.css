@@ -2310,3 +2310,7 @@ html[data-theme="light"] .launch-journey-strip span {
     grid-template-columns: 1fr;
   }
 }
+
+.launch-starter-scope { max-width: 62ch; margin-block: 10px 0; color: var(--text-secondary); font-size: .875rem; line-height: 1.5; }
+.launch-starter-scope strong { color: var(--text-primary); }
+.launch-starter-scope a { text-decoration: underline; text-underline-offset: 3px; }

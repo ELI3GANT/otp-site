@@ -163,3 +163,30 @@ html[data-theme="light"] .home-launch-feature {
 .home-feature-video{opacity:0;transition:opacity 240ms ease}
 .home-feature-video.is-video-ready{opacity:1}
 @media(prefers-reduced-motion:reduce){.home-feature-video{display:none!important}}
+
+/* Buyer-first homepage */
+.home-hero .home-wordmark { font-size: clamp(3rem, 10vw, 8.45rem); padding-block: clamp(24px, 4.2vw, 62px) 20px; }
+.home-hero .home-hero-bottom { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: clamp(24px, 5vw, 88px); padding-block: 8px 24px; }
+.home-hero-offer { display: grid; gap: 18px; }
+.home-hero-offer em { font-size: .9em; }
+.home-hero-offer .home-hero-actions { gap: 4px; }
+.home-hero-proof { display: grid; gap: 9px; max-width: 430px; width: 100%; justify-self: end; color: var(--text-primary); }
+.home-hero-proof img { width: 100%; height: auto; aspect-ratio: 2.5; object-fit: cover; object-position: center 20%; border-radius: 10px; border: 1px solid var(--border-default); }
+.home-hero-proof > span { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.home-hero-proof small, .home-hero-proof strong { display: block; }
+.home-hero-proof small { color: var(--text-secondary); font: .625rem var(--font-mono); letter-spacing: .12em; margin-bottom: 3px; }
+.home-hero-proof strong { font-size: .875rem; }
+.home-hero-proof:hover strong, .home-hero-index a:hover { text-decoration: underline; }
+.home-hero-index a { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
+.home-hero .home-hero-index { padding-top: 4px; }
+.home-universe { border-top: 1px solid var(--border-default); }
+.home-universe summary { cursor: pointer; padding-block: 20px; color: var(--text-primary); }
+.home-universe summary span { margin-inline: 6px 12px; color: var(--text-secondary); font: .7rem var(--font-mono); text-transform: uppercase; }
+@media (max-width: 680px) {
+  .home-hero { padding-top: 18px; }
+  .home-hero .home-wordmark { font-size: clamp(2.8rem, 12.3vw, 5rem); padding-block: 27px 16px; }
+  .home-hero .home-hero-bottom { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-block: 6px 16px; }
+  .home-hero-offer { gap: 12px; }
+  .home-hero-proof { justify-self: start; }
+  .home-hero-proof img { aspect-ratio: 3.2; }
+}
