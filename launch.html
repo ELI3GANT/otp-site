@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <script src="/theme-chrono.js?v=20261205-theme-preference"></script>
   <link rel="stylesheet" href="/public-system.css?v=20261127-ascension-v1" />
-  <link rel="stylesheet" href="/launch.css?v=20261205-order-trust" />
+  <link rel="stylesheet" href="/launch.css?v=20261205-proof-gallery" />
   <link rel="stylesheet" href="/launch-proof.css?v=20261127-ascension-v1" />
   <script src="/otp-motion-controller.js?v=20261125-otp-motion-v1" defer></script>
   <script src="/public-motion.js?v=20261125-otp-commerce-v5" defer></script>
@@ -27,7 +27,7 @@
   <script src="/launch-media-manifest.js?v=20261125-otp-commerce-v5" defer></script>
   <script src="/launch-proof-components.js?v=20261125-otp-commerce-v5" defer></script>
   <script src="/launch-context.js?v=20261125-otp-commerce-v5" defer></script>
-  <script src="/launch.js?v=20261205-order-trust" defer></script>
+  <script src="/launch.js?v=20261205-proof-gallery" defer></script>
 <style>
 .starter-proof-layout{row-gap:18px;align-items:start}
 @media(min-width:1025px){.starter-proof-layout .starter-proof{grid-column:2;grid-row:1 / span 2;align-self:start}.starter-proof-details{grid-column:1}}
@@ -88,7 +88,7 @@
         <h1 id="launch-title" class="public-title">A custom website for<br class="starter-wide-break"> your business. <span class="starter-price">$199.</span></h1>
         <p class="public-lead public-muted">One mobile-ready page for your services, your work, and a clear way for customers to reach you.</p>
         <div class="launch-hero-actions">
-          <a id="lc-hero-direct-btn" href="#configurator" class="public-button">Review my $199 order</a>
+          <a id="lc-hero-direct-btn" href="#configurator" class="public-button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h12v10H6zm2 0V7a4 4 0 0 1 8 0v4m-4 4v2"/></svg><span>Review my $199 order</span></a>
           <a class="starter-demo-button" href="/starter-tide-and-torque.html" data-starter-demo-open>Try the Starter example</a>
         </div>
       </div>
@@ -122,8 +122,36 @@
           <a id="lc-pathway-custom" href="#configurator">Need more than one page? Get a custom quote</a>
           <a href="/start-project?source=launch-starter">Confirm your domain, hosting, or revision needs before ordering</a>
           <a href="/start-project?source=launch-pathway&amp;mode=consultation">Request a planning call</a>
+          <a class="starter-gallery-link" href="#starter-examples">See all website examples</a>
         </div>
       </div>
+    </section>
+
+
+    <section id="starter-examples" class="public-wrap starter-gallery" aria-labelledby="starter-gallery-title">
+      <div class="starter-gallery-heading">
+        <div><span class="starter-gallery-kicker"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2m3 16h2"/></svg> $199 Starter examples</span><h2 id="starter-gallery-title" class="public-heading">See your kind of website.</h2></div>
+        <p>Three fictional businesses. Same one-page scope. Tap any example to try it.</p>
+      </div>
+      <div class="starter-example-grid">
+          <a class="starter-example-card theme-green" href="/starter-tide-and-torque.html">
+            <img src="/starter-tide-and-torque-art.webp" width="1200" height="800" alt="" loading="lazy">
+            <div class="starter-example-info"><span>Auto detailing · $199 Starter</span><strong>Tide &amp; Torque</strong><small>Services and a quote inquiry</small></div>
+          </a>
+          <a class="starter-example-card theme-rose" href="/starter-bloom-room.html">
+            <img src="/starter-bloom-room-art.webp" width="1200" height="800" alt="" loading="lazy">
+            <div class="starter-example-info"><span>Florist · $199 Starter</span><strong>Bloom Room</strong><small>Wedding florals and consultations</small></div>
+          </a>
+          <a class="starter-example-card theme-amber" href="/starter-first-light.html">
+            <img src="/starter-first-light-art.webp" width="1200" height="800" alt="" loading="lazy">
+            <div class="starter-example-info"><span>Coffee shop · $199 Starter</span><strong>First Light</strong><small>Menu highlights and event inquiries</small></div>
+          </a>
+      </div>
+      <a class="starter-systems-card" href="/systems-fieldflow.html">
+        <div class="starter-systems-copy"><span class="starter-gallery-kicker"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></svg> Custom Systems · Quoted separately</span>
+        <strong>See a job move from request to dispatch.</strong><small>Try FieldFlow with sample data. Not part of the $199 Starter.</small></div>
+        <span class="starter-systems-reveal">Try systems demo</span>
+      </a>
     </section>
 
     <section id="catalog" class="public-paper public-section launch-catalog-section" aria-labelledby="catalog-heading">

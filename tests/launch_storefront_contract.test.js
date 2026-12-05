@@ -150,6 +150,16 @@ assert.ok(reviewDialog.textContent.includes('$199') && reviewDialog.textContent.
 assert.ok(reviewDialog.textContent.includes('Apple Pay'), 'Order review mentions supported digital wallets');
 assert.ok(reviewDialog.textContent.includes('One-time payment'));
 assert.ok(reviewDialog.textContent.includes('What happens after payment'));
+assert.equal(reviewDialog.querySelectorAll('.launch-review-steps li').length, 3);
+assert.ok([...reviewDialog.querySelectorAll('.launch-review-steps svg')].every(svg => svg.getAttribute('aria-hidden') === 'true'));
+assert.ok(reviewDialog.textContent.includes('Secure checkout by Stripe'));
+const sampleLinks = [...dom.window.document.querySelectorAll('.starter-example-card')];
+assert.equal(sampleLinks.length, 3);
+assert.ok(sampleLinks.every(link => link.href.includes('/starter-') && link.textContent.includes('$199')));
+const systemsLink = dom.window.document.querySelector('.starter-systems-card');
+assert.equal(systemsLink.getAttribute('href'), '/systems-fieldflow.html');
+assert.ok(systemsLink.textContent.includes('Not part of the $199 Starter'));
+
 assert.ok(reviewDialog.querySelector('a[href^="/start-project?source=starter-review-help"]'));
 assert.ok(reviewDialog.querySelector('a[href="/terms"]'));
 assert.equal(reviewDialog.querySelector('.launch-review-scope').open, false);

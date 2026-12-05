@@ -915,6 +915,11 @@
     head.append(titleWrap, closeBtn);
 
     const dueCents = requirements.fixed_price_cents || 19900;
+    const reviewIcon = (path) => `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
+    const lockIcon = reviewIcon('M6 11h12v10H6zm2 0V7a4 4 0 0 1 8 0v4m-4 4v2');
+    const mailIcon = reviewIcon('M3 5h18v14H3zm0 2 9 6 9-6');
+    const buildIcon = reviewIcon('M3 4h18v13H3zm5 17h8m-4-4v4');
+    const reviewCheck = reviewIcon('M20 6 9 17l-5-5');
     const price = document.createElement('section');
     price.className = 'launch-review-price';
     price.setAttribute('aria-label', 'Price and billing');
@@ -927,11 +932,18 @@
     const priceValue = document.createElement('strong');
     priceValue.className = 'launch-review-amount';
     priceValue.textContent = catalog.formatUsd(dueCents);
-    price.append(priceCopy, priceValue);
+    const priceBadge = document.createElement('span');
+    priceBadge.className = 'launch-review-symbol';
+    priceBadge.innerHTML = lockIcon;
+    price.append(priceBadge, priceCopy, priceValue);
 
     const next = document.createElement('section');
     next.className = 'launch-review-next';
-    next.innerHTML = '<h4>What happens after payment</h4><p>Check your order email for next steps. Send us your business details and materials, then we’ll confirm timing and share the site for review before launch.</p>';
+    next.innerHTML = `<h4>What happens after payment</h4><ol class="launch-review-steps">
+      <li>${mailIcon}<div><strong>Check email</strong><small>Send your details</small></div></li>
+      <li>${buildIcon}<div><strong>We build</strong><small>OTP confirms timing</small></div></li>
+      <li>${reviewCheck}<div><strong>You review</strong><small>Before launch</small></div></li>
+    </ol>`;
 
     const scope = document.createElement('details');
     scope.className = 'launch-review-scope';
@@ -949,11 +961,11 @@
 
     const questions = document.createElement('div');
     questions.className = 'launch-review-questions';
-    questions.innerHTML = '<strong>Before you pay</strong><p>Need a domain, hosting, or clarity on revisions? <a href="/start-project?source=starter-review-help" target="_blank" rel="noopener noreferrer">Ask OTP in a new tab</a>. Extra pages, stores, and custom features are quoted separately.</p><a href="/terms" target="_blank" rel="noopener noreferrer">Terms and refund policy (new tab)</a>';
+    questions.innerHTML = '<strong>Before you pay</strong><p>Confirm domain, hosting, or revisions with OTP if needed. Extra pages, stores, and custom features are quoted separately.</p><div class="launch-review-help-links"><a href="/start-project?source=starter-review-help" target="_blank" rel="noopener noreferrer" aria-label="Ask OTP (opens in a new tab)">Ask OTP</a><a href="/terms" target="_blank" rel="noopener noreferrer" aria-label="Terms and refunds (opens in a new tab)">Terms and refunds</a></div>';
 
     const walletNote = document.createElement('p');
     walletNote.className = 'launch-review-wallets';
-    walletNote.textContent = 'No payment on this screen. OnlyTruePerspective LLC uses Stripe for payment. Cards, Apple Pay, Google Pay, and Link appear where eligible.';
+    walletNote.innerHTML = `${lockIcon}<span><strong>Secure checkout by Stripe</strong><small>No payment on this screen. Cards, Apple Pay, Google Pay, and Link where eligible.</small></span>`;
 
     const actions = document.createElement('div');
     actions.className = 'launch-return-actions';
@@ -968,6 +980,7 @@
     cancelBtn.style.width = 'auto';
     cancelBtn.textContent = 'Edit Build';
     actions.append(confirmBtn, cancelBtn);
+    actions.classList.add('launch-review-actions');
 
     const emailField = document.createElement('label');
     emailField.className = 'launch-field';
