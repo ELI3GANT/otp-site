@@ -619,15 +619,17 @@
           ? 'Custom capabilities added: OTP reviews scope and approves exact pricing before payment.'
           : 'Tailored estimate: OTP reviews your brief and sends a private proposal & payment link.');
     }
+    const optionNote = document.getElementById('lc-option-note');
+    if (optionNote) optionNote.hidden = state.selectedServiceId !== 'starter-website';
     if (els.mobileService) els.mobileService.textContent = requirements.service_name;
     if (els.mobilePrice) {
       els.mobilePrice.textContent = requirements.checkout_eligible
-        ? '$199 Fixed Offer · Instant Checkout'
-        : `${catalog.formatUsd(requirements.estimate_min_cents)}–${catalog.formatUsd(requirements.estimate_max_cents)} est. · Owner Approval`;
+        ? '$199 fixed'
+        : `${catalog.formatUsd(requirements.estimate_min_cents)}–${catalog.formatUsd(requirements.estimate_max_cents)} est.`;
     }
     const mobileCta = document.getElementById('lc-mobile-cta');
     if (mobileCta) {
-      mobileCta.textContent = requirements.checkout_eligible ? 'Review $199 Plan ↗' : 'Request Build ↗';
+      mobileCta.textContent = requirements.checkout_eligible ? 'Review $199' : 'Review estimate';
     }
 
     if (els.summaryRows) {
@@ -1412,6 +1414,12 @@
     els.assetsInput?.addEventListener('change', (e) => handleAssetUpload(e.target.files));
     els.submitBtn?.addEventListener('click', submitProposalRequest);
     els.checkoutBtn?.addEventListener('click', startStarterCheckout);
+    document.getElementById('lc-mobile-cta')?.addEventListener('click', (event) => {
+      const { requirements } = catalog.computeLaunchEstimate(currentPayload());
+      if (!requirements.checkout_eligible) return;
+      event.preventDefault();
+      if (!document.getElementById('lc-order-review-modal')) startStarterCheckout();
+    });
     const jumpDirectStarter = (event) => {
       event.preventDefault();
       if (document.getElementById('lc-order-review-modal')) return;
