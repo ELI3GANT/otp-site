@@ -190,3 +190,24 @@ html[data-theme="light"] .home-launch-feature {
   .home-hero-proof { justify-self: start; }
   .home-hero-proof img { aspect-ratio: 3.2; }
 }
+
+/* Keep contrast in OTP Night, including the formerly light portfolio bands. */
+html:not([data-theme="light"]) .home-page {
+  --surface-primary: #101114;
+  --surface-secondary: #191b21;
+  --text-primary: #f5f4ef;
+  --text-secondary: #c0c4cf;
+  --border-default: #383d49;
+}
+html:not([data-theme="light"]) .home-page .public-brand img { filter: brightness(0) invert(1); }
+html:not([data-theme="light"]) .home-page .public-paper {
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+  --paper-muted: var(--text-secondary);
+  --paper-rule: var(--border-default);
+}
+html:not([data-theme="light"]) .home-page .home-feature { background: #22252d; color: var(--text-primary); }
+html:not([data-theme="light"]) .home-page .home-archive-entry { border-color: var(--border-default); }
+html:not([data-theme="light"]) .home-page .home-systems-preview { background: #121419; }
+html:not([data-theme="light"]) .home-page .public-atmosphere::before { opacity: .65; }
+html:not([data-theme="light"]) .home-page .public-atmosphere::after { opacity: .45; }

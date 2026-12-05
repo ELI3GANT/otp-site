@@ -8,9 +8,13 @@
     "index.html",
     "launch.css",
     "launch.html",
+    "launch.js",
     "release-manifest.json",
     "tests/homepage_visual_contract.test.js",
+    "tests/launch_storefront_contract.test.js",
+    "tests/theme.test.js",
     "tests/vault_web_presence_contract.test.js",
+    "theme-chrono.js",
     "vault/index.html"
   ],
   "excludedDirtyFiles": [],
@@ -30,7 +34,7 @@
     },
     {
       "command": "npm test",
-      "status": "passed (60 master suite entries; live API offline check skipped)"
+      "status": "pending (final dark mode candidate CI)"
     },
     {
       "command": "npm run security:scan",
@@ -42,11 +46,11 @@
     },
     {
       "command": "npm run master_test:ci",
-      "status": "passed (protected Preview live contracts in GitHub Actions run 47512135230)"
+      "status": "pending (protected preview credentials)"
     },
     {
       "command": "npm run qa:preview:sweep",
-      "status": "passed (authenticated read-only Preview sweep in GitHub Actions run 47512135230)"
+      "status": "pending (authenticated preview credentials)"
     },
     {
       "command": "git diff --check; node --check home-universe.js",
@@ -55,15 +59,15 @@
   ],
   "browserQa": {
     "status": "passed",
-    "summary": "Isolated Chromium at 320, 390 and 1440 px: homepage, motion opt-in and return, dark/light on desktop, Starter order review, brand case study link, VAULT and existing Archive, Portal, Booking and Signal routes. No checkout submission. Physical phone not tested. The hosted candidate returned expected content on Home, Launch, VAULT, Archive, Booking, Portal, Signal, and the Universe loader."
+    "summary": "Isolated Chromium at 320, 390 and 1440 px. System night mode, white logo, day override and persistence, dark portfolio sections, collapsed optional settings with preserved Starter defaults, direct mobile order review at $199, and existing Archive, VAULT, Portal, Booking and Signal routes. No payment or physical iPhone test."
   },
   "authenticatedSweep": {
-    "status": "passed",
-    "summary": "GitHub Actions run 47512135230 on merged candidate d154f7c completed protected Preview contract checks and authenticated read-only sweep. The production workflow reruns its gates."
+    "status": "pending",
+    "summary": "The earlier candidate passed CI 47512135230. The dark-mode and Launch follow-up must complete its final protected CI before production."
   },
   "deploymentTarget": {
     "project": "otp-site",
-    "previewUrl": "https://otp-site-nifmcnceb-only-true-perspective.vercel.app",
+    "previewUrl": "https://otp-site-git-feature-nexus-only-true-perspective.vercel.app",
     "aliases": [
       "https://www.onlytrueperspective.tech",
       "https://onlytrueperspective.tech"
