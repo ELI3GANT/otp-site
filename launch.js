@@ -901,7 +901,7 @@
     const titleWrap = document.createElement('div');
     const kicker = document.createElement('span');
     kicker.className = 'public-label';
-    kicker.textContent = 'Order Review · Approved Fixed Pricing';
+    kicker.textContent = 'OTP Launch · Order review';
     const h3 = document.createElement('h3');
     h3.id = 'lc-review-title';
     h3.textContent = `Confirm ${service.name}`;
@@ -914,26 +914,28 @@
     closeBtn.textContent = '×';
     head.append(titleWrap, closeBtn);
 
-    const hero = document.createElement('div');
-    hero.className = 'launch-review-hero';
-    const img = document.createElement('img');
-    img.src = service.previewImage || '/assets/services/starter-website.webp';
-    img.alt = service.name;
-    img.width = 1280;
-    img.height = 800;
-    const heroMeta = document.createElement('div');
-    const heroTitle = document.createElement('strong');
-    heroTitle.textContent = service.name;
-    const heroTime = document.createElement('div');
-    heroTime.className = 'public-muted';
-    heroTime.style.fontSize = '0.82rem';
-    heroTime.textContent = `Estimated timeline: ${service.timeline}`;
-    heroMeta.append(heroTitle, heroTime);
-    hero.append(img, heroMeta);
+    const dueCents = requirements.fixed_price_cents || 19900;
+    const price = document.createElement('section');
+    price.className = 'launch-review-price';
+    price.setAttribute('aria-label', 'Price and billing');
+    const priceCopy = document.createElement('div');
+    const priceLabel = document.createElement('strong');
+    priceLabel.textContent = 'One-time payment';
+    const priceHint = document.createElement('p');
+    priceHint.textContent = '$0 remaining for this Starter order.';
+    priceCopy.append(priceLabel, priceHint);
+    const priceValue = document.createElement('strong');
+    priceValue.className = 'launch-review-amount';
+    priceValue.textContent = catalog.formatUsd(dueCents);
+    price.append(priceCopy, priceValue);
 
-    const incHeading = document.createElement('span');
-    incHeading.className = 'public-label';
-    incHeading.textContent = 'Included Deliverables';
+    const next = document.createElement('section');
+    next.className = 'launch-review-next';
+    next.innerHTML = '<h4>What happens after payment</h4><p>Check your order email for next steps. Send us your business details and materials, then we’ll confirm timing and share the site for review before launch.</p>';
+
+    const scope = document.createElement('details');
+    scope.className = 'launch-review-scope';
+    scope.innerHTML = '<summary>See what’s included</summary>';
     const ul = document.createElement('ul');
     ul.className = 'launch-review-list';
     (requirements.deliverables || service.deliverables || []).forEach((d) => {
@@ -941,29 +943,17 @@
       li.textContent = d;
       ul.append(li);
     });
+    const timeline = document.createElement('p');
+    timeline.textContent = `Estimated build: ${service.timeline}. Timing is confirmed after we review your materials.`;
+    scope.append(ul, timeline);
 
-    const totals = document.createElement('div');
-    totals.className = 'launch-review-totals';
-    const dueCents = requirements.fixed_price_cents || 19900;
-    [
-      ['Selected Enhancements', requirements.enhancements?.length ? requirements.enhancements.map((e) => e.label).join(', ') : 'None added', false],
-      ['Total Investment', catalog.formatUsd(dueCents), false],
-      ['Remaining Balance After Payment', '$0', false],
-      ['Approved Amount Due Today', catalog.formatUsd(dueCents), true]
-    ].forEach(([k, v, isDue]) => {
-      const row = document.createElement('div');
-      row.className = `launch-review-row${isDue ? ' is-due' : ''}`;
-      const s1 = document.createElement('span');
-      s1.textContent = k;
-      const s2 = document.createElement('strong');
-      s2.textContent = v;
-      row.append(s1, s2);
-      totals.append(row);
-    });
+    const questions = document.createElement('div');
+    questions.className = 'launch-review-questions';
+    questions.innerHTML = '<strong>Before you pay</strong><p>Need a domain, hosting, or clarity on revisions? <a href="/start-project?source=starter-review-help" target="_blank" rel="noopener noreferrer">Ask OTP in a new tab</a>. Extra pages, stores, and custom features are quoted separately.</p><a href="/terms" target="_blank" rel="noopener noreferrer">Terms and refund policy (new tab)</a>';
 
     const walletNote = document.createElement('p');
     walletNote.className = 'launch-review-wallets';
-    walletNote.textContent = 'Encrypted Stripe Checkout · Supports Credit & Debit Cards, Apple Pay, Google Pay, and Link when eligible on your device.';
+    walletNote.textContent = 'No payment on this screen. OnlyTruePerspective LLC uses Stripe for payment. Cards, Apple Pay, Google Pay, and Link appear where eligible.';
 
     const actions = document.createElement('div');
     actions.className = 'launch-return-actions';
@@ -982,7 +972,7 @@
     const emailField = document.createElement('label');
     emailField.className = 'launch-field';
     const emailLabel = document.createElement('span');
-    emailLabel.textContent = 'Email address for your order';
+    emailLabel.textContent = 'Email for order updates';
     const reviewEmail = document.createElement('input');
     reviewEmail.id = 'lc-review-email';
     reviewEmail.type = 'email';
@@ -996,7 +986,7 @@
     reviewStatus.setAttribute('role', 'alert');
     reviewStatus.hidden = true;
 
-    dialog.append(head, hero, incHeading, ul, totals, emailField, walletNote, reviewStatus, actions);
+    dialog.append(head, price, next, scope, questions, emailField, walletNote, reviewStatus, actions);
     backdrop.append(dialog);
     document.body.append(backdrop);
 
@@ -1007,6 +997,20 @@
     };
     const onKey = (e) => {
       if (e.key === 'Escape' && !confirmBtn.disabled) cleanup();
+      if (e.key !== 'Tab') return;
+      const controls = [...dialog.querySelectorAll('a[href], button, input, summary')]
+        .filter((el) => !el.disabled && el.getClientRects().length);
+      if (!controls.length) { e.preventDefault(); return; }
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      const active = document.activeElement;
+      if (e.shiftKey && (active === first || active === dialog || !dialog.contains(active))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (active === last || !dialog.contains(active))) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     document.addEventListener('keydown', onKey);
     closeBtn.addEventListener('click', () => cleanup());

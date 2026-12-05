@@ -2375,3 +2375,29 @@ html:not([data-theme="light"]) .launch-page .launch-service-card :is(.launch-car
   .launch-category-tabs { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
   .launch-category-tabs .launch-cat-tab { padding: 7px 9px; }
 }
+
+/* Compact, scan-first order review. Payment still happens in Stripe. */
+.launch-review-dialog { width: min(100%, 550px); max-height: min(92dvh, 780px); gap: 11px; overscroll-behavior: contain; }
+.launch-review-dialog h3 { margin: 3px 0 0; font-size: clamp(1.2rem, 4vw, 1.55rem); line-height: 1.15; }
+.launch-review-dialog .launch-review-head button { flex: 0 0 44px; width: 44px; min-height: 44px; }
+.launch-review-price { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 12px 14px; border: 1px solid var(--border-default); border-radius: 13px; background: var(--surface-secondary); }
+.launch-review-price p, .launch-review-next p, .launch-review-questions p, .launch-review-scope p, .launch-review-wallets { margin: 3px 0 0; color: var(--text-secondary); line-height: 1.45; font-size: .87rem; }
+.launch-review-amount { font-size: clamp(1.6rem, 5vw, 2.1rem); letter-spacing: -.05em; white-space: nowrap; }
+.launch-review-next h4, .launch-review-questions strong { margin: 0; font-size: .94rem; }
+.launch-review-scope { padding: 9px 11px; border: 1px solid var(--border-default); border-radius: 9px; }
+.launch-review-scope summary { cursor: pointer; font-size: .9rem; font-weight: 700; }
+.launch-review-scope[open] .launch-review-list { margin-top: 9px; }
+.launch-review-questions { padding: 10px 12px; border-left: 3px solid var(--accent-otp); background: var(--surface-secondary); border-radius: 6px; font-size: .87rem; }
+.launch-review-questions a { color: var(--text-primary); text-decoration: underline; text-underline-offset: 2px; }
+.launch-review-questions > a { display: inline-block; margin-top: 6px; }
+.launch-review-dialog .launch-field { margin: 0; gap: 4px; }
+.launch-review-dialog .launch-review-wallets { font-size: .8rem; margin: 0; }
+.launch-review-dialog .launch-return-actions { margin: 0; }
+.launch-review-dialog .launch-return-actions button { min-height: 44px; }
+.starter-preview-notice { margin: 0; padding: 8px; border-radius: 6px; background: var(--surface-secondary); }
+@media (max-width: 540px) {
+  .launch-review-backdrop { padding: 8px; }
+  .launch-review-dialog { padding: 13px; }
+  .launch-review-dialog .launch-return-actions { flex-direction: column; align-items: stretch; }
+  .launch-review-dialog .launch-return-actions .public-button { width: 100%; justify-content: center; }
+}

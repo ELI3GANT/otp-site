@@ -148,6 +148,12 @@ const reviewDialog = dom.window.document.getElementById('lc-order-review-modal')
 assert.ok(reviewDialog, 'Order review modal opens before checkout');
 assert.ok(reviewDialog.textContent.includes('$199') && reviewDialog.textContent.includes('$0'), 'Order review displays due today and remaining balance');
 assert.ok(reviewDialog.textContent.includes('Apple Pay'), 'Order review mentions supported digital wallets');
+assert.ok(reviewDialog.textContent.includes('One-time payment'));
+assert.ok(reviewDialog.textContent.includes('What happens after payment'));
+assert.ok(reviewDialog.querySelector('a[href^="/start-project?source=starter-review-help"]'));
+assert.ok(reviewDialog.querySelector('a[href="/terms"]'));
+assert.equal(reviewDialog.querySelector('.launch-review-scope').open, false);
+assert.equal(reviewDialog.querySelectorAll('.launch-review-amount').length, 1);
 dom.window.close();
 
 // Expired checkout recovery rotates only the payment attempt idempotency token.
