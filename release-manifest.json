@@ -35,44 +35,48 @@
   "testsRun": [
     {
       "command": "npm run contracts:verify",
-      "status": "pending exact release evidence"
+      "status": "passed (pinned contract verification on Linux and Windows); merged CI 47548533726"
     },
     {
       "command": "npm test",
-      "status": "pending exact release evidence"
+      "status": "passed (60 local checks and both CI master suites); merged CI 47548533726"
     },
     {
       "command": "npm run security:scan",
-      "status": "pending exact release evidence"
+      "status": "passed (CI Linux and Windows); merged CI 47548533726"
     },
     {
       "command": "npm run build:speed-insights",
-      "status": "pending exact release evidence"
+      "status": "passed (CI Linux and Windows; existing tracked output unchanged); merged CI 47548533726"
     },
     {
       "command": "npm run master_test:ci",
-      "status": "pending exact release evidence"
+      "status": "passed (protected Preview live contracts); merged CI 47548533726"
     },
     {
       "command": "npm run qa:preview:sweep",
-      "status": "pending exact release evidence"
+      "status": "passed (authenticated read-only fixed QA Preview sweep); merged CI 47548533726"
     },
     {
       "command": "git diff --check; node --check launch.js; node --check bookings.js",
-      "status": "pending exact release evidence"
+      "status": "passed (local exact source and merged CI syntax and whitespace check); merged CI 47548533726"
+    },
+    {
+      "command": "npm run test:e2e",
+      "status": "passed (70 isolated browser checks and merged CI Linux 47548533726)"
     }
   ],
   "browserQa": {
-    "status": "pending",
-    "summary": "Exact release candidate browser verification required."
+    "status": "passed",
+    "summary": "Chromium test widths 320, 390, 768, 1440; light and dark, blocked preview charge, exact Starter $199, custom quote vs Starter split, sticky CTA, optional reference links and negotiated small uploads, three fictional Starter demos and FieldFlow simulation. Planning meeting mocks verified future Eastern date/time, required email, no phone key, and no booking until confirmation. No physical-device test or live customer write."
   },
   "authenticatedSweep": {
-    "status": "pending",
-    "summary": "Protected authenticated CI for exact merged source required; not yet run."
+    "status": "passed",
+    "summary": "Merged main 7e9e7d600e3ceaf31a400073d8f7228ed9dc5e48 GitHub CI 47548533726 passed protected Preview live contracts and authenticated read-only checks. The fixed sandbox retains its original booking-shell expectations; production requires the new three-path shell. Production release workflow repeats the checks."
   },
   "deploymentTarget": {
     "project": "otp-site",
-    "previewUrl": "pending exact release preview",
+    "previewUrl": "https://otp-site-1lzhgyjyg-only-true-perspective.vercel.app",
     "aliases": [
       "https://www.onlytrueperspective.tech",
       "https://onlytrueperspective.tech"
