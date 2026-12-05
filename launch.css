@@ -2462,3 +2462,87 @@ html:not([data-theme="light"]) .launch-page .launch-service-card :is(.launch-car
  .launch-review-questions { padding: 7px 9px; }
  .launch-review-steps li { display: grid; gap: 3px; }
 }
+
+/* Phone-first review: only the details scroll; the next action stays put. */
+.launch-review-backdrop {
+ padding: max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right))
+          max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
+}
+.launch-review-dialog {
+ --review-tint: color-mix(in srgb,var(--accent-otp) 13%,var(--surface-primary));
+ display: grid;
+ grid-template-rows: auto minmax(0,1fr) auto;
+ gap: 0;
+ max-height: min(94vh,800px);
+ max-height: min(94dvh,800px);
+ padding: 0;
+ overflow: hidden;
+}
+.launch-review-dialog:focus-visible { outline-offset: 2px; }
+.launch-review-dialog .launch-review-head {
+ padding: 13px 16px 9px;
+ align-items: center;
+ background: linear-gradient(118deg,var(--review-tint),var(--surface-primary) 68%);
+}
+.launch-review-dialog .launch-review-head button {
+ background: var(--surface-secondary);
+ border-color: var(--border-default);
+ color: var(--text-primary);
+ border-radius: 12px;
+}
+.launch-review-scroll {
+ display: grid;
+ align-content: start;
+ min-height: 0;
+ gap: 9px;
+ overflow: auto;
+ overscroll-behavior: contain;
+ padding: 2px 16px 11px;
+ scrollbar-width: thin;
+ -webkit-overflow-scrolling: touch;
+}
+.launch-review-footer {
+ position: relative;
+ z-index: 1;
+ display: grid;
+ gap: 6px;
+ padding: 10px 16px max(8px,env(safe-area-inset-bottom));
+ border-top: 1px solid var(--border-default);
+ background: var(--surface-primary);
+ box-shadow: 0 -6px 18px color-mix(in srgb,var(--text-primary) 8%,transparent);
+}
+.launch-review-footer .launch-field input { font-size: 16px; }
+.launch-review-footer .launch-review-actions { display: grid; grid-template-columns: minmax(0,1fr) auto; }
+.launch-review-footer .launch-review-actions .public-button { width: 100%; justify-content: center; }
+.launch-review-footer .launch-review-actions .launch-secondary-btn { min-height: 44px; }
+.launch-review-handoff { margin: 0; color: var(--text-secondary); font-size: .79rem; text-align: center; }
+.launch-review-price {
+ border-color: color-mix(in srgb,var(--accent-otp) 36%,var(--border-default));
+ background: linear-gradient(115deg,var(--review-tint),var(--surface-secondary) 79%);
+}
+.launch-review-amount { font-size: clamp(1.9rem,6vw,2.45rem); }
+.launch-review-symbol { color: var(--text-primary); background: var(--surface-primary); }
+.launch-review-steps li { background: var(--surface-secondary); }
+.launch-review-steps li svg, .launch-review-included-title svg, .launch-review-questions svg { color: var(--text-primary); }
+.launch-review-scope summary { display: flex; align-items: center; gap: 8px; justify-content: space-between; min-height: 30px; }
+.launch-review-scope summary::-webkit-details-marker { display: none; }
+.launch-review-included-title,.launch-review-questions > strong { display: flex; align-items: center; gap: 7px; }
+.launch-review-included-title svg,.launch-review-questions svg { width: 16px; height: 16px; flex: 0 0 16px; }
+.launch-review-chevron { line-height: 1; font-size: 1.15rem; }
+.launch-review-scope[open] .launch-review-chevron { transform: rotate(180deg); }
+.launch-review-scope .launch-review-list { padding-left: 19px; }
+.launch-review-scope .launch-review-list li::marker { content: '✓  '; }
+.launch-review-dialog .launch-review-wallets { padding: 0 2px; }
+@media (max-width: 420px) {
+ .launch-review-dialog .launch-review-head { padding-inline: 12px; }
+ .launch-review-scroll, .launch-review-footer { padding-inline: 12px; }
+ .launch-review-footer .launch-review-actions { grid-template-columns: 1fr; gap: 0; }
+ .launch-review-footer .launch-review-actions .launch-secondary-btn { justify-self: center; margin-block: -3px; }
+}
+@media (max-height: 470px) {
+ .launch-review-dialog .launch-review-head { padding-block: 4px; }
+ .launch-review-dialog h3 { font-size: 1.1rem; margin: 0; }
+ .launch-review-footer { gap: 3px; padding-block: 5px; }
+ .launch-review-footer .launch-review-actions { grid-template-columns: minmax(0,1fr) auto; }
+ .launch-review-handoff { font-size: .72rem; }
+}

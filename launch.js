@@ -927,7 +927,7 @@
     const priceLabel = document.createElement('strong');
     priceLabel.textContent = 'One-time payment';
     const priceHint = document.createElement('p');
-    priceHint.textContent = '$0 remaining for this Starter order.';
+    priceHint.textContent = '$0 remaining on this order.';
     priceCopy.append(priceLabel, priceHint);
     const priceValue = document.createElement('strong');
     priceValue.className = 'launch-review-amount';
@@ -947,7 +947,7 @@
 
     const scope = document.createElement('details');
     scope.className = 'launch-review-scope';
-    scope.innerHTML = '<summary>See what’s included</summary>';
+    scope.innerHTML = `<summary><span class="launch-review-included-title">${reviewCheck} See what’s included</span><span class="launch-review-chevron" aria-hidden="true">⌄</span></summary>`;
     const ul = document.createElement('ul');
     ul.className = 'launch-review-list';
     (requirements.deliverables || service.deliverables || []).forEach((d) => {
@@ -961,11 +961,11 @@
 
     const questions = document.createElement('div');
     questions.className = 'launch-review-questions';
-    questions.innerHTML = '<strong>Before you pay</strong><p>Confirm domain, hosting, or revisions with OTP if needed. Extra pages, stores, and custom features are quoted separately.</p><div class="launch-review-help-links"><a href="/start-project?source=starter-review-help" target="_blank" rel="noopener noreferrer" aria-label="Ask OTP (opens in a new tab)">Ask OTP</a><a href="/terms" target="_blank" rel="noopener noreferrer" aria-label="Terms and refunds (opens in a new tab)">Terms and refunds</a></div>';
+    questions.innerHTML = `<strong>${reviewIcon('M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20m0-11v5m0-8h.01')} Before you pay</strong><p>Confirm domain, hosting, or revisions with OTP if needed. Extra pages, stores, and custom features are quoted separately.</p><div class="launch-review-help-links"><a href="/start-project?source=starter-review-help" target="_blank" rel="noopener noreferrer" aria-label="Ask OTP (opens in a new tab)">Ask OTP</a><a href="/terms" target="_blank" rel="noopener noreferrer" aria-label="Terms and refunds (opens in a new tab)">Terms and refunds</a></div>`;
 
     const walletNote = document.createElement('p');
     walletNote.className = 'launch-review-wallets';
-    walletNote.innerHTML = `${lockIcon}<span><strong>Secure checkout by Stripe</strong><small>No payment on this screen. Cards, Apple Pay, Google Pay, and Link where eligible.</small></span>`;
+    walletNote.innerHTML = `${lockIcon}<span><strong>Pay securely with Stripe</strong><small>Cards, Apple Pay, Google Pay, and Link where eligible.</small></span>`;
 
     const actions = document.createElement('div');
     actions.className = 'launch-return-actions';
@@ -999,7 +999,17 @@
     reviewStatus.setAttribute('role', 'alert');
     reviewStatus.hidden = true;
 
-    dialog.append(head, price, next, scope, questions, emailField, walletNote, reviewStatus, actions);
+    const reviewBody = document.createElement('div');
+    reviewBody.className = 'launch-review-scroll';
+    reviewBody.append(price, next, scope, questions);
+    const reviewFooter = document.createElement('div');
+    reviewFooter.className = 'launch-review-footer';
+    const handoffNote = document.createElement('p');
+    handoffNote.className = 'launch-review-handoff';
+    handoffNote.textContent = 'No payment on this screen.';
+    reviewFooter.append(emailField, reviewStatus, actions, handoffNote);
+    reviewBody.append(walletNote);
+    dialog.append(head, reviewBody, reviewFooter);
     backdrop.append(dialog);
     document.body.append(backdrop);
 
