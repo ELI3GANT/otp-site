@@ -724,63 +724,106 @@
     }
   }
 
-  async function handleAssetUpload(files) {
-    if (!files || !files.length) return;
-    const selected = Array.from(files).slice(0, 3);
-    state.uploadedAssets = [];
-    if (els.assetList) els.assetList.replaceChildren();
+  const MAX_SMALL_UPLOAD_BYTES = 4 * 1024 * 1024;
+  const MAX_SMALL_UPLOAD_FILES = 5;
+  const referenceFileTypes = new Set(['image/png', 'image/jpeg', 'image/webp', 'image/heic', 'image/heif', 'application/pdf']);
+  let uploadConfig = null;
+  let uploadBusy = false;
 
-    let session = null;
+  function attachmentStatus(message) {
+    const label = document.getElementById('lc-upload-message');
+    if (label) label.textContent = message;
+  }
+
+  async function loadAttachmentAvailability() {
     try {
-      const res = await fetch('/api/bookings/upload-session', { method: 'POST', headers: { Accept: 'application/json' } });
-      if (res.ok) session = await res.json();
-    } catch (_) { /* offline fallback records safe metadata */ }
-
-    if (session?.upload_token && session?.booking_token) {
-      state.uploadSession = { bookingToken: session.booking_token, uploadToken: session.upload_token };
-      state.bookingToken = session.booking_token;
-    }
-
-    for (const file of selected) {
-      if (file.size > 10 * 1024 * 1024) {
-        setStatus(`Skipped ${file.name}: exceeds 10MB limit.`, true);
-        continue;
+      const res = await fetch('/api/bookings/config', { headers: { Accept: 'application/json' } });
+      const data = res.ok ? await res.json() : null;
+      if (data?.upload?.supported === true) {
+        uploadConfig = data.upload;
+        document.getElementById('lc-asset-picker')?.removeAttribute('hidden');
+        if (els.assetsInput) els.assetsInput.disabled = false;
+        attachmentStatus('Add small files in one or more batches.');
+        return;
       }
-      const meta = { id: '', name: file.name, type: file.type, size: file.size, uploaded: false };
-      let fallbackNotice = '';
-      if (session?.upload_token && session?.booking_token) {
-        try {
-          const uploadRes = await fetch(`/api/bookings/upload?file_name=${encodeURIComponent(file.name)}&file_type=${encodeURIComponent(file.type)}&file_size=${file.size}`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': file.type || 'application/octet-stream',
-              'x-booking-token': session.booking_token,
-              'x-booking-upload-token': session.upload_token
-            },
-            body: file
-          });
-          if (uploadRes.ok) {
-            const upData = await uploadRes.json().catch(() => ({}));
-            meta.uploaded = true;
-            meta.id = String(upData.upload_id || '').trim();
-          } else {
-            fallbackNotice = 'Direct file storage is offline here—file details are noted; add a Drive/Figma link above or upload in your Client Portal after kickoff.';
-          }
-        } catch (_) {
-          fallbackNotice = 'Direct file storage is offline here—file details are noted; add a Drive/Figma link above or upload in your Client Portal after kickoff.';
+    } catch (_) { /* fail closed; links remain available */ }
+    attachmentStatus('Direct attachments are unavailable here. Paste a link to a file or folder instead.');
+  }
+
+  function getReferenceLinks() {
+    const field = document.getElementById('lc-reference-links');
+    const fields = [...new Set(String(field?.value || '').split(/\r?\n/).map((s) => s.trim()).filter(Boolean))];
+    if (fields.length > 8) throw new Error('Add up to 8 reference links, one per line.');
+    for (const link of fields) {
+      let value;
+      try { value = new URL(link); } catch (_) { throw new Error('Use complete http or https reference links, one per line.'); }
+      if (link.length > 300 || !['https:', 'http:'].includes(value.protocol) || value.username || value.password) {
+        throw new Error('Use normal http or https links under 300 characters, without credentials.');
+      }
+    }
+    return fields;
+  }
+
+  async function handleAssetUpload(files) {
+    if (!uploadConfig || uploadBusy || !files?.length) return;
+    const chosen = Array.from(files);
+    const count = state.uploadedAssets.length;
+    let skipped = 0;
+    uploadBusy = true;
+    els.assetsInput.disabled = true;
+    attachmentStatus('Attaching your files…');
+    try {
+      if (!state.uploadSession) {
+        const res = await fetch('/api/bookings/upload-session', { method: 'POST', headers: { Accept: 'application/json' } });
+        const data = res.ok ? await res.json() : null;
+        if (!data?.upload_token || !data?.booking_token) throw new Error('Direct attachments are unavailable. Paste a link to the file or folder.');
+        state.uploadSession = {
+          bookingToken: data.booking_token, uploadToken: data.upload_token,
+          maxFiles: Math.min(MAX_SMALL_UPLOAD_FILES, Number(data.max_files || data.upload?.max_files || uploadConfig.max_files) || 3),
+          maxBytes: Math.min(MAX_SMALL_UPLOAD_BYTES, Number(data.upload?.max_bytes || uploadConfig.max_bytes) || MAX_SMALL_UPLOAD_BYTES),
+          mimeTypes: Array.isArray(data.upload?.allowed_mime_types) ? data.upload.allowed_mime_types : uploadConfig.allowed_mime_types,
+          expiresAt: data.expires_at
+        };
+        state.bookingToken = data.booking_token;
+      }
+      const session = state.uploadSession;
+      if (session.expiresAt && Date.parse(session.expiresAt) <= Date.now()) {
+        throw new Error('This upload session expired. Paste links to your files so you don’t lose the brief.');
+      }
+      const limits = document.getElementById('lc-upload-limits');
+      if (limits) limits.textContent = `${count} of ${session.maxFiles} attached · photos or PDFs, up to ${Math.floor(session.maxBytes / 1048576)} MB each`;
+      for (const file of chosen) {
+        if (state.uploadedAssets.length >= session.maxFiles || !referenceFileTypes.has(file.type) ||
+            (session.mimeTypes && !session.mimeTypes.includes(file.type)) || file.size <= 0 || file.size > session.maxBytes ||
+            state.uploadedAssets.some((a) => a.name === file.name && a.size === file.size && a.lastModified === file.lastModified)) {
+          skipped++;
+          continue;
         }
-      } else {
-        fallbackNotice = 'File details noted with your brief—you can also paste a Google Drive or Figma link above.';
+        const query = new URLSearchParams({file_name:file.name,file_type:file.type,file_size:String(file.size)});
+        const res = await fetch(`/api/bookings/upload?${query}`, {
+          method: 'POST',
+          headers: {'Content-Type':file.type,'x-booking-token':session.bookingToken,'x-booking-upload-token':session.uploadToken},
+          body: file
+        });
+        const data = res.ok ? await res.json() : null;
+        const id = String(data?.upload_id || '').trim();
+        if (!id) { skipped++; continue; }
+        state.uploadedAssets.push({ id, name:file.name, type:file.type, size:file.size, lastModified:file.lastModified, uploaded:true });
+        if (els.assetList) {
+          const li = document.createElement('li');
+          li.textContent = `${file.name} · ${Math.max(1,Math.round(file.size / 1024))} KB · Attached`;
+          els.assetList.append(li);
+        }
       }
-      state.uploadedAssets.push(meta);
-      if (els.assetList) {
-        const li = document.createElement('li');
-        li.textContent = `${meta.name} (${Math.round(meta.size / 1024)} KB) — ${meta.uploaded ? 'uploaded' : 'noted with brief (share link or add in Portal)'}`;
-        els.assetList.append(li);
-      }
-      if (fallbackNotice) setStatus(fallbackNotice, false);
+      if (limits) limits.textContent = `${state.uploadedAssets.length} of ${session.maxFiles} attached · photos or PDFs, up to ${Math.floor(session.maxBytes / 1048576)} MB each`;
+      attachmentStatus(skipped ? `${skipped} not attached. Check count, size, and file type, or paste a link.` : `${state.uploadedAssets.length} attached. You can add more until the limit.`);
+    } catch (error) {
+      attachmentStatus(error.message || 'Some files did not attach. Paste a link instead.');
+    } finally {
+      uploadBusy = false;
+      if (els.assetsInput) { els.assetsInput.disabled = false; els.assetsInput.value = ''; }
+      updateSummary();
     }
-    updateSummary();
   }
 
   function showResult(title, detail, linkHref = '', linkLabel = '') {
@@ -819,6 +862,13 @@
       return;
     }
 
+    if (uploadBusy) { attachmentStatus('Wait for your attachments to finish before sending the brief.'); return; }
+    let references;
+    try { references = getReferenceLinks(); } catch (error) {
+      setStatus(error.message, true);
+      document.getElementById('lc-reference-links')?.focus();
+      return;
+    }
     const { requirements, summaryText } = catalog.computeLaunchEstimate(input);
     const tracking = window.OTPAttribution && typeof window.OTPAttribution.getSourceTrackingPayload === 'function'
       ? window.OTPAttribution.getSourceTrackingPayload({ ctaSource: 'otp_launch_configurator', bookingRoute: '/launch' })
@@ -847,7 +897,7 @@
           reference_link: input.existing_website,
           service_type: catalog.findService(input.service_id).bookingServiceType,
           package_interest: requirements.recommended_package,
-          project_description: summaryText,
+          project_description: [references.length ? "Reference links:\n" + references.join("\n") : "", summaryText].filter(Boolean).join("\n\n"),
           desired_deliverables: requirements.deliverables.join('; '),
           budget_range: requirements.estimate_display,
           launch_requirements: requirements,
@@ -1462,6 +1512,7 @@
     els.serviceSelect?.addEventListener('change', (e) => selectService(e.target.value, false));
     els.form?.addEventListener('input', updateSummary);
     els.assetsInput?.addEventListener('change', (e) => handleAssetUpload(e.target.files));
+    void loadAttachmentAvailability();
     els.submitBtn?.addEventListener('click', submitProposalRequest);
     els.checkoutBtn?.addEventListener('click', startStarterCheckout);
     document.getElementById('lc-mobile-cta')?.addEventListener('click', (event) => {

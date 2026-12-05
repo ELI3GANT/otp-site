@@ -51,6 +51,11 @@ assert.equal(dom.window.document.querySelectorAll('.launch-scope-icons li').leng
 assert.equal(dom.window.document.querySelector('.launch-starter-details').open, false);
 
 assert.ok(dom.window.document.getElementById('lc-summary-price').textContent.includes('$199'));
+assert.ok(dom.window.document.querySelector('#lc-reference-links'));
+assert.ok(dom.window.document.querySelector('#lc-asset-picker').hidden, 'Do not show file picking before verifying storage support');
+assert.ok(dom.window.document.querySelector('#lc-assets').disabled);
+assert.match(launchHtml, /Up to 8 links/);
+
 assert.equal(dom.window.document.getElementById('lc-checkout-btn').disabled, false, 'Pure $199 starter enables checkout button');
 assert.equal(dom.window.document.querySelectorAll('[data-starter-demo-open]').length, 2);
 assert.ok([...dom.window.document.querySelectorAll('[data-starter-demo-open]')].every(el => el.getAttribute('href') === '/starter-tide-and-torque.html'));

@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <script src="/theme-chrono.js?v=20261205-theme-preference"></script>
   <link rel="stylesheet" href="/public-system.css?v=20261127-ascension-v1" />
-  <link rel="stylesheet" href="/launch.css?v=20261205-starter-terms" />
+  <link rel="stylesheet" href="/launch.css?v=20261205-starter-references" />
   <link rel="stylesheet" href="/launch-proof.css?v=20261127-ascension-v1" />
   <script src="/otp-motion-controller.js?v=20261125-otp-motion-v1" defer></script>
   <script src="/public-motion.js?v=20261125-otp-commerce-v5" defer></script>
@@ -27,7 +27,7 @@
   <script src="/launch-media-manifest.js?v=20261125-otp-commerce-v5" defer></script>
   <script src="/launch-proof-components.js?v=20261125-otp-commerce-v5" defer></script>
   <script src="/launch-context.js?v=20261125-otp-commerce-v5" defer></script>
-  <script src="/launch.js?v=20261205-starter-terms" defer></script>
+  <script src="/launch.js?v=20261205-starter-references" defer></script>
 <style>
 .starter-proof-layout{row-gap:18px;align-items:start}
 @media(min-width:1025px){.starter-proof-layout .starter-proof{grid-column:2;grid-row:1 / span 2;align-self:start}.starter-proof-details{grid-column:1}}
@@ -264,8 +264,8 @@
             <div class="launch-stage-head">
               <span class="launch-step-num">03</span>
               <div>
-                <h3 id="step3-heading">Your vision &amp; brand files</h3>
-                <p>Share references, must-have pages, or attach logos, moodboards, or existing decks.</p>
+                <h3 id="step3-heading">Your vision &amp; references</h3>
+                <p>Share your goals, links, or small brand files with your quote request.</p>
               </div>
             </div>
 
@@ -274,17 +274,22 @@
               <textarea id="lc-notes" name="project_description" rows="4" placeholder="Tell us about your audience, visual mood, timeline, or sites you admire." required></textarea>
             </label>
 
-            <label class="launch-dropzone" for="lc-assets">
-              <span class="launch-dropzone-icon" aria-hidden="true">
-                <svg class="otp-line-icon" viewBox="0 0 32 32"><path d="M16 21V6M10 12l6-6 6 6M5 20v6h22v-6"/></svg>
-              </span>
-              <span class="launch-dropzone-copy">
-                <strong>Attach logos, moodboards, or press kits</strong>
-                <small>PNG, JPG, WEBP, SVG or PDF · up to 3 files, 10MB each</small>
-              </span>
-              <input id="lc-assets" type="file" multiple accept="image/png,image/jpeg,image/webp,image/svg+xml,application/pdf" />
-            </label>
-            <ul id="lc-asset-list" class="launch-asset-list"></ul>
+            <div class="launch-reference-box">
+              <label class="launch-field" for="lc-reference-links">
+                <span>Reference links <small>Optional</small></span>
+                <textarea id="lc-reference-links" rows="2" maxlength="2450" placeholder="https://drive.google.com/…&#10;https://www.figma.com/…" aria-describedby="lc-reference-help"></textarea>
+              </label>
+              <p id="lc-reference-help">Up to 8 links, one per line. Share view access only with OTP.</p>
+              <p id="lc-upload-message" role="status">Checking whether direct attachments are available…</p>
+              <label class="launch-dropzone" id="lc-asset-picker" for="lc-assets" hidden>
+                <span class="launch-dropzone-icon" aria-hidden="true">
+                  <svg class="otp-line-icon" viewBox="0 0 32 32"><path d="M16 21V6M10 12l6-6 6 6M5 20v6h22v-6"/></svg>
+                </span>
+                <span class="launch-dropzone-copy"><strong>Add small brand files</strong><small id="lc-upload-limits">Up to 5 photos or PDFs · 4 MB each</small></span>
+                <input id="lc-assets" type="file" multiple disabled accept="image/png,image/jpeg,image/webp,image/heic,image/heif,application/pdf" aria-describedby="lc-upload-limits lc-upload-message" />
+              </label>
+              <ul id="lc-asset-list" class="launch-asset-list" aria-label="Attached files"></ul>
+            </div>
           </section>
 
           <p id="lc-status" class="launch-status" role="status" aria-live="polite"></p>
