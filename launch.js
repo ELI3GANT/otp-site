@@ -1017,9 +1017,9 @@
     questions.setAttribute('aria-labelledby', 'lc-review-terms-title');
     questions.innerHTML = `<h4 id="lc-review-terms-title">${reviewIcon('M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20m0-11v5m0-8h.01')} Domain, hosting &amp; revisions</h4>
       <dl>
-        <div><dt>Domain</dt><dd>Confirm setup and any registration fees.</dd></div>
-        <div><dt>Hosting</dt><dd>Confirm the plan and any ongoing costs.</dd></div>
-        <div><dt>Revisions</dt><dd>Pre-launch review is included. Confirm revision rounds.</dd></div>
+        <div><dt>Domain</dt><dd>You own your domain. Ask OTP if you need setup help.</dd></div>
+        <div><dt>Hosting</dt><dd>Quoted separately if you need it.</dd></div>
+        <div><dt>Revisions</dt><dd>One in-scope revision round included.</dd></div>
       </dl>
       <div class="launch-review-help-links">
         <a href="/start-project?source=starter-review-help" target="_blank" rel="noopener noreferrer" aria-label="Ask OTP (opens in a new tab)">Ask OTP</a>

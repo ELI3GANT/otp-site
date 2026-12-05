@@ -176,7 +176,9 @@ assert.ok(reviewDialog.querySelector('a[href="/terms"]'));
 const termsPanel = reviewDialog.querySelector('.launch-review-price + .launch-review-starter-terms');
 assert.ok(termsPanel, 'Domain, hosting, and revisions are listed directly below the price');
 assert.deepEqual([...termsPanel.querySelectorAll('dt')].map(term => term.textContent), ['Domain', 'Hosting', 'Revisions']);
-assert.match(termsPanel.textContent, /Pre-launch review is included/);
+assert.match(termsPanel.textContent, /You own your domain/);
+assert.match(termsPanel.textContent, /Quoted separately if you need it/);
+assert.match(termsPanel.textContent, /One in-scope revision round included/);
 
 assert.equal(reviewDialog.querySelector('.launch-review-scope').open, false);
 assert.equal(reviewDialog.querySelectorAll('.launch-review-amount').length, 1);
