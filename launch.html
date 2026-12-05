@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-refresh-palette="true">
+<html lang="en" data-refresh-palette="true" data-public-system-theme>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -16,9 +16,9 @@
   <meta name="theme-color" content="#101110" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <script src="/theme-chrono.js?v=20261125-otp-commerce-v5"></script>
+  <script src="/theme-chrono.js?v=20261205-theme-preference"></script>
   <link rel="stylesheet" href="/public-system.css?v=20261127-ascension-v1" />
-  <link rel="stylesheet" href="/launch.css?v=20261205-conversion" />
+  <link rel="stylesheet" href="/launch.css?v=20261205-night-pass" />
   <link rel="stylesheet" href="/launch-proof.css?v=20261127-ascension-v1" />
   <script src="/otp-motion-controller.js?v=20261125-otp-motion-v1" defer></script>
   <script src="/public-motion.js?v=20261125-otp-commerce-v5" defer></script>
@@ -27,7 +27,7 @@
   <script src="/launch-media-manifest.js?v=20261125-otp-commerce-v5" defer></script>
   <script src="/launch-proof-components.js?v=20261125-otp-commerce-v5" defer></script>
   <script src="/launch-context.js?v=20261125-otp-commerce-v5" defer></script>
-  <script src="/launch.js?v=20261201-nexus-commerce-v1" defer></script>
+  <script src="/launch.js?v=20261205-configurator" defer></script>
 </head>
 <body class="public-page launch-page" data-disable-service-worker="true">
   <a class="public-skip" href="#main">Skip to content</a>
@@ -187,31 +187,25 @@
             <div class="launch-stage-head">
               <span class="launch-step-num">02</span>
               <div>
-                <h3 id="step2-heading">Goals, features &amp; upgrades</h3>
-                <p>Tap any tile to include or remove it—your plan updates live on the right.</p>
+                <h3 id="step2-heading">What do you need?</h3>
+                <p>Pick a goal if you’d like. Only open the options if you want to change your plan.</p>
               </div>
             </div>
 
             <div class="launch-group-block">
-              <p class="launch-sublegend">What do you want this launch to achieve?</p>
+              <p class="launch-sublegend">Your goal <span class="launch-sublegend-note">· optional</span></p>
               <div id="lc-objectives" class="launch-pill-grid" role="group" aria-label="Project objectives"></div>
             </div>
 
-            <div class="launch-group-block">
-              <div class="launch-sublegend-row">
-                <p class="launch-sublegend">Core Capabilities</p>
-                <span class="launch-sublegend-note">Included defaults pre-selected</span>
-              </div>
+            <p id="lc-option-note" class="launch-option-note">The Starter includes a mobile-ready layout, search-ready titles and a way for customers to reach you.</p>
+            <details class="launch-options">
+              <summary>Customize features <span class="launch-sublegend-note">Optional</span></summary>
               <div id="lc-features" class="launch-tile-grid" role="group" aria-label="Core features"></div>
-            </div>
-
-            <div class="launch-group-block">
-              <div class="launch-sublegend-row">
-                <p class="launch-sublegend">Optional Studio Enhancements</p>
-                <span class="launch-sublegend-note">Added to your custom estimate</span>
-              </div>
+            </details>
+            <details class="launch-options">
+              <summary>Add extras <span class="launch-sublegend-note">Optional</span></summary>
               <div id="lc-enhancements" class="launch-tile-grid" role="group" aria-label="Optional enhancements"></div>
-            </div>
+            </details>
           </section>
 
           <section class="launch-stage-card" aria-labelledby="step3-heading">
@@ -299,9 +293,9 @@
   <div id="lc-mobile-bar" class="launch-mobile-bar" aria-label="Quick build summary">
     <div class="launch-mobile-bar-meta">
       <strong id="lc-mobile-service">Starter Website</strong>
-      <span id="lc-mobile-price">$199 Fixed Offer</span>
+      <span id="lc-mobile-price">$199 fixed</span>
     </div>
-    <a id="lc-mobile-cta" href="#launch-summary-panel" class="public-button">Review Plan ↗</a>
+    <a id="lc-mobile-cta" href="#launch-summary-panel" class="public-button">Review $199</a>
   </div>
 
   <!-- PUBLIC FOOTER START --><footer class="public-footer"><div class="public-wrap"><div class="public-footer-top"><a href="/" class="public-footer-brand">OnlyTruePerspective</a><p>Independent perspective.<br>Rhode Island · Working everywhere.</p></div><div class="public-footer-links"><nav aria-label="Explore"><a href="/archive">Archive</a><a href="/vault">VAULT</a><a href="/floorops">FloorOps</a><a href="/signal">Signal</a><a href="/studio">Studio</a><a href="/insights">Journal</a></nav><nav aria-label="Work with OTP"><a href="/launch?source=public-footer">OTP Launch ↗</a><a href="/floorops">OTP FloorOps ↗</a><a href="/start-project?source=public-footer">Start a project ↗</a><a href="/website-design.html">Web & systems</a><a href="/services/consultant-audit">Consultant audit</a><a href="/fixline">FIXLINE</a><a href="/portal">Client Portal</a></nav><nav aria-label="Elsewhere"><a href="https://instagram.com/onlytrueperspective" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://youtube.com/@onlytrueperspective" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="https://www.reddit.com/r/OnlyTruePerspective" target="_blank" rel="noopener noreferrer">Reddit ↗</a><a href="mailto:contact@onlytrueperspective.tech">Email ↗</a></nav></div><div class="public-footer-bottom"><span>© <span data-public-year>2026</span> OnlyTruePerspective LLC</span><span><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="#top">Back to top ↑</a></span></div></div></footer><!-- PUBLIC FOOTER END -->
