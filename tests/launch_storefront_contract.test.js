@@ -42,9 +42,14 @@ const cards = dom.window.document.querySelectorAll('.launch-service-card');
 assert.equal(cards.length, 9, 'Storefront renders all 9 service cards');
 assert.ok(dom.window.document.getElementById('lc-summary-price').textContent.includes('$199'));
 assert.equal(dom.window.document.getElementById('lc-checkout-btn').disabled, false, 'Pure $199 starter enables checkout button');
-for (const id of ['lc-hero-direct-btn', 'lc-pathway-direct']) {
+const disclosures = [...dom.window.document.querySelectorAll('details.launch-options')];
+assert.equal(disclosures.length, 2);
+assert.ok(disclosures.every(panel => !panel.open), 'Optional controls stay collapsed until requested');
+assert.ok(disclosures[0].querySelector('input[value="mobile-responsive"]').checked, 'Collapsing options preserves Starter defaults');
+assert.equal(dom.window.document.getElementById('lc-mobile-price').textContent, '$199 fixed');
+for (const id of ['lc-hero-direct-btn', 'lc-pathway-direct', 'lc-mobile-cta']) {
   const starterCTA = dom.window.document.getElementById(id);
-  assert.equal(starterCTA.getAttribute('href'), '#configurator', 'Starter CTA retains native fallback navigation');
+  assert.equal(starterCTA.getAttribute('href'), id === 'lc-mobile-cta' ? '#launch-summary-panel' : '#configurator', 'Starter CTA retains native fallback navigation');
   starterCTA.click();
   const directReview = dom.window.document.getElementById('lc-order-review-modal');
   assert.ok(directReview, 'Fresh visitor can open Starter order review without entering contact details first');
@@ -88,6 +93,12 @@ combo.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'ArrowDown', 
 combo.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
 assert.equal(dom.window.document.getElementById('lc-service').value, 'artist-epk', 'Keyboard navigation switches active service');
 assert.equal(dom.window.document.getElementById('lc-checkout-btn').disabled, true, 'Switching via keyboard disables fixed checkout');
+assert.equal(dom.window.document.getElementById('lc-option-note').hidden, true);
+const customMobile = dom.window.document.getElementById('lc-mobile-cta');
+assert.equal(customMobile.textContent, 'Review estimate');
+customMobile.click();
+assert.equal(dom.window.document.getElementById('lc-order-review-modal'), null, 'Custom mobile action stays quote-first');
+
 
 // Bidirectional context persists contact, objectives, features, and idempotent booking_token
 dom.window.document.getElementById('lc-name').value = 'Maya Lin';
