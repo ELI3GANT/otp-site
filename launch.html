@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <script src="/theme-chrono.js?v=20261205-theme-preference"></script>
   <link rel="stylesheet" href="/public-system.css?v=20261127-ascension-v1" />
-  <link rel="stylesheet" href="/launch.css?v=20261205-night-pass" />
+  <link rel="stylesheet" href="/launch.css?v=20261205-visual-choice" />
   <link rel="stylesheet" href="/launch-proof.css?v=20261127-ascension-v1" />
   <script src="/otp-motion-controller.js?v=20261125-otp-motion-v1" defer></script>
   <script src="/public-motion.js?v=20261125-otp-commerce-v5" defer></script>
@@ -27,7 +27,7 @@
   <script src="/launch-media-manifest.js?v=20261125-otp-commerce-v5" defer></script>
   <script src="/launch-proof-components.js?v=20261125-otp-commerce-v5" defer></script>
   <script src="/launch-context.js?v=20261125-otp-commerce-v5" defer></script>
-  <script src="/launch.js?v=20261205-configurator" defer></script>
+  <script src="/launch.js?v=20261205-visual-choice" defer></script>
 </head>
 <body class="public-page launch-page" data-disable-service-worker="true">
   <a class="public-skip" href="#main">Skip to content</a>
@@ -45,38 +45,30 @@
           <p class="public-label public-muted">Websites · Artist Hubs · Apps</p>
         </div>
         <h1 id="launch-title" class="public-title">Simple to shape.<br>Ready to launch.</h1>
-        <p class="public-lead public-muted">Pick a service, choose what you need with visual tiles, and see your clear estimate update live.</p>
+        <p class="public-lead public-muted">Start with a $199 website or shape a custom build.</p>
         <div class="launch-hero-actions">
           <a id="lc-hero-direct-btn" href="#configurator" class="public-button">Start $199 Starter <span aria-hidden="true">→</span></a>
-          <a class="public-text-link" href="#catalog">Custom project <span aria-hidden="true">↓</span></a>
-          <a class="public-text-link" href="/start-project?source=launch-hero&amp;mode=consultation">Request a planning call <span aria-hidden="true">↗</span></a>
+          <a class="public-text-link" href="#catalog">Browse services <span aria-hidden="true">↓</span></a>
         </div>
-        <div class="launch-pathways" aria-label="Three ways to start">
-          <a href="#configurator" class="launch-pathway-card" id="lc-pathway-direct">
-            <span class="launch-pathway-step">01 — Start instantly</span>
-            <strong>$199 Starter Website</strong>
-            <small>Clear scope and direct checkout.</small>
-          </a>
-          <a class="launch-pathway-card" id="lc-pathway-custom" href="#configurator">
-            <span class="launch-pathway-step">02 — Build something custom</span>
-            <strong>Custom Project</strong>
-            <small>Visual project configurator, tailored scope and proposal.</small>
-          </a>
-          <a class="launch-pathway-card" id="lc-pathway-consult" href="/start-project?source=launch-pathway&amp;mode=consultation">
-            <span class="launch-pathway-step">03 — Plan with OTP</span>
-            <strong>Consultation</strong>
-            <small>Request a consultation and receive confirmation.</small>
-          </a>
+        <nav class="launch-pathways" aria-label="Three ways to start">
+          <a href="#configurator" class="launch-pathway-card" id="lc-pathway-direct"><svg class="launch-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="3"/><path d="M3 11h26m-21-3h1"/></svg><strong>Starter site</strong><small>$199 fixed</small></a>
+          <a href="#configurator" class="launch-pathway-card" id="lc-pathway-custom"><svg class="launch-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="m16 4 12 6-12 6-12-6 12-6Zm-12 12 12 6 12-6M4 22l12 6 12-6"/></svg><strong>Custom build</strong><small>Get an estimate</small></a>
+          <a href="/start-project?source=launch-pathway&amp;mode=consultation" class="launch-pathway-card" id="lc-pathway-consult" aria-label="Request a planning call"><svg class="launch-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M25 21a4 4 0 0 0 4-4V9a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v8a4 4 0 0 0 4 4h2v6l7-6h9ZM9 13h14"/></svg><strong>Planning call</strong><small>Request a time</small></a>
+        </nav>
+        <div class="launch-starter-visual" aria-labelledby="starter-scope-title">
+          <div class="launch-starter-head"><h2 id="starter-scope-title">Included for $199</h2><span><svg class="launch-icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M16 9v7l4 3"/></svg> 3–5 business days est.</span></div>
+          <ul class="launch-scope-icons">
+            <li><svg class="launch-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="3" width="16" height="26" rx="3"/><path d="M14 24h4"/></svg><span>Custom mobile-ready page</span></li>
+            <li><svg class="launch-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="3"/><path d="m3 9 13 9L29 9"/></svg><span>Inquiry or booking button</span></li>
+            <li><svg class="launch-icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="8"/><path d="m20 20 7 7"/></svg><span>Search-ready titles</span></li>
+            <li><svg class="launch-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="3"/><path d="M3 11h26m-21-3h1"/></svg><span>Pre-launch review</span></li>
+          </ul>
+          <details class="launch-starter-details">
+            <summary>Scope &amp; next steps</summary>
+            <p>Your one-page site can show your services and work. No account required. Multi-page sites, stores and custom software are quoted separately.</p>
+            <p>After payment, check your inbox for next steps. OTP reviews your materials before confirming timing. <a href="/start-project?source=launch-starter">Ask about domain or hosting before ordering</a>.</p>
+          </details>
         </div>
-        <div class="launch-assurance" aria-label="Launch guarantees">
-          <span><strong>$199</strong> Starter site available now</span>
-          <span aria-hidden="true">·</span>
-          <span>Estimated 3–5 business days</span>
-          <span aria-hidden="true">·</span>
-          <span>No account required</span>
-        </div>
-        <p class="launch-starter-scope"><strong>What $199 gets you:</strong> One custom, mobile-ready page for your services and work, with a clear inquiry or booking button, search-ready titles and a pre-launch review. Multi-page sites, stores and custom software are quoted separately.</p>
-        <p class="launch-starter-scope"><strong>After payment:</strong> Look for next steps in your inbox. OTP reviews your materials before confirming your timeline. Have questions about a domain or hosting? <a href="/start-project?source=launch-starter">Ask before ordering</a>.</p>
       </div>
 
       <aside class="launch-hero-stage" aria-label="Selected OTP work showcase">
@@ -107,9 +99,9 @@
         <div class="launch-section-head">
           <div>
             <p class="public-label">01 / Services</p>
-            <h2 id="catalog-heading" class="public-heading">Pick what we’re building.</h2>
+            <h2 id="catalog-heading" class="public-heading">Choose a service.</h2>
           </div>
-          <p class="public-lead public-muted">Start right away with our $199 Starter Website, or select any custom service to shape an estimate.</p>
+          <p class="public-lead public-muted">Start at $199, or get a custom estimate.</p>
         </div>
 
         <div id="launch-category-tabs" class="launch-category-tabs" role="tablist" aria-label="Filter services by category"></div>

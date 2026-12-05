@@ -94,6 +94,10 @@
     els.status.classList.toggle('is-error', Boolean(isError));
   }
 
+  const CATEGORY_VISUALS = {
+    all: ['All', 'grid'], websites: ['Websites', 'portal'], apps: ['Apps', 'phone'], care: ['Kits & Care', 'wrench']
+  };
+
   function renderCategoryTabs() {
     if (!els.categoryTabs || !Array.isArray(catalog.VISUAL_GROUPS)) return;
     els.categoryTabs.replaceChildren();
@@ -106,10 +110,17 @@
       const count = grp.id === 'all'
         ? catalog.SERVICES.length
         : catalog.SERVICES.filter((s) => s.visualGroup === grp.id).length;
-      btn.textContent = `${grp.label} (${count})`;
+      const [shortLabel, iconKey] = CATEGORY_VISUALS[grp.id] || [grp.label, 'grid'];
+      const label = document.createElement('span');
+      label.textContent = shortLabel;
+      btn.dataset.category = grp.id;
+      btn.setAttribute('aria-label', `${grp.label} (${count})`);
+      btn.append(iconSvg(iconKey), label);
       btn.addEventListener('click', () => {
         state.activeGroup = grp.id;
+        const restoreFocus = document.activeElement === btn;
         renderCategoryTabs();
+        if (restoreFocus) [...els.categoryTabs.children].find(tab => tab.dataset.category === grp.id)?.focus({ preventScroll: true });
         filterCatalogCards();
         const presetId = grp.id === 'apps' ? 'apps' : grp.id === 'care' ? 'care' : 'websites';
         heroStageController?.selectPreset?.(presetId === 'care' ? 'systems' : presetId);

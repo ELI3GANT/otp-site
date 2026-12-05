@@ -40,6 +40,16 @@ dom.window.eval(read('launch.js'));
 
 const cards = dom.window.document.querySelectorAll('.launch-service-card');
 assert.equal(cards.length, 9, 'Storefront renders all 9 service cards');
+const serviceTabs = dom.window.document.querySelectorAll('.launch-cat-tab');
+assert.equal(serviceTabs.length, 4);
+assert.ok([...serviceTabs].every(tab => tab.querySelector('svg[aria-hidden="true"]') && tab.hasAttribute('aria-label')));
+serviceTabs[1].click();
+assert.equal(dom.window.document.querySelectorAll('.launch-service-card:not([hidden])').length, 5);
+dom.window.document.querySelector('[data-category="all"]').click();
+assert.equal(dom.window.document.querySelectorAll('.launch-service-card:not([hidden])').length, 9);
+assert.equal(dom.window.document.querySelectorAll('.launch-scope-icons li').length, 4);
+assert.equal(dom.window.document.querySelector('.launch-starter-details').open, false);
+
 assert.ok(dom.window.document.getElementById('lc-summary-price').textContent.includes('$199'));
 assert.equal(dom.window.document.getElementById('lc-checkout-btn').disabled, false, 'Pure $199 starter enables checkout button');
 const disclosures = [...dom.window.document.querySelectorAll('details.launch-options')];
@@ -171,7 +181,7 @@ assert.equal(launchContext.mapBookingServiceToLaunch('Business System'), 'custom
 assert.ok(launchHtml.includes('id="lc-consult-btn"'), 'Launch exposes direct consultation booking CTA');
 assert.ok(launchHtml.includes('Need help planning your project?'), 'Launch shows complementary planning consultation prompt');
 assert.ok(launchHtml.includes('Request a planning call'), 'Launch consultation CTA describes the inquiry before a time is confirmed');
-assert.ok(launchHtml.includes('Request a consultation and receive confirmation.'), 'Launch consultation pathway does not promise live availability');
+assert.ok(launchHtml.includes('<small>Request a time</small>'), 'Launch consultation pathway does not promise live availability');
 assert.ok(!launchHtml.includes('Live founder availability &amp; timezone sync'), 'Launch does not claim a live appointment scheduler that is not present');
 assert.ok(launchHtml.includes('mode=consultation'), 'Launch consultation handoff carries its consultation mode to the intake route');
 assert.ok(bookingsJs.includes("modeParam !== 'consultation'"), 'planning calls do not auto-select a separately priced quote package');
