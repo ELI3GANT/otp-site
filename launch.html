@@ -62,6 +62,12 @@
 #starter-demo-try{margin-top:10px}
 .starter-demo-button:focus-visible,.starter-proof button:focus-visible,.starter-proof-dialog :is(a,button):focus-visible{outline:3px solid #77b9a0;outline-offset:3px}
 @media(max-width:600px){.starter-wide-break{display:none}.starter-proof-foot,.starter-proof-top{padding:10px 12px}.starter-detailer-display{min-height:235px;padding:16px 18px 100px}.starter-demo-button{width:100%}.starter-next{margin-top:9px}.starter-demo-services{grid-template-columns:1fr}}
+
+.starter-example-photo{inset:0;width:100%;height:100%;max-height:none;object-fit:cover;object-position:center;opacity:.72}
+.starter-detailer-display:has(.starter-example-photo)::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#030b0be5,#03101509 89%)}
+.starter-demo-button,.starter-open-example{display:inline-flex;justify-content:center;align-items:center;text-decoration:none}
+.starter-open-example{background:#b8f7d5;color:#10291d;font-size:.9rem;font-weight:800;border-radius:10px;padding:10px 15px;min-height:44px;white-space:nowrap}
+.starter-open-example:focus-visible{outline:3px solid #95e4ca;outline-offset:3px}
 </style>
 </head>
 <body class="public-page launch-page" data-disable-service-worker="true">
@@ -83,7 +89,7 @@
         <p class="public-lead public-muted">One mobile-ready page for your services, your work, and a clear way for customers to reach you.</p>
         <div class="launch-hero-actions">
           <a id="lc-hero-direct-btn" href="#configurator" class="public-button">Review my $199 order</a>
-          <button type="button" class="starter-demo-button" data-starter-demo-open>Try the Starter example</button>
+          <a class="starter-demo-button" href="/starter-tide-and-torque.html" data-starter-demo-open>Try the Starter example</a>
         </div>
       </div>
 
@@ -93,25 +99,9 @@
           <span class="starter-detailer-brand"><i aria-hidden="true"></i> TIDE &amp; TORQUE</span>
           <strong>Detail that<br>shows.</strong>
           <small>Auto detailing · Rhode Island</small>
-          <svg class="starter-car-art" viewBox="0 0 620 260" role="img" aria-label="Original illustration of a polished midnight-blue sport coupe">
-      <defs>
-        <linearGradient id="proof-body" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#81c1d0"/><stop offset=".45" stop-color="#24576f"/><stop offset=".72" stop-color="#0c2a3a"/><stop offset="1" stop-color="#07121c"/></linearGradient>
-        <linearGradient id="proof-glass"><stop stop-color="#273f52"/><stop offset=".62" stop-color="#10212e"/><stop offset="1" stop-color="#537680"/></linearGradient>
-        <linearGradient id="proof-floor" x2="0" y2="1"><stop stop-color="#102426"/><stop offset="1" stop-color="#080b0c"/></linearGradient>
-      </defs>
-      <path d="M0 177h620v83H0z" fill="url(#proof-floor)"/><path fill="none" stroke="#76f3d1" opacity=".22" d="M1 187h618M1 201h618M1 220h618M1 245h618M12 259l229-85m366 86-228-86m-180 86 70-85m156 85-70-85"/>
-      <ellipse cx="311" cy="219" rx="256" ry="17" fill="#020403" opacity=".88"/>
-      <path d="M63 179q6-27 44-36l73-13 61-44q31-23 104-17 52 3 104 43l69 13q34 7 47 31l9 22-6 17-47 11H94l-32-12z" fill="url(#proof-body)" stroke="#79aeae" stroke-width="2"/>
-      <path d="M187 130l63-40q27-18 91-16 51 6 100 44l-72 4z" fill="url(#proof-glass)" stroke="#63999b" stroke-width="2"/>
-      <path d="m322 76 13 46m-144 9 252-13M75 170q88-19 188-18h251m-346 35 258 1" fill="none" stroke="#8acacb" opacity=".68"/>
-      <path d="M504 135q39 2 52 25l-47-8z" fill="#c1ffeb"/><path d="M68 176l50-13-8 11-43 10z" fill="#fc7562"/>
-      <path d="M65 195l29 10h422l54-12-5 16-50 8H91l-30-10z" fill="#0a1015"/>
-      <g fill="#090e13" stroke="#688e91" stroke-width="3"><circle cx="156" cy="198" r="34"/><circle cx="475" cy="198" r="34"/></g>
-      <g fill="#233943" stroke="#829c9d" stroke-width="2"><circle cx="156" cy="198" r="21"/><circle cx="475" cy="198" r="21"/></g>
-      <path stroke="#96bab8" stroke-width="2" d="M135 198h42m-21-21v42m-15-36 30 30m0-30-30 30m313-15h42m-21-21v42m-15-36 30 30m0-30-30 30"/>
-    </svg>
+          <img class="starter-car-art starter-example-photo" width="1200" height="800" src="/starter-tide-and-torque-art.webp" alt="" loading="lazy">
         </div>
-        <div class="starter-proof-foot"><span>A one-page site with one clear action.</span><button type="button" data-starter-demo-open>Open demo</button></div>
+        <div class="starter-proof-foot"><span>A one-page site with one clear action.</span><a class="starter-open-example" href="/starter-tide-and-torque.html" data-starter-demo-open>Open demo</a></div>
       </aside>
       <div class="starter-proof-details">
         <div class="launch-starter-visual" aria-labelledby="starter-scope-title">
@@ -136,37 +126,6 @@
       </div>
     </section>
 
-    <dialog id="starter-proof-dialog" class="starter-proof-dialog" aria-labelledby="starter-demo-title">
-      <div class="starter-demo-bar"><span>Starter example · Fictional business</span><button type="button" id="starter-proof-close" aria-label="Close demo">×</button></div>
-      <div class="starter-detailer-display starter-demo-display">
-        <span class="starter-detailer-brand"><i aria-hidden="true"></i> TIDE &amp; TORQUE</span>
-        <h2 id="starter-demo-title">Detail that shows.</h2>
-        <p>Thoughtful auto detailing in Rhode Island.</p><a href="#starter-quote" class="starter-quote-link">Request a quote</a>
-        <svg class="starter-car-art" viewBox="0 0 620 260" role="img" aria-label="Original illustration of a polished midnight-blue sport coupe">
-      <defs>
-        <linearGradient id="demo-body" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#81c1d0"/><stop offset=".45" stop-color="#24576f"/><stop offset=".72" stop-color="#0c2a3a"/><stop offset="1" stop-color="#07121c"/></linearGradient>
-        <linearGradient id="demo-glass"><stop stop-color="#273f52"/><stop offset=".62" stop-color="#10212e"/><stop offset="1" stop-color="#537680"/></linearGradient>
-        <linearGradient id="demo-floor" x2="0" y2="1"><stop stop-color="#102426"/><stop offset="1" stop-color="#080b0c"/></linearGradient>
-      </defs>
-      <path d="M0 177h620v83H0z" fill="url(#demo-floor)"/><path fill="none" stroke="#76f3d1" opacity=".22" d="M1 187h618M1 201h618M1 220h618M1 245h618M12 259l229-85m366 86-228-86m-180 86 70-85m156 85-70-85"/>
-      <ellipse cx="311" cy="219" rx="256" ry="17" fill="#020403" opacity=".88"/>
-      <path d="M63 179q6-27 44-36l73-13 61-44q31-23 104-17 52 3 104 43l69 13q34 7 47 31l9 22-6 17-47 11H94l-32-12z" fill="url(#demo-body)" stroke="#79aeae" stroke-width="2"/>
-      <path d="M187 130l63-40q27-18 91-16 51 6 100 44l-72 4z" fill="url(#demo-glass)" stroke="#63999b" stroke-width="2"/>
-      <path d="m322 76 13 46m-144 9 252-13M75 170q88-19 188-18h251m-346 35 258 1" fill="none" stroke="#8acacb" opacity=".68"/>
-      <path d="M504 135q39 2 52 25l-47-8z" fill="#c1ffeb"/><path d="M68 176l50-13-8 11-43 10z" fill="#fc7562"/>
-      <path d="M65 195l29 10h422l54-12-5 16-50 8H91l-30-10z" fill="#0a1015"/>
-      <g fill="#090e13" stroke="#688e91" stroke-width="3"><circle cx="156" cy="198" r="34"/><circle cx="475" cy="198" r="34"/></g>
-      <g fill="#233943" stroke="#829c9d" stroke-width="2"><circle cx="156" cy="198" r="21"/><circle cx="475" cy="198" r="21"/></g>
-      <path stroke="#96bab8" stroke-width="2" d="M135 198h42m-21-21v42m-15-36 30 30m0-30-30 30m313-15h42m-21-21v42m-15-36 30 30m0-30-30 30"/>
-    </svg>
-      </div>
-      <div class="starter-demo-content">
-        <h3>Find your clean.</h3>
-        <div class="starter-demo-services"><div><strong>Interior Reset</strong><p>Seats, carpets, dash, and all the little corners.</p></div><div><strong>Exterior Refresh</strong><p>A careful hand wash, wheels, and a clean finish.</p></div></div>
-        <div class="starter-demo-work"><span class="starter-demo-work-label">Example work · Illustration</span><strong>From dusty to driveway-ready.</strong><p>A simple spot to show your own project photos or before-and-after shots.</p></div>
-        <div id="starter-quote" tabindex="-1"><h3>Request a quote</h3><p>This is a demo. No message will be sent.</p><button type="button" id="starter-demo-try">Try the inquiry button</button><p id="starter-demo-result" role="status" hidden>Demo only. This is where your website would route visitors to your inbox or existing booking link.</p></div>
-      </div>
-    </dialog>
     <section id="catalog" class="public-paper public-section launch-catalog-section" aria-labelledby="catalog-heading">
       <div class="public-wrap">
         <div class="launch-section-head">
@@ -384,27 +343,12 @@
       message.textContent = 'Preview only. No order or charge was made.';
     }, true);
   }
-  const dialog = document.getElementById('starter-proof-dialog');
-  let opener;
-  for (const button of document.querySelectorAll('[data-starter-demo-open]')) {
-    button.addEventListener('click', () => {
-      if (dialog.open) return;
-      opener = button;
-      dialog.showModal();
-      document.getElementById('starter-proof-close').focus();
-    });
-  }
-  document.getElementById('starter-proof-close').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', () => opener?.focus());
-  dialog.querySelector('.starter-quote-link').addEventListener('click', event => {
-    event.preventDefault();
-    const inquiry = document.getElementById('starter-quote');
-    inquiry.scrollIntoView({block:'nearest'});
-    inquiry.focus({preventScroll:true});
-  });
-  document.getElementById('starter-demo-try').addEventListener('click', () => {
-    document.getElementById('starter-demo-result').hidden = false;
-  });
+  document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(location.search);
+    if (params.get('source') !== 'starter-black-card' || params.get('service') !== 'starter-website' || location.hash !== '#starter-order') return;
+    history.replaceState(history.state, '', location.pathname + location.search);
+    document.getElementById('lc-hero-direct-btn')?.click();
+  }, {once:true});
 })();
 </script>
 </body>
