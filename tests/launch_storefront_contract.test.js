@@ -64,7 +64,10 @@ assert.ok([...dom.window.document.querySelectorAll('[data-starter-demo-open]')].
 const exampleHtml = read('starter-tide-and-torque.html');
 const exampleDom = new JSDOM(exampleHtml);
 assert.equal(exampleDom.window.document.querySelectorAll('main article').length, 1);
-assert.equal(exampleDom.window.document.querySelectorAll('form, iframe, script').length, 0);
+assert.equal(exampleDom.window.document.querySelectorAll('form, iframe').length, 0);
+assert.deepEqual([...exampleDom.window.document.querySelectorAll('script')].map(x=>x.getAttribute('src')), ['tide-motion.js'], 'Only the local demonstration interaction script is loaded');
+assert.match(read('index.html'), /\/launch\?source=homepage-hero&amp;service=starter-website#starter-order/);
+assert.match(launchHtml, /'starter-black-card','start-project','homepage-hero','homepage-cta'/);
 assert.ok(exampleHtml.includes('Fictional $199 Starter example'));
 assert.ok(exampleDom.window.document.querySelector('footer a[href$="#starter-order"]'));
 exampleDom.window.close();
@@ -161,6 +164,7 @@ assert.equal(reviewDialog.querySelectorAll('.launch-review-steps li').length, 3)
 assert.ok([...reviewDialog.querySelectorAll('.launch-review-steps svg')].every(svg => svg.getAttribute('aria-hidden') === 'true'));
 assert.ok(reviewDialog.textContent.includes('Pay securely with Stripe'));
 assert.ok(reviewDialog.querySelector('.launch-review-scroll .launch-review-scope'));
+assert.ok(reviewDialog.querySelector('.launch-review-client-proof a[href="/projects/floivation"]'));
 assert.ok(reviewDialog.querySelector('.launch-review-footer #lc-review-email'));
 assert.ok(reviewDialog.querySelector('.launch-review-footer #lc-review-proceed-btn'));
 assert.equal(reviewDialog.querySelector('.launch-review-scroll #lc-review-proceed-btn'), null);

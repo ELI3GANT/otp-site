@@ -2565,3 +2565,10 @@ html:not([data-theme="light"]) .launch-page .launch-service-card :is(.launch-car
 .launch-summary-actions { grid-template-columns: 1fr; }
 .launch-summary-actions > :is(.public-button,.launch-secondary-btn) { width: 100%; justify-content: space-between; }
 .launch-summary-card .launch-consult-card { background: transparent; }
+
+.launch-starter-anchor { scroll-margin-top: 24px; }
+.launch-review-client-proof { border-bottom: 1px solid var(--border-default); padding: 4px 0 10px; }
+.launch-review-client-proof summary { cursor: pointer; min-height: 40px; padding-block: 9px; color: var(--text-primary); font-size: .9rem; font-weight: 650; }
+.launch-review-client-proof img { display: block; width: 100%; height: auto; max-height: 134px; object-fit: cover; }
+.launch-review-client-proof p { color: var(--text-secondary); font-size: .85rem; margin-block: 8px 0; }
+.launch-review-client-proof a { text-decoration: underline; text-underline-offset: 3px; }

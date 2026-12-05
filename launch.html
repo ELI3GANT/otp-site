@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <script src="/theme-chrono.js?v=20261205-theme-preference"></script>
   <link rel="stylesheet" href="/public-system.css?v=20261127-ascension-v1" />
-  <link rel="stylesheet" href="/launch.css?v=20261205-client-launch" />
+  <link rel="stylesheet" href="/launch.css?v=20261205-starter-direct" />
   <link rel="stylesheet" href="/launch-proof.css?v=20261127-ascension-v1" />
   <script src="/otp-motion-controller.js?v=20261125-otp-motion-v1" defer></script>
   <script src="/public-motion.js?v=20261125-otp-commerce-v5" defer></script>
@@ -27,7 +27,7 @@
   <script src="/launch-media-manifest.js?v=20261125-otp-commerce-v5" defer></script>
   <script src="/launch-proof-components.js?v=20261125-otp-commerce-v5" defer></script>
   <script src="/launch-context.js?v=20261125-otp-commerce-v5" defer></script>
-  <script src="/launch.js?v=20261205-client-launch" defer></script>
+  <script src="/launch.js?v=20261205-starter-direct" defer></script>
 <style>
 .starter-proof-layout{row-gap:18px;align-items:start}
 @media(min-width:1025px){.starter-proof-layout .starter-proof{grid-column:2;grid-row:1 / span 2;align-self:start}.starter-proof-details{grid-column:1}}
@@ -88,7 +88,7 @@
         <h1 id="launch-title" class="public-title">A custom website for<br class="starter-wide-break"> your business. <span class="starter-price">$199.</span></h1>
         <p class="public-lead public-muted">One mobile-ready page for your services, your work, and a clear way for customers to reach you.</p>
         <div class="launch-hero-actions">
-          <a id="lc-hero-direct-btn" href="#configurator" class="public-button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h12v10H6zm2 0V7a4 4 0 0 1 8 0v4m-4 4v2"/></svg><span>Review my $199 order</span></a>
+          <span id="starter-order" class="launch-starter-anchor" aria-hidden="true"></span><a id="lc-hero-direct-btn" href="#configurator" class="public-button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h12v10H6zm2 0V7a4 4 0 0 1 8 0v4m-4 4v2"/></svg><span>Review my $199 order</span></a>
           <a class="starter-demo-button" href="/starter-tide-and-torque.html" data-starter-demo-open>Try the Starter example</a>
         </div>
       </div>
@@ -379,7 +379,7 @@
   }
   document.addEventListener('DOMContentLoaded', () => {
     const params = new URLSearchParams(location.search);
-    if (!['starter-black-card','start-project'].includes(params.get('source')) || params.get('service') !== 'starter-website' || location.hash !== '#starter-order') return;
+    if (!['starter-black-card','start-project','homepage-hero','homepage-cta'].includes(params.get('source')) || params.get('service') !== 'starter-website' || location.hash !== '#starter-order') return;
     history.replaceState(history.state, '', location.pathname + location.search);
     document.getElementById('lc-hero-direct-btn')?.click();
   }, {once:true});

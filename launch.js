@@ -1064,7 +1064,13 @@
 
     const reviewBody = document.createElement('div');
     reviewBody.className = 'launch-review-scroll';
-    reviewBody.append(price, questions, next, scope);
+    const clientProof = document.createElement('details');
+    clientProof.className = 'launch-review-client-proof';
+    clientProof.innerHTML = `<summary>See real OTP client work</summary>
+      <img src="/assets/demos/floivation-gallery.webp" alt="FLOIVATION website redesign by OTP" loading="lazy" width="480" height="270">
+      <p>FLOIVATION is client work, not an example of the $199 scope.
+      <a href="/projects/floivation" target="_blank" rel="noopener noreferrer">See the case study <span aria-hidden="true">↗</span></a></p>`;
+    reviewBody.append(price, questions, clientProof, next, scope);
     const reviewFooter = document.createElement('div');
     reviewFooter.className = 'launch-review-footer';
     const handoffNote = document.createElement('p');
