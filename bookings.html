@@ -24,8 +24,9 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <script src="/theme-chrono.js?v=20261109-visual-intake-v1"></script>
+    <script>if(new URLSearchParams(location.search).get('mode')==='consultation')document.documentElement.dataset.bookingMode='consultation';</script>
     <link rel="stylesheet" href="/public-system.css?v=20261112-client-navigation-v1" />
-    <link rel="stylesheet" href="/bookings.css?v=20261112-budget-fit-preview-v2" />
+    <link rel="stylesheet" href="/bookings.css?v=20261205-three-paths-v1" />
     <link rel="stylesheet" href="/launch-proof.css?v=20261125-otp-controls-v4" />
   <script src="/otp-motion-controller.js?v=20261125-otp-motion-v1" defer></script>
   <script src="/public-motion.js?v=20261109-visual-intake-v1" defer></script></head>
@@ -77,22 +78,25 @@
             <p class="hero-label">Project intake</p>
           </div>
           <h1 id="booking-title">Your next project starts here.</h1>
-          <p class="hero-copy">Websites, creative production, branding, and digital systems built around your goals. Tell us what you need and we’ll help define the right next step.</p>
-          <div class="hero-actions">
-            <a class="primary-action" id="booking-hero-quote" href="#quick-inquiry"><span id="booking-hero-quote-copy">Get My Project Quote</span> <span aria-hidden="true">↓</span></a>
-            <a class="secondary-action" href="/launch?source=bookings-hero">Build my project on Launch <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="booking-hero-meta-row">
-            <p class="booking-reassurance">Free inquiry <span aria-hidden="true">·</span> No payment required <span aria-hidden="true">·</span> Reviewed by OTP</p>
-            <a class="booking-explore-anchor" href="#service-selector">Explore Services <span aria-hidden="true">↓</span></a>
-          </div>
-          <div class="flow-chips" aria-label="OTP booking flow">
-            <span>Tell us the project</span>
-            <span>OTP reviews</span>
-            <span>Best next step</span>
-            <span>Proposal or portal</span>
-            <span>Build starts</span>
-          </div>
+          <p class="hero-copy">Choose the next step that fits your project.</p>
+        </div>
+        <nav class="booking-entry-paths" aria-label="Ways to start a project">
+          <a class="booking-entry-path entry-starter" href="/launch?source=start-project&amp;service=starter-website#starter-order">
+            <span class="entry-path-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01m3 0h.01m3 7H7m0 3h7"/></svg></span>
+            <span><strong>Get started for $199</strong><small>One-page Starter Website. Review before paying.</small></span><span class="entry-path-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M4 12 12 4m-6 0h6v6"/></svg></span>
+          </a>
+          <a class="booking-entry-path" id="booking-hero-quote" href="#quick-inquiry">
+            <span class="entry-path-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8m-8 4h5"/></svg></span>
+            <span><strong id="booking-hero-quote-copy">Get a custom quote</strong><small>Share an editable brief. No payment required.</small></span><span class="entry-path-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M8 3v10m-4-4 4 4 4-4"/></svg></span>
+          </a>
+          <a class="booking-entry-path" id="booking-hero-meeting" href="/start-project?mode=consultation&amp;source=start-project#quick-inquiry">
+            <span class="entry-path-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></svg></span>
+            <span><strong>Request an online planning meeting</strong><small>Suggest a time. OTP confirms by email.</small></span><span class="entry-path-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M4 12 12 4m-6 0h6v6"/></svg></span>
+          </a>
+        </nav>
+        <div class="booking-hero-meta-row">
+          <p class="booking-reassurance">Quote and meeting requests are free and reviewed by OTP.</p>
+          <a class="booking-explore-anchor" href="#service-selector">Explore Services <span aria-hidden="true">↓</span></a>
         </div>
         <div class="booking-hero-visual-stack">
           <div id="booking-hero-media-slot" class="booking-hero-media-card" aria-label="Digital workspace showcase">
@@ -188,13 +192,21 @@
               <input id="quick-name" autocomplete="name" required maxlength="160" />
             </label>
             <label for="quick-email">
-              Email <span>Email or phone required</span>
+              Email <span id="quick-email-required-copy">Email or phone required</span>
               <input id="quick-email" type="email" inputmode="email" autocomplete="email" maxlength="200" />
             </label>
             <label for="quick-phone">
               Phone <span>Email or phone required</span>
               <input id="quick-phone" type="tel" autocomplete="tel" maxlength="80" />
             </label>
+            <fieldset id="planning-preference" class="planning-preference" hidden>
+              <legend>Preferred meeting time <span>Required</span></legend>
+              <p id="planning-timezone">Eastern Time (America/New_York). Your time is not reserved until OTP confirms by email.</p>
+              <div class="planning-time-inputs">
+                <label for="planning-date">Date <input id="planning-date" type="date" aria-describedby="planning-timezone" /></label>
+                <label for="planning-time">Time <input id="planning-time" type="time" aria-describedby="planning-timezone" /></label>
+              </div>
+            </fieldset>
             <label for="quick-description" class="quick-description-field">
               A little about the project <span>Required</span>
               <textarea id="quick-description" required minlength="12" maxlength="2400" placeholder="What are you trying to make or improve? A sentence or two is enough."></textarea>
@@ -213,7 +225,7 @@
             <input id="quick-consent" type="checkbox" required />
             <span>OTP may contact me about this inquiry.</span>
           </label>
-          <p class="quick-inquiry-footnote">Your request starts a conversation. OTP confirms scope and next steps before any project or payment begins.</p>
+          <p id="quick-inquiry-footnote" class="quick-inquiry-footnote">Your request starts a conversation. OTP confirms scope and next steps before any project or payment begins.</p>
           <p id="quick-status" class="form-message hidden" aria-live="polite"></p>
           <p id="quick-error" class="form-message error hidden" role="alert"></p>
           <button id="submit-quick-inquiry" class="quick-submit-button" type="submit"><span id="quick-submit-copy">Request My Quote</span> <span aria-hidden="true">↗</span></button>
@@ -544,6 +556,6 @@
     <script src="/launch-media-manifest.js?v=20261125-otp-controls-v4" defer></script>
     <script src="/launch-proof-components.js?v=20261125-otp-controls-v4" defer></script>
     <script src="/launch-context.js?v=20261125-otp-controls-v4" defer></script>
-    <script src="/bookings.js?v=20261112-budget-fit-preview-v2" defer></script>
+    <script src="/bookings.js?v=20261205-three-paths-v1" defer></script>
   </body>
 </html>

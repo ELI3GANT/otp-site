@@ -51,13 +51,30 @@ assert.equal(dom.window.document.querySelectorAll('.launch-scope-icons li').leng
 assert.equal(dom.window.document.querySelector('.launch-starter-details').open, false);
 
 assert.ok(dom.window.document.getElementById('lc-summary-price').textContent.includes('$199'));
+assert.ok(dom.window.document.querySelector('#lc-reference-links'));
+assert.ok(dom.window.document.querySelector('#lc-asset-picker').hidden, 'Do not show file picking before verifying storage support');
+assert.ok(dom.window.document.querySelector('#lc-assets').disabled);
+assert.match(launchHtml, /Up to 8 links/);
+
 assert.equal(dom.window.document.getElementById('lc-checkout-btn').disabled, false, 'Pure $199 starter enables checkout button');
+assert.ok(dom.window.document.getElementById('lc-submit-proposal-btn').hidden, 'Starter has only one primary action');
+assert.ok(dom.window.document.getElementById('lc-checkout-btn').textContent.includes('Get started for $199'));
+assert.equal(dom.window.document.querySelectorAll('[data-starter-demo-open]').length, 2);
+assert.ok([...dom.window.document.querySelectorAll('[data-starter-demo-open]')].every(el => el.getAttribute('href') === '/starter-tide-and-torque.html'));
+const exampleHtml = read('starter-tide-and-torque.html');
+const exampleDom = new JSDOM(exampleHtml);
+assert.equal(exampleDom.window.document.querySelectorAll('main article').length, 1);
+assert.equal(exampleDom.window.document.querySelectorAll('form, iframe, script').length, 0);
+assert.ok(exampleHtml.includes('Fictional $199 Starter example'));
+assert.ok(exampleDom.window.document.querySelector('footer a[href$="#starter-order"]'));
+exampleDom.window.close();
+assert.ok(dom.window.document.getElementById('lc-pathway-custom'), 'Custom projects keep their own path');
 const disclosures = [...dom.window.document.querySelectorAll('details.launch-options')];
 assert.equal(disclosures.length, 2);
 assert.ok(disclosures.every(panel => !panel.open), 'Optional controls stay collapsed until requested');
 assert.ok(disclosures[0].querySelector('input[value="mobile-responsive"]').checked, 'Collapsing options preserves Starter defaults');
 assert.equal(dom.window.document.getElementById('lc-mobile-price').textContent, '$199 fixed');
-for (const id of ['lc-hero-direct-btn', 'lc-pathway-direct', 'lc-mobile-cta']) {
+for (const id of ['lc-hero-direct-btn', 'lc-mobile-cta']) {
   const starterCTA = dom.window.document.getElementById(id);
   assert.equal(starterCTA.getAttribute('href'), id === 'lc-mobile-cta' ? '#launch-summary-panel' : '#configurator', 'Starter CTA retains native fallback navigation');
   starterCTA.click();
@@ -138,6 +155,33 @@ const reviewDialog = dom.window.document.getElementById('lc-order-review-modal')
 assert.ok(reviewDialog, 'Order review modal opens before checkout');
 assert.ok(reviewDialog.textContent.includes('$199') && reviewDialog.textContent.includes('$0'), 'Order review displays due today and remaining balance');
 assert.ok(reviewDialog.textContent.includes('Apple Pay'), 'Order review mentions supported digital wallets');
+assert.ok(reviewDialog.textContent.includes('One-time payment'));
+assert.ok(reviewDialog.textContent.includes('What happens after payment'));
+assert.equal(reviewDialog.querySelectorAll('.launch-review-steps li').length, 3);
+assert.ok([...reviewDialog.querySelectorAll('.launch-review-steps svg')].every(svg => svg.getAttribute('aria-hidden') === 'true'));
+assert.ok(reviewDialog.textContent.includes('Pay securely with Stripe'));
+assert.ok(reviewDialog.querySelector('.launch-review-scroll .launch-review-scope'));
+assert.ok(reviewDialog.querySelector('.launch-review-footer #lc-review-email'));
+assert.ok(reviewDialog.querySelector('.launch-review-footer #lc-review-proceed-btn'));
+assert.equal(reviewDialog.querySelector('.launch-review-scroll #lc-review-proceed-btn'), null);
+const sampleLinks = [...dom.window.document.querySelectorAll('.starter-example-card')];
+assert.equal(sampleLinks.length, 3);
+assert.ok(sampleLinks.every(link => link.href.includes('/starter-') && link.textContent.includes('$199')));
+const systemsLink = dom.window.document.querySelector('.starter-systems-card');
+assert.equal(systemsLink.getAttribute('href'), '/systems-fieldflow.html');
+assert.ok(systemsLink.textContent.includes('Not part of the $199 Starter'));
+
+assert.ok(reviewDialog.querySelector('a[href^="/start-project?source=starter-review-help"]'));
+assert.ok(reviewDialog.querySelector('a[href="/terms"]'));
+const termsPanel = reviewDialog.querySelector('.launch-review-price + .launch-review-starter-terms');
+assert.ok(termsPanel, 'Domain, hosting, and revisions are listed directly below the price');
+assert.deepEqual([...termsPanel.querySelectorAll('dt')].map(term => term.textContent), ['Domain', 'Hosting', 'Revisions']);
+assert.match(termsPanel.textContent, /You own your domain/);
+assert.match(termsPanel.textContent, /Quoted separately if you need it/);
+assert.match(termsPanel.textContent, /One in-scope revision round included/);
+
+assert.equal(reviewDialog.querySelector('.launch-review-scope').open, false);
+assert.equal(reviewDialog.querySelectorAll('.launch-review-amount').length, 1);
 dom.window.close();
 
 // Expired checkout recovery rotates only the payment attempt idempotency token.
@@ -179,13 +223,13 @@ assert.equal(launchContext.mapBookingServiceToLaunch('Website Cleanup'), 'redesi
 assert.equal(launchContext.mapBookingServiceToLaunch('Music / Artist Rollout'), 'artist-epk');
 assert.equal(launchContext.mapBookingServiceToLaunch('Business System'), 'custom-web-app');
 assert.ok(launchHtml.includes('id="lc-consult-btn"'), 'Launch exposes direct consultation booking CTA');
-assert.ok(launchHtml.includes('Need help planning your project?'), 'Launch shows complementary planning consultation prompt');
-assert.ok(launchHtml.includes('Request a planning call'), 'Launch consultation CTA describes the inquiry before a time is confirmed');
-assert.ok(launchHtml.includes('<small>Request a time</small>'), 'Launch consultation pathway does not promise live availability');
+assert.ok(launchHtml.includes('Want to talk it through?'), 'Launch shows complementary planning consultation prompt');
+assert.ok(launchHtml.includes('Request an online planning meeting'), 'Launch consultation CTA describes the inquiry before a time is confirmed');
+assert.ok(launchHtml.includes('mode=consultation">Request an online planning meeting</a>'), 'Launch consultation pathway does not promise live availability');
 assert.ok(!launchHtml.includes('Live founder availability &amp; timezone sync'), 'Launch does not claim a live appointment scheduler that is not present');
 assert.ok(launchHtml.includes('mode=consultation'), 'Launch consultation handoff carries its consultation mode to the intake route');
 assert.ok(bookingsJs.includes("modeParam !== 'consultation'"), 'planning calls do not auto-select a separately priced quote package');
-assert.ok(bookingsJs.includes("'Request a planning call'"), 'planning call mode has explicit CTA and form labels');
+assert.ok(bookingsJs.includes("'Request an online planning meeting'"), 'planning call mode has explicit CTA and form labels');
 assert.ok(launchHtml.includes('launch-context.js'), 'Launch loads shared session context bridge');
 assert.ok(bookingsHtml.includes('id="booking-launch-bridge"'), 'Start a Project / Bookings hosts Launch bridge');
 assert.ok(bookingsHtml.includes('launch-context.js'), 'Bookings loads shared Launch context bridge');
@@ -229,8 +273,8 @@ proofDom.window.OTP_LAUNCH_MEDIA = mediaManifest;
 proofDom.window.OTP_LAUNCH_CATALOG = catalog;
 proofDom.window.eval(read('launch-proof-components.js'));
 proofDom.window.eval(read('launch.js'));
-assert.ok(proofDom.window.document.querySelector('#launch-hero-device-stage .otp-macbook'), 'Launch renders MacBook device presentation');
-assert.ok(proofDom.window.document.querySelector('#launch-hero-device-stage .otp-iphone'), 'Launch renders iPhone device presentation');
+assert.ok(proofDom.window.document.querySelector('.starter-proof img.starter-example-photo'), 'Launch shows the Starter example in its hero');
+assert.ok(exampleHtml.includes('Try the inquiry button'), 'Example demonstrates the inquiry path');
 assert.ok(proofDom.window.document.querySelector('#launch-compare-stage input[type="range"]'), 'Launch renders Before/After interactive comparison');
 proofDom.window.close();
 console.log('   OK: OTP LAUNCH V1.3 visual proof, distinct card imagery & device framing');

@@ -20,7 +20,7 @@ const pricingConfig = require('../pricing-config.js');
 const bookingHandoff = read('server/booking-handoff.js');
 const fullProductionSweep = read('scripts/prod_full_sweep.js');
 const terminalProductionSweep = read('scripts/prod_terminal_sweep.js');
-const offerSystemKey = '20261112-budget-fit-preview-v2';
+const offerSystemKey = '20261205-three-paths-v1';
 
 assert.match(server, /'\/bookings': 'bookings\.html'/);
 assert.match(server, /'\/booking': 'bookings\.html'/);
@@ -81,12 +81,12 @@ for (const sweep of [fullProductionSweep, terminalProductionSweep]) {
     assert.ok(sweep.includes('Your next project starts here.'), 'production sweeps expect the current booking hero');
     assert.ok(!sweep.includes('Start a Project with OTP.'), 'production sweeps do not require the retired booking hero');
 }
-assert.ok(fullProductionSweep.includes("path: '/bookings.css?v=20261112-budget-fit-preview-v2'") && fullProductionSweep.includes("path: '/bookings.js?v=20261112-budget-fit-preview-v2'"), 'public sweep verifies the same cache-busted booking assets that the page loads');
+assert.ok(fullProductionSweep.includes("path: '/bookings.css?v=20261205-three-paths-v1'") && fullProductionSweep.includes("path: '/bookings.js?v=20261205-three-paths-v1'"), 'public sweep verifies the same cache-busted booking assets that the page loads');
 assert.ok(html.includes('class="skip-link"') && html.includes('href="#quick-inquiry"'), 'booking page provides a keyboard skip link to the recommended quick inquiry');
 assert.ok(/<form[^>]+id="booking-form"[^>]+tabindex="-1"/.test(html), 'skip-link target can receive programmatic keyboard focus');
-assert.ok(html.includes('Websites, creative production, branding, and digital systems built around your goals. Tell us what you need and we’ll help define the right next step.'), 'booking hero explains services and the project review');
-assert.ok(html.includes('Get My Project Quote') && html.includes('Explore Services'), 'booking hero provides a clear primary and secondary action');
-assert.ok(html.includes('Free inquiry') && html.includes('No payment required') && html.includes('Reviewed by OTP'), 'booking hero gives low-risk inquiry reassurance');
+assert.ok(html.includes('Choose the next step that fits your project.'), 'booking hero directs buyers to the matching path');
+assert.ok(html.includes('Get a custom quote') && html.includes('Explore Services') && html.includes('Get started for $199') && html.includes('Request an online planning meeting'), 'booking hero provides Starter, custom, and meeting choices');
+assert.ok(html.includes('No payment required') && html.includes('Quote and meeting requests are free and reviewed by OTP.'), 'booking hero gives low-risk inquiry reassurance');
 assert.ok(html.includes('official-brand-mark'), 'header keeps the official OTP site mark');
 assert.ok(html.includes('/assets/otp-hero-poster-frame.png'), 'header uses the stable optimized OTP poster mark');
 assert.ok(!html.includes('/assets/otp-hero-centered.gif'), 'header does not render the edge-on spinning GIF as the primary mark');
@@ -99,11 +99,9 @@ assert.ok(html.includes('oracle-glyph'), 'Oracle sigil uses a distinct eye/logic
 assert.ok(html.includes('sigil-vector'), 'sigil includes inline SVG orbit lines');
 assert.ok(!html.includes('class="otp-booking-sigil brand-sigil"'), 'header does not reuse the booking portal sigil');
 assert.ok(!/<img[^>]+src="\/assets\/otp-logo-transparent\.png"/.test(html), 'portal sigils do not repeat the same OTP raster logo');
-assert.ok(html.includes('Tell us the project'), 'client-facing booking flow starts with project details');
-assert.ok(html.includes('OTP reviews'), 'client-facing booking flow explains review step');
-assert.ok(html.includes('Best next step'), 'client-facing booking flow explains recommendation step');
-assert.ok(html.includes('Proposal or portal'), 'client-facing booking flow explains portal/proposal step');
-assert.ok(html.includes('Build starts'), 'client-facing booking flow explains delivery step');
+assert.ok(html.includes('/launch?source=start-project&amp;service=starter-website#starter-order'), 'Starter bypasses custom quote intake');
+assert.ok(html.includes('id="planning-date"') && html.includes('id="planning-time"'), 'Planning intake collects a preferred date and time');
+assert.ok(html.includes('not reserved until OTP confirms by email'), 'Planning preference is not a reservation');
 assert.ok(html.includes('id="service-selector"'), 'service selector is visible before intake');
 assert.ok(html.includes('id="booking-budget-options"') && html.includes('class="budget-guide-intro"'), 'budget choices show the client what each range supports');
 assert.ok(html.includes('data-quick-fit-preview') && html.includes('id="quick-fit-examples"'), 'quick quote shows a live budget-to-scope preview');
@@ -148,7 +146,7 @@ assert.ok(js.includes('Private portal access is sent only after OTP reviews and 
 assert.ok(html.includes('OTP received your request. We’ll review the scope and reply with the cleanest next step.'), 'success screen uses final OTP copy');
 assert.ok(html.includes('OTP Oracle reviews your request and helps recommend the right package, documents, and next action.'), 'Oracle copy is grounded');
 assert.ok(html.includes('rel="noopener noreferrer"'), 'external booking page links include safe rel attributes');
-assert.ok(html.includes('bookings.css?v=20261112-budget-fit-preview-v2'), 'booking stylesheet cache-bust matches budget fit preview release');
+assert.ok(html.includes('bookings.css?v=20261205-three-paths-v1'), 'booking stylesheet cache-bust matches budget fit preview release');
 assert.ok(html.includes(`bookings.js?v=${offerSystemKey}`), 'booking script cache-bust matches offer system release');
 assert.ok(html.includes('project-intake-panel'), 'secure project intake bridge is visible');
 assert.ok(html.includes('Need to send files or references?'), 'project intake section title is present');
@@ -175,7 +173,7 @@ assert.ok(js.includes('/api/bookings/config'), 'frontend loads booking config');
 assert.ok(js.includes('/api/bookings/submit'), 'frontend submits to booking API');
 assert.ok(js.includes("submitIntake(event, 'quick_inquiry')"), 'Quick Inquiry uses the shared booking submission API');
 assert.ok(js.includes("submitIntake(event, 'detailed_brief')"), 'Detailed Brief uses the shared booking submission API');
-assert.ok(js.includes('source_tracking: { ...state.sourceTracking, intake_path: path }'), 'both paths retain attribution and record the intake path');
+assert.ok(js.includes('source_tracking: { ...state.sourceTracking, intake_path: path,'), 'both paths retain attribution and record the intake path');
 assert.ok(js.includes("isQuick ? state.selectedPackage : els.package.value"), 'Quick Inquiry leaves package choice optional unless explicitly selected');
 assert.ok(js.includes("evidence.writer === 'otp_os'"), 'the UI only confirms persistence with OTP OS writer evidence');
 assert.ok(js.includes("['persisted', 'duplicate_replay'].includes(evidence.status)"), 'idempotent OTP OS replay is accepted as persisted evidence');
@@ -199,7 +197,7 @@ assert.ok(!/insertAdjacentHTML/.test(js), 'booking frontend does not inject adja
 assert.ok(js.includes('makeBookingToken'), 'frontend sends a booking token for duplicate-friendly handling');
 assert.ok(js.includes('otp_company_website'), 'frontend submits honeypot field');
 assert.ok(js.includes('buildSourceTracking'), 'frontend captures sanitized source tracking');
-assert.ok(js.includes('source_tracking: { ...state.sourceTracking, intake_path: path }'), 'booking payload preserves source tracking for each path');
+assert.ok(js.includes('source_tracking: { ...state.sourceTracking, intake_path: path,'), 'booking payload preserves source tracking for each path');
 assert.ok(js.includes('platform:'), 'booking source tracking includes desktop/mobile platform');
 assert.ok(js.includes('captured_at'), 'booking source tracking includes a timestamp');
 assert.ok(js.includes('fastLanePackageFor'), 'booking frontend resolves fast lane package mapping');

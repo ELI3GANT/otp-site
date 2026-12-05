@@ -251,7 +251,7 @@ async function runAdversarialQA() {
         for (const viewport of [{width:390,height:844}, {width:1440,height:900}]) {
           await checkoutPage.setViewportSize(viewport);
           await checkoutPage.goto(baseUrl + '/launch', {waitUntil:'domcontentloaded'});
-          for (const id of ['lc-hero-direct-btn','lc-pathway-direct']) {
+          for (const id of ['lc-hero-direct-btn','lc-checkout-btn']) {
             const before = checkoutRequests;
             await checkoutPage.locator('#' + id).click({timeout:10000});
             const review = checkoutPage.locator('#lc-order-review-modal');

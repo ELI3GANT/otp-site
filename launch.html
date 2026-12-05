@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <script src="/theme-chrono.js?v=20261205-theme-preference"></script>
   <link rel="stylesheet" href="/public-system.css?v=20261127-ascension-v1" />
-  <link rel="stylesheet" href="/launch.css?v=20261205-visual-choice" />
+  <link rel="stylesheet" href="/launch.css?v=20261205-client-launch" />
   <link rel="stylesheet" href="/launch-proof.css?v=20261127-ascension-v1" />
   <script src="/otp-motion-controller.js?v=20261125-otp-motion-v1" defer></script>
   <script src="/public-motion.js?v=20261125-otp-commerce-v5" defer></script>
@@ -27,7 +27,48 @@
   <script src="/launch-media-manifest.js?v=20261125-otp-commerce-v5" defer></script>
   <script src="/launch-proof-components.js?v=20261125-otp-commerce-v5" defer></script>
   <script src="/launch-context.js?v=20261125-otp-commerce-v5" defer></script>
-  <script src="/launch.js?v=20261205-visual-choice" defer></script>
+  <script src="/launch.js?v=20261205-client-launch" defer></script>
+<style>
+.starter-proof-layout{row-gap:18px;align-items:start}
+@media(min-width:1025px){.starter-proof-layout .starter-proof{grid-column:2;grid-row:1 / span 2;align-self:start}.starter-proof-details{grid-column:1}}
+@media(max-width:1024px){.launch-hero.starter-proof-layout{grid-template-columns:1fr;gap:16px}.starter-proof-layout{padding-block:24px}.starter-proof-layout .launch-kicker-row{margin-bottom:13px}.starter-proof-layout .public-title{margin-bottom:14px}.starter-proof-layout .launch-hero-actions{margin-top:16px}.starter-proof-layout .launch-hero-actions .public-button{width:100%;justify-content:center}.starter-proof-layout .starter-demo-button{width:100%}}
+.starter-price{white-space:nowrap}
+.starter-demo-button,.starter-proof-foot button,.starter-demo-content button,.starter-demo-bar button{font:inherit;cursor:pointer}
+.starter-demo-button{border:1px solid currentColor;border-radius:999px;padding:11px 17px;background:transparent;color:inherit;min-height:44px;font-size:.9rem;font-weight:700}
+.starter-next{display:grid;gap:6px;margin-top:14px;font-size:.875rem}
+.starter-next a{color:inherit;text-underline-offset:3px;width:fit-content}
+.starter-proof{align-self:center;min-width:0;overflow:hidden;border-radius:22px;background:#121615;color:#eff8f2;border:1px solid #38433d;box-shadow:0 20px 72px #030a0740}
+.starter-proof-top,.starter-proof-foot,.starter-demo-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px}
+.starter-proof-top span,.starter-proof-foot span,.starter-demo-bar span{color:#c8d6d0;font-size:.875rem}
+.starter-proof-foot button,.starter-demo-content button{background:#b8f7d5;color:#10291d;font-size:.9rem;font-weight:800;border:0;border-radius:10px;padding:10px 15px;min-height:44px;white-space:nowrap}
+.starter-detailer-display{position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:start;gap:8px;min-height:260px;padding:22px 25px 135px;background:radial-gradient(ellipse at 75% 45%,#214747,#0c171a 67%);color:#f3fbf7}
+.starter-detailer-brand{font-size:.875rem;font-weight:800;letter-spacing:.16em;color:#b8f7d5;display:flex;align-items:center;gap:9px}
+.starter-detailer-brand i{width:12px;height:12px;background:#b8f7d5;transform:skewX(-20deg)}
+.starter-detailer-display>strong,.starter-detailer-display h2{margin:0;font-size:clamp(2.3rem,5vw,4.5rem);font-weight:900;letter-spacing:-.065em;line-height:.88}
+.starter-detailer-display small{font-size:.875rem;z-index:1}
+.starter-car-art{position:absolute;z-index:-1;bottom:0;right:0;width:100%;max-height:80%;overflow:visible}
+.starter-proof-dialog{padding:0;width:min(680px,calc(100% - 22px));max-height:min(88dvh,820px);border-radius:20px;border:1px solid #4d6257;background:#121615;color:#eff8f2;overscroll-behavior:contain}
+.starter-proof-dialog::backdrop{background:#050b0ada}
+.starter-demo-bar{position:sticky;top:0;background:#131a17;z-index:2}
+.starter-demo-bar button{color:#eff8f2;background:transparent;border:0;min-width:44px;min-height:44px;font-size:1.7rem}
+.starter-demo-display p{margin:0;color:#ebf4ee}
+.starter-quote-link{justify-self:start;color:#15241c;background:#b8f7d5;padding:10px 14px;border-radius:9px;font-weight:800;z-index:1}
+.starter-demo-content{padding:20px 22px 28px;display:grid;gap:13px}
+.starter-demo-content h3,.starter-demo-content p{margin:0}
+.starter-demo-content p{color:#c8d6d0;margin-top:4px}
+.starter-demo-services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.starter-demo-services>div,.starter-demo-work,#starter-quote{padding:13px;border:1px solid #41574c;border-radius:12px}
+.starter-demo-work-label{display:block;color:#b8f7d5;font-size:.875rem}
+#starter-demo-try{margin-top:10px}
+.starter-demo-button:focus-visible,.starter-proof button:focus-visible,.starter-proof-dialog :is(a,button):focus-visible{outline:3px solid #77b9a0;outline-offset:3px}
+@media(max-width:600px){.starter-wide-break{display:none}.starter-proof-foot,.starter-proof-top{padding:10px 12px}.starter-detailer-display{min-height:235px;padding:16px 18px 100px}.starter-demo-button{width:100%}.starter-next{margin-top:9px}.starter-demo-services{grid-template-columns:1fr}}
+
+.starter-example-photo{inset:0;width:100%;height:100%;max-height:none;object-fit:cover;object-position:center;opacity:.72}
+.starter-detailer-display:has(.starter-example-photo)::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#030b0be5,#03101509 89%)}
+.starter-demo-button,.starter-open-example{display:inline-flex;justify-content:center;align-items:center;text-decoration:none}
+.starter-open-example{background:#b8f7d5;color:#10291d;font-size:.9rem;font-weight:800;border-radius:10px;padding:10px 15px;min-height:44px;white-space:nowrap}
+.starter-open-example:focus-visible{outline:3px solid #95e4ca;outline-offset:3px}
+</style>
 </head>
 <body class="public-page launch-page" data-disable-service-worker="true">
   <a class="public-skip" href="#main">Skip to content</a>
@@ -35,7 +76,7 @@
   <!-- PUBLIC HEADER START --><header class="public-header" id="top"><a class="public-brand" href="/" aria-label="OnlyTrue Perspective home"><img src="/assets/otp-logo-transparent.png" width="44" height="44" alt="" /><span>OnlyTrue<br>Perspective</span></a><nav class="public-desktop-nav" aria-label="Primary"><a href="/">Home</a><a href="/launch" aria-current="page">OTP Launch</a><a href="/archive">Archive</a><a href="/studio#digital">Services</a><a href="/studio">Studio</a><a href="/portal">Client Portal</a></nav><a class="public-header-cta" href="/start-project?source=public-nav">Start a project <span aria-hidden="true">↗</span></a><button class="public-theme-toggle" type="button" data-public-theme-toggle aria-label="Switch to day mode" aria-pressed="false"><svg class="public-theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="public-theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/></svg></button><details class="public-menu"><summary aria-label="Navigation menu">Menu <span aria-hidden="true">+</span></summary><nav aria-label="Mobile"><a href="/">Home</a><a href="/launch" aria-current="page">OTP Launch</a><a href="/archive">Archive</a><a href="/studio#digital">Services</a><a href="/studio">Studio</a><a href="/portal">Client Portal</a><a href="/start-project?source=public-mobile">Start a project ↗</a></nav></details></header><!-- PUBLIC HEADER END -->
 
   <main id="main">
-    <section class="public-wrap launch-hero" aria-labelledby="launch-title">
+    <section class="public-wrap launch-hero starter-proof-layout" aria-labelledby="launch-title">
       <div class="launch-hero-copy">
         <div class="launch-kicker-row">
           <span class="launch-wizard-mark" aria-hidden="true" title="OnlyTruePerspective Studio Seal">
@@ -44,17 +85,25 @@
           <span class="launch-kicker-pill">OTP LAUNCH</span>
           <p class="public-label public-muted">Websites · Artist Hubs · Apps</p>
         </div>
-        <h1 id="launch-title" class="public-title">Simple to shape.<br>Ready to launch.</h1>
-        <p class="public-lead public-muted">Start with a $199 website or shape a custom build.</p>
+        <h1 id="launch-title" class="public-title">A custom website for<br class="starter-wide-break"> your business. <span class="starter-price">$199.</span></h1>
+        <p class="public-lead public-muted">One mobile-ready page for your services, your work, and a clear way for customers to reach you.</p>
         <div class="launch-hero-actions">
-          <a id="lc-hero-direct-btn" href="#configurator" class="public-button">Start $199 Starter <span aria-hidden="true">→</span></a>
-          <a class="public-text-link" href="#catalog">Browse services <span aria-hidden="true">↓</span></a>
+          <a id="lc-hero-direct-btn" href="#configurator" class="public-button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h12v10H6zm2 0V7a4 4 0 0 1 8 0v4m-4 4v2"/></svg><span>Review my $199 order</span></a>
+          <a class="starter-demo-button" href="/starter-tide-and-torque.html" data-starter-demo-open>Try the Starter example</a>
         </div>
-        <nav class="launch-pathways" aria-label="Three ways to start">
-          <a href="#configurator" class="launch-pathway-card" id="lc-pathway-direct"><svg class="launch-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="3"/><path d="M3 11h26m-21-3h1"/></svg><strong>Starter site</strong><small>$199 fixed</small></a>
-          <a href="#configurator" class="launch-pathway-card" id="lc-pathway-custom"><svg class="launch-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="m16 4 12 6-12 6-12-6 12-6Zm-12 12 12 6 12-6M4 22l12 6 12-6"/></svg><strong>Custom build</strong><small>Get an estimate</small></a>
-          <a href="/start-project?source=launch-pathway&amp;mode=consultation" class="launch-pathway-card" id="lc-pathway-consult" aria-label="Request a planning call"><svg class="launch-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M25 21a4 4 0 0 0 4-4V9a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v8a4 4 0 0 0 4 4h2v6l7-6h9ZM9 13h14"/></svg><strong>Planning call</strong><small>Request a time</small></a>
-        </nav>
+      </div>
+
+      <aside class="starter-proof" aria-label="Interactive $199 Starter example">
+        <div class="starter-proof-top"><strong>See what $199 gets you</strong><span>Fictional example</span></div>
+        <div class="starter-detailer-display">
+          <span class="starter-detailer-brand"><i aria-hidden="true"></i> TIDE &amp; TORQUE</span>
+          <strong>Detail that<br>shows.</strong>
+          <small>Auto detailing · Rhode Island</small>
+          <img class="starter-car-art starter-example-photo" width="1200" height="800" src="/starter-tide-and-torque-art.webp" alt="" loading="lazy">
+        </div>
+        <div class="starter-proof-foot"><span>A one-page site with one clear action.</span><a class="starter-open-example" href="/starter-tide-and-torque.html" data-starter-demo-open>Open demo</a></div>
+      </aside>
+      <div class="starter-proof-details">
         <div class="launch-starter-visual" aria-labelledby="starter-scope-title">
           <div class="launch-starter-head"><h2 id="starter-scope-title">Included for $199</h2><span><svg class="launch-icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M16 9v7l4 3"/></svg> 3–5 business days est.</span></div>
           <ul class="launch-scope-icons">
@@ -66,32 +115,44 @@
           <details class="launch-starter-details">
             <summary>Scope &amp; next steps</summary>
             <p>Your one-page site can show your services and work. No account required. Multi-page sites, stores and custom software are quoted separately.</p>
-            <p>After payment, check your inbox for next steps. OTP reviews your materials before confirming timing. <a href="/start-project?source=launch-starter">Ask about domain or hosting before ordering</a>.</p>
+            <p>Your domain stays yours. If you need hosting, OTP quotes it separately. One in-scope revision round is included.</p>
+            <p>After payment, check your inbox for next steps. OTP reviews your materials before confirming timing.</p>
           </details>
         </div>
-      </div>
-
-      <aside class="launch-hero-stage" aria-label="Selected OTP work showcase">
-        <div id="launch-hero-device-stage">
-          <div class="launch-stage-frame">
-            <img id="launch-hero-preview-img" src="/assets/services/starter-website.webp" width="1200" height="750" alt="Starter Website service illustration" />
-            <div class="launch-stage-scrim"></div>
-            <div class="launch-stage-caption">
-              <div>
-                <span id="launch-hero-preview-tag" class="public-label">Starter Website illustration</span>
-                <strong id="launch-hero-preview-title">Starter Website — $199 Fixed Offer</strong>
-              </div>
-              <a id="launch-hero-preview-cta" href="#configurator" class="launch-stage-pill">Configure ↗</a>
-            </div>
-          </div>
+        <div class="starter-next">
+          <a id="lc-pathway-custom" href="#configurator">Need more than one page? Get a custom quote</a>
+          <a href="/start-project?source=launch-starter">Ask about setting up a domain or a hosting quote</a>
+          <a href="/start-project?source=launch-pathway&amp;mode=consultation">Request an online planning meeting</a>
+          <a class="starter-gallery-link" href="#starter-examples">See all website examples</a>
         </div>
-        <ol class="launch-journey-strip" aria-label="From brief to ownership">
-          <li><span>01</span><strong>Pick</strong><small>Select format</small></li>
-          <li><span>02</span><strong>Tailor</strong><small>Choose tiles</small></li>
-          <li><span>03</span><strong>Preview</strong><small>Live staging</small></li>
-          <li><span>04</span><strong>Own</strong><small>Clean handoff</small></li>
-        </ol>
-      </aside>
+      </div>
+    </section>
+
+
+    <section id="starter-examples" class="public-wrap starter-gallery" aria-labelledby="starter-gallery-title">
+      <div class="starter-gallery-heading">
+        <div><span class="starter-gallery-kicker"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2m3 16h2"/></svg> $199 Starter examples</span><h2 id="starter-gallery-title" class="public-heading">See your kind of website.</h2></div>
+        <p>Three fictional businesses. Same one-page scope. Tap any example to try it.</p>
+      </div>
+      <div class="starter-example-grid">
+          <a class="starter-example-card theme-green" href="/starter-tide-and-torque.html">
+            <img src="/starter-tide-and-torque-art.webp" width="1200" height="800" alt="" loading="lazy">
+            <div class="starter-example-info"><span>Auto detailing · $199 Starter</span><strong>Tide &amp; Torque</strong><small>Services and a quote inquiry</small></div>
+          </a>
+          <a class="starter-example-card theme-rose" href="/starter-bloom-room.html">
+            <img src="/starter-bloom-room-art.webp" width="1200" height="800" alt="" loading="lazy">
+            <div class="starter-example-info"><span>Florist · $199 Starter</span><strong>Bloom Room</strong><small>Wedding florals and consultations</small></div>
+          </a>
+          <a class="starter-example-card theme-amber" href="/starter-first-light.html">
+            <img src="/starter-first-light-art.webp" width="1200" height="800" alt="" loading="lazy">
+            <div class="starter-example-info"><span>Coffee shop · $199 Starter</span><strong>First Light</strong><small>Menu highlights and event inquiries</small></div>
+          </a>
+      </div>
+      <a class="starter-systems-card" href="/systems-fieldflow.html">
+        <div class="starter-systems-copy"><span class="starter-gallery-kicker"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></svg> Custom Systems · Quoted separately</span>
+        <strong>See a job move from request to dispatch.</strong><small>Try FieldFlow with sample data. Not part of the $199 Starter.</small></div>
+        <span class="starter-systems-reveal">Try systems demo</span>
+      </a>
     </section>
 
     <section id="catalog" class="public-paper public-section launch-catalog-section" aria-labelledby="catalog-heading">
@@ -204,8 +265,8 @@
             <div class="launch-stage-head">
               <span class="launch-step-num">03</span>
               <div>
-                <h3 id="step3-heading">Your vision &amp; brand files</h3>
-                <p>Share references, must-have pages, or attach logos, moodboards, or existing decks.</p>
+                <h3 id="step3-heading">Your vision &amp; references</h3>
+                <p>Share your goals, links, or small brand files with your quote request.</p>
               </div>
             </div>
 
@@ -214,17 +275,22 @@
               <textarea id="lc-notes" name="project_description" rows="4" placeholder="Tell us about your audience, visual mood, timeline, or sites you admire." required></textarea>
             </label>
 
-            <label class="launch-dropzone" for="lc-assets">
-              <span class="launch-dropzone-icon" aria-hidden="true">
-                <svg class="otp-line-icon" viewBox="0 0 32 32"><path d="M16 21V6M10 12l6-6 6 6M5 20v6h22v-6"/></svg>
-              </span>
-              <span class="launch-dropzone-copy">
-                <strong>Attach logos, moodboards, or press kits</strong>
-                <small>PNG, JPG, WEBP, SVG or PDF · up to 3 files, 10MB each</small>
-              </span>
-              <input id="lc-assets" type="file" multiple accept="image/png,image/jpeg,image/webp,image/svg+xml,application/pdf" />
-            </label>
-            <ul id="lc-asset-list" class="launch-asset-list"></ul>
+            <div class="launch-reference-box">
+              <label class="launch-field" for="lc-reference-links">
+                <span>Reference links <small>Optional</small></span>
+                <textarea id="lc-reference-links" rows="2" maxlength="2450" placeholder="https://drive.google.com/…&#10;https://www.figma.com/…" aria-describedby="lc-reference-help"></textarea>
+              </label>
+              <p id="lc-reference-help">Up to 8 links, one per line. Share view access only with OTP.</p>
+              <p id="lc-upload-message" role="status">Checking whether direct attachments are available…</p>
+              <label class="launch-dropzone" id="lc-asset-picker" for="lc-assets" hidden>
+                <span class="launch-dropzone-icon" aria-hidden="true">
+                  <svg class="otp-line-icon" viewBox="0 0 32 32"><path d="M16 21V6M10 12l6-6 6 6M5 20v6h22v-6"/></svg>
+                </span>
+                <span class="launch-dropzone-copy"><strong>Add small brand files</strong><small id="lc-upload-limits">Up to 5 photos or PDFs · 4 MB each</small></span>
+                <input id="lc-assets" type="file" multiple disabled accept="image/png,image/jpeg,image/webp,image/heic,image/heif,application/pdf" aria-describedby="lc-upload-limits lc-upload-message" />
+              </label>
+              <ul id="lc-asset-list" class="launch-asset-list" aria-label="Attached files"></ul>
+            </div>
           </section>
 
           <p id="lc-status" class="launch-status" role="status" aria-live="polite"></p>
@@ -242,26 +308,26 @@
           <dl id="lc-summary-rows" class="launch-summary-rows"></dl>
 
           <div class="launch-summary-actions">
-            <button id="lc-checkout-btn" type="button" class="launch-secondary-btn">
-              <span>Start $199 Starter Now</span>
+            <button id="lc-checkout-btn" type="button" class="public-button">
+              <span>Get started for $199</span>
               <span aria-hidden="true">→</span>
             </button>
-            <button id="lc-submit-proposal-btn" type="button" class="public-button">
-              <span>Request My Build</span>
+            <button id="lc-submit-proposal-btn" type="button" class="public-button" hidden disabled>
+              <span>Get my custom quote</span>
               <span aria-hidden="true">↗</span>
             </button>
           </div>
           <div class="launch-consult-card">
             <div class="launch-consult-copy">
               <svg class="launch-icon launch-consult-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="21" rx="2"/><path d="M4 12h24M10 4v4M22 4v4M11 18l3 3 7-6"/></svg>
-              <span>Need help planning your project? <strong>Let’s talk.</strong></span>
+              <span>Want to talk it through? <strong>Meet with OTP online.</strong></span>
             </div>
             <button id="lc-consult-btn" type="button" class="launch-consult-btn">
-              <span>Request a planning call</span>
+              <span>Request an online planning meeting</span>
               <span aria-hidden="true">→</span>
             </button>
           </div>
-          <p class="launch-summary-footnote">$199 Starter checks out immediately. Custom builds show an estimated range and receive a private review &amp; checkout link after submission.</p>
+          <p class="launch-summary-footnote" id="lc-summary-next">No quote or approval needed. Review the order before paying.</p>
           <div id="lc-result-box" class="launch-result-box hidden" aria-live="polite"></div>
         </aside>
       </div>
@@ -292,5 +358,32 @@
 
   <!-- PUBLIC FOOTER START --><footer class="public-footer"><div class="public-wrap"><div class="public-footer-top"><a href="/" class="public-footer-brand">OnlyTruePerspective</a><p>Independent perspective.<br>Rhode Island · Working everywhere.</p></div><div class="public-footer-links"><nav aria-label="Explore"><a href="/archive">Archive</a><a href="/vault">VAULT</a><a href="/floorops">FloorOps</a><a href="/signal">Signal</a><a href="/studio">Studio</a><a href="/insights">Journal</a></nav><nav aria-label="Work with OTP"><a href="/launch?source=public-footer">OTP Launch ↗</a><a href="/floorops">OTP FloorOps ↗</a><a href="/start-project?source=public-footer">Start a project ↗</a><a href="/website-design.html">Web & systems</a><a href="/services/consultant-audit">Consultant audit</a><a href="/fixline">FIXLINE</a><a href="/portal">Client Portal</a></nav><nav aria-label="Elsewhere"><a href="https://instagram.com/onlytrueperspective" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://youtube.com/@onlytrueperspective" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="https://www.reddit.com/r/OnlyTruePerspective" target="_blank" rel="noopener noreferrer">Reddit ↗</a><a href="mailto:contact@onlytrueperspective.tech">Email ↗</a></nav></div><div class="public-footer-bottom"><span>© <span data-public-year>2026</span> OnlyTruePerspective LLC</span><span><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="#top">Back to top ↑</a></span></div></div></footer><!-- PUBLIC FOOTER END -->
   <script src="/public-shell.js?v=20261108-day-night-motion-v4" defer></script>
+<script>
+(() => {
+  if (location.hostname.endsWith('.vercel.app')) {
+    document.addEventListener('click', event => {
+      if (!event.target.closest('#lc-review-proceed-btn')) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      const review = document.getElementById('lc-order-review-modal');
+      if (!review) return;
+      let message = review.querySelector('.starter-preview-notice');
+      if (!message) {
+        message = document.createElement('p');
+        message.className = 'starter-preview-notice';
+        message.setAttribute('role', 'status');
+        review.querySelector('#lc-review-proceed-btn').parentElement.before(message);
+      }
+      message.textContent = 'Preview only. No order or charge was made.';
+    }, true);
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(location.search);
+    if (!['starter-black-card','start-project'].includes(params.get('source')) || params.get('service') !== 'starter-website' || location.hash !== '#starter-order') return;
+    history.replaceState(history.state, '', location.pathname + location.search);
+    document.getElementById('lc-hero-direct-btn')?.click();
+  }, {once:true});
+})();
+</script>
 </body>
 </html>

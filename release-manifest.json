@@ -1,21 +1,26 @@
 {
-  "releaseName": "public-conversion-and-vault-2026-12-05",
-  "baseProductionCommit": "c02bd6e2b9eef3e5b07859c326b9597c23dd31f8",
+  "releaseName": "otp-client-launch-2026-12-05",
+  "baseProductionCommit": "c79434dff7be005530bd2c2c57561fcb65077554",
   "includedFiles": [
-    "archive.html",
-    "home-universe.js",
-    "home.css",
-    "index.html",
+    "bookings.css",
+    "bookings.html",
+    "bookings.js",
     "launch.css",
     "launch.html",
     "launch.js",
     "release-manifest.json",
+    "scripts/prod_full_sweep.js",
+    "starter-bloom-room-art.webp",
+    "starter-bloom-room.html",
+    "starter-first-light-art.webp",
+    "starter-first-light.html",
+    "starter-tide-and-torque-art.webp",
+    "starter-tide-and-torque.html",
+    "systems-fieldflow.html",
+    "tests/bookings_contract.test.js",
+    "tests/e2e/adversarial_qa.js",
     "tests/homepage_visual_contract.test.js",
-    "tests/launch_storefront_contract.test.js",
-    "tests/theme.test.js",
-    "tests/vault_web_presence_contract.test.js",
-    "theme-chrono.js",
-    "vault/index.html"
+    "tests/launch_storefront_contract.test.js"
   ],
   "excludedDirtyFiles": [],
   "generatedArtifactsExcluded": [
@@ -30,44 +35,44 @@
   "testsRun": [
     {
       "command": "npm run contracts:verify",
-      "status": "passed (four pinned contracts)"
+      "status": "pending exact release evidence"
     },
     {
       "command": "npm test",
-      "status": "passed (Linux and Windows GitHub Actions 47513641854)"
+      "status": "pending exact release evidence"
     },
     {
       "command": "npm run security:scan",
-      "status": "passed (local secret scan)"
+      "status": "pending exact release evidence"
     },
     {
       "command": "npm run build:speed-insights",
-      "status": "passed (only checkout-path comment differed; bundle kept unchanged)"
+      "status": "pending exact release evidence"
     },
     {
       "command": "npm run master_test:ci",
-      "status": "passed (protected preview contracts, GitHub Actions 47513641854)"
+      "status": "pending exact release evidence"
     },
     {
       "command": "npm run qa:preview:sweep",
-      "status": "passed (authenticated read-only protected preview sweep, GitHub Actions 47513641854)"
+      "status": "pending exact release evidence"
     },
     {
-      "command": "git diff --check; node --check home-universe.js",
-      "status": "passed"
+      "command": "git diff --check; node --check launch.js; node --check bookings.js",
+      "status": "pending exact release evidence"
     }
   ],
   "browserQa": {
-    "status": "passed",
-    "summary": "Isolated Chromium at 320, 390 and 1440 px. System night mode, white logo, day override and persistence, dark portfolio sections, collapsed optional settings with preserved Starter defaults, direct mobile order review at $199, and existing Archive, VAULT, Portal, Booking and Signal routes. No payment or physical iPhone test. Added Launch icon-led paths, four quick scope items, and theme-aware catalog tabs. Verified 17.14:1 for inactive dark service tab text, catalog filters, and Starter review; detailed scope remains expandable."
+    "status": "pending",
+    "summary": "Exact release candidate browser verification required."
   },
   "authenticatedSweep": {
-    "status": "passed",
-    "summary": "CI 47513641854 on merged 96f0ef5 completed its protected Preview contracts and authenticated read-only sweep; production workflow reruns both."
+    "status": "pending",
+    "summary": "Protected authenticated CI for exact merged source required; not yet run."
   },
   "deploymentTarget": {
     "project": "otp-site",
-    "previewUrl": "https://otp-site-br8br1ixc-only-true-perspective.vercel.app",
+    "previewUrl": "pending exact release preview",
     "aliases": [
       "https://www.onlytrueperspective.tech",
       "https://onlytrueperspective.tech"
@@ -80,7 +85,11 @@
       "/start-project",
       "/portal",
       "/signal",
-      "/os"
+      "/os",
+      "/starter-tide-and-torque.html",
+      "/starter-bloom-room.html",
+      "/starter-first-light.html",
+      "/systems-fieldflow.html"
     ]
   }
 }

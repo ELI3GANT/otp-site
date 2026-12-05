@@ -620,16 +620,18 @@
 
     if (els.summaryService) els.summaryService.textContent = requirements.service_name;
     if (els.summaryBadge) {
-      els.summaryBadge.textContent = requirements.checkout_eligible ? 'Instant Starter' : 'Custom Quote';
+      els.summaryBadge.textContent = requirements.checkout_eligible ? 'Fixed price' : 'Estimated range';
     }
-    if (els.summaryPrice) els.summaryPrice.textContent = requirements.estimate_display;
+    if (els.summaryPrice) els.summaryPrice.textContent = requirements.checkout_eligible ? catalog.formatUsd(requirements.fixed_price_cents || 19900) : requirements.estimate_display;
     if (els.summaryPolicy) {
       els.summaryPolicy.textContent = requirements.checkout_eligible
-        ? 'Fixed $199 price—ready for immediate booking or proposal request.'
-        : (requirements.scope_upgrade_triggered
-          ? 'Custom capabilities added: OTP reviews scope and approves exact pricing before payment.'
-          : 'Tailored estimate: OTP reviews your brief and sends a private proposal & payment link.');
+        ? 'One page. One-time payment. Send your materials after checkout.'
+        : 'This is an estimate. OTP will review your brief and email a tailored quote before any payment.';
     }
+    const summaryNext = document.getElementById('lc-summary-next');
+    if (summaryNext) summaryNext.textContent = requirements.checkout_eligible
+      ? 'No quote or approval needed. Review the order before paying.'
+      : 'No payment today. You decide whether to accept the quote.';
     const optionNote = document.getElementById('lc-option-note');
     if (optionNote) optionNote.hidden = state.selectedServiceId !== 'starter-website';
     if (els.mobileService) els.mobileService.textContent = requirements.service_name;
@@ -654,8 +656,7 @@
       });
       els.summaryRows.replaceChildren();
       [
-        ['Studio Tier', requirements.recommended_package],
-        ['Target Timeline', requirements.timeline]
+        ['Estimated timeline', requirements.timeline]
       ].forEach(([k, v]) => {
         const row = document.createElement('div');
         const dt = document.createElement('dt');
@@ -694,20 +695,19 @@
       };
 
       addChipRow('Capabilities', featureNames, 'Core defaults');
-      addChipRow('Enhancements', enhancementNames, 'None added');
-      addChipRow(
-        'Brand Files',
-        state.uploadedAssets.map((a) => a.name),
-        'None attached'
-      );
+      if (enhancementNames.length) addChipRow('Extras', enhancementNames, '');
+      if (state.uploadedAssets.length) addChipRow('Attached files', state.uploadedAssets.map((a) => a.name), '');
     }
 
     if (els.checkoutBtn) {
       els.checkoutBtn.disabled = !requirements.checkout_eligible;
       els.checkoutBtn.hidden = !requirements.checkout_eligible;
-      els.checkoutBtn.querySelector('span').textContent = requirements.checkout_eligible
-        ? 'Start $199 Starter Now'
-        : 'Available after scope confirmation';
+      els.checkoutBtn.querySelector('span').textContent = 'Get started for $199';
+    }
+    if (els.submitBtn) {
+      els.submitBtn.hidden = requirements.checkout_eligible;
+      if (requirements.checkout_eligible) els.submitBtn.disabled = true;
+      else if (els.submitBtn.dataset.submitting !== 'true') els.submitBtn.disabled = false;
     }
 
     if (launchCtx && typeof launchCtx.save === 'function') {
@@ -724,63 +724,106 @@
     }
   }
 
-  async function handleAssetUpload(files) {
-    if (!files || !files.length) return;
-    const selected = Array.from(files).slice(0, 3);
-    state.uploadedAssets = [];
-    if (els.assetList) els.assetList.replaceChildren();
+  const MAX_SMALL_UPLOAD_BYTES = 4 * 1024 * 1024;
+  const MAX_SMALL_UPLOAD_FILES = 5;
+  const referenceFileTypes = new Set(['image/png', 'image/jpeg', 'image/webp', 'image/heic', 'image/heif', 'application/pdf']);
+  let uploadConfig = null;
+  let uploadBusy = false;
 
-    let session = null;
+  function attachmentStatus(message) {
+    const label = document.getElementById('lc-upload-message');
+    if (label) label.textContent = message;
+  }
+
+  async function loadAttachmentAvailability() {
     try {
-      const res = await fetch('/api/bookings/upload-session', { method: 'POST', headers: { Accept: 'application/json' } });
-      if (res.ok) session = await res.json();
-    } catch (_) { /* offline fallback records safe metadata */ }
-
-    if (session?.upload_token && session?.booking_token) {
-      state.uploadSession = { bookingToken: session.booking_token, uploadToken: session.upload_token };
-      state.bookingToken = session.booking_token;
-    }
-
-    for (const file of selected) {
-      if (file.size > 10 * 1024 * 1024) {
-        setStatus(`Skipped ${file.name}: exceeds 10MB limit.`, true);
-        continue;
+      const res = await fetch('/api/bookings/config', { headers: { Accept: 'application/json' } });
+      const data = res.ok ? await res.json() : null;
+      if (data?.upload?.supported === true) {
+        uploadConfig = data.upload;
+        document.getElementById('lc-asset-picker')?.removeAttribute('hidden');
+        if (els.assetsInput) els.assetsInput.disabled = false;
+        attachmentStatus('Add small files in one or more batches.');
+        return;
       }
-      const meta = { id: '', name: file.name, type: file.type, size: file.size, uploaded: false };
-      let fallbackNotice = '';
-      if (session?.upload_token && session?.booking_token) {
-        try {
-          const uploadRes = await fetch(`/api/bookings/upload?file_name=${encodeURIComponent(file.name)}&file_type=${encodeURIComponent(file.type)}&file_size=${file.size}`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': file.type || 'application/octet-stream',
-              'x-booking-token': session.booking_token,
-              'x-booking-upload-token': session.upload_token
-            },
-            body: file
-          });
-          if (uploadRes.ok) {
-            const upData = await uploadRes.json().catch(() => ({}));
-            meta.uploaded = true;
-            meta.id = String(upData.upload_id || '').trim();
-          } else {
-            fallbackNotice = 'Direct file storage is offline here—file details are noted; add a Drive/Figma link above or upload in your Client Portal after kickoff.';
-          }
-        } catch (_) {
-          fallbackNotice = 'Direct file storage is offline here—file details are noted; add a Drive/Figma link above or upload in your Client Portal after kickoff.';
+    } catch (_) { /* fail closed; links remain available */ }
+    attachmentStatus('Direct attachments are unavailable here. Paste a link to a file or folder instead.');
+  }
+
+  function getReferenceLinks() {
+    const field = document.getElementById('lc-reference-links');
+    const fields = [...new Set(String(field?.value || '').split(/\r?\n/).map((s) => s.trim()).filter(Boolean))];
+    if (fields.length > 8) throw new Error('Add up to 8 reference links, one per line.');
+    for (const link of fields) {
+      let value;
+      try { value = new URL(link); } catch (_) { throw new Error('Use complete http or https reference links, one per line.'); }
+      if (link.length > 300 || !['https:', 'http:'].includes(value.protocol) || value.username || value.password) {
+        throw new Error('Use normal http or https links under 300 characters, without credentials.');
+      }
+    }
+    return fields;
+  }
+
+  async function handleAssetUpload(files) {
+    if (!uploadConfig || uploadBusy || !files?.length) return;
+    const chosen = Array.from(files);
+    const count = state.uploadedAssets.length;
+    let skipped = 0;
+    uploadBusy = true;
+    els.assetsInput.disabled = true;
+    attachmentStatus('Attaching your files…');
+    try {
+      if (!state.uploadSession) {
+        const res = await fetch('/api/bookings/upload-session', { method: 'POST', headers: { Accept: 'application/json' } });
+        const data = res.ok ? await res.json() : null;
+        if (!data?.upload_token || !data?.booking_token) throw new Error('Direct attachments are unavailable. Paste a link to the file or folder.');
+        state.uploadSession = {
+          bookingToken: data.booking_token, uploadToken: data.upload_token,
+          maxFiles: Math.min(MAX_SMALL_UPLOAD_FILES, Number(data.max_files || data.upload?.max_files || uploadConfig.max_files) || 3),
+          maxBytes: Math.min(MAX_SMALL_UPLOAD_BYTES, Number(data.upload?.max_bytes || uploadConfig.max_bytes) || MAX_SMALL_UPLOAD_BYTES),
+          mimeTypes: Array.isArray(data.upload?.allowed_mime_types) ? data.upload.allowed_mime_types : uploadConfig.allowed_mime_types,
+          expiresAt: data.expires_at
+        };
+        state.bookingToken = data.booking_token;
+      }
+      const session = state.uploadSession;
+      if (session.expiresAt && Date.parse(session.expiresAt) <= Date.now()) {
+        throw new Error('This upload session expired. Paste links to your files so you don’t lose the brief.');
+      }
+      const limits = document.getElementById('lc-upload-limits');
+      if (limits) limits.textContent = `${count} of ${session.maxFiles} attached · photos or PDFs, up to ${Math.floor(session.maxBytes / 1048576)} MB each`;
+      for (const file of chosen) {
+        if (state.uploadedAssets.length >= session.maxFiles || !referenceFileTypes.has(file.type) ||
+            (session.mimeTypes && !session.mimeTypes.includes(file.type)) || file.size <= 0 || file.size > session.maxBytes ||
+            state.uploadedAssets.some((a) => a.name === file.name && a.size === file.size && a.lastModified === file.lastModified)) {
+          skipped++;
+          continue;
         }
-      } else {
-        fallbackNotice = 'File details noted with your brief—you can also paste a Google Drive or Figma link above.';
+        const query = new URLSearchParams({file_name:file.name,file_type:file.type,file_size:String(file.size)});
+        const res = await fetch(`/api/bookings/upload?${query}`, {
+          method: 'POST',
+          headers: {'Content-Type':file.type,'x-booking-token':session.bookingToken,'x-booking-upload-token':session.uploadToken},
+          body: file
+        });
+        const data = res.ok ? await res.json() : null;
+        const id = String(data?.upload_id || '').trim();
+        if (!id) { skipped++; continue; }
+        state.uploadedAssets.push({ id, name:file.name, type:file.type, size:file.size, lastModified:file.lastModified, uploaded:true });
+        if (els.assetList) {
+          const li = document.createElement('li');
+          li.textContent = `${file.name} · ${Math.max(1,Math.round(file.size / 1024))} KB · Attached`;
+          els.assetList.append(li);
+        }
       }
-      state.uploadedAssets.push(meta);
-      if (els.assetList) {
-        const li = document.createElement('li');
-        li.textContent = `${meta.name} (${Math.round(meta.size / 1024)} KB) — ${meta.uploaded ? 'uploaded' : 'noted with brief (share link or add in Portal)'}`;
-        els.assetList.append(li);
-      }
-      if (fallbackNotice) setStatus(fallbackNotice, false);
+      if (limits) limits.textContent = `${state.uploadedAssets.length} of ${session.maxFiles} attached · photos or PDFs, up to ${Math.floor(session.maxBytes / 1048576)} MB each`;
+      attachmentStatus(skipped ? `${skipped} not attached. Check count, size, and file type, or paste a link.` : `${state.uploadedAssets.length} attached. You can add more until the limit.`);
+    } catch (error) {
+      attachmentStatus(error.message || 'Some files did not attach. Paste a link instead.');
+    } finally {
+      uploadBusy = false;
+      if (els.assetsInput) { els.assetsInput.disabled = false; els.assetsInput.value = ''; }
+      updateSummary();
     }
-    updateSummary();
   }
 
   function showResult(title, detail, linkHref = '', linkLabel = '') {
@@ -803,6 +846,7 @@
 
   async function submitProposalRequest() {
     const input = currentPayload();
+    if (catalog.computeLaunchEstimate(input).requirements.checkout_eligible || els.submitBtn?.dataset.submitting === 'true') return;
     if (!input.name) {
       setStatus('Please enter your name before requesting a proposal.', true);
       document.getElementById('lc-name')?.focus();
@@ -819,13 +863,20 @@
       return;
     }
 
+    if (uploadBusy) { attachmentStatus('Wait for your attachments to finish before sending the brief.'); return; }
+    let references;
+    try { references = getReferenceLinks(); } catch (error) {
+      setStatus(error.message, true);
+      document.getElementById('lc-reference-links')?.focus();
+      return;
+    }
     const { requirements, summaryText } = catalog.computeLaunchEstimate(input);
     const tracking = window.OTPAttribution && typeof window.OTPAttribution.getSourceTrackingPayload === 'function'
       ? window.OTPAttribution.getSourceTrackingPayload({ ctaSource: 'otp_launch_configurator', bookingRoute: '/launch' })
       : {};
 
     setStatus('Sending your build plan to OnlyTruePerspective...');
-    if (els.submitBtn) els.submitBtn.disabled = true;
+    if (els.submitBtn) { els.submitBtn.disabled = true; els.submitBtn.dataset.submitting = 'true'; }
 
     try {
       const uploadedIds = state.uploadedAssets.map((a) => a.id).filter(Boolean);
@@ -847,7 +898,7 @@
           reference_link: input.existing_website,
           service_type: catalog.findService(input.service_id).bookingServiceType,
           package_interest: requirements.recommended_package,
-          project_description: summaryText,
+          project_description: [references.length ? "Reference links:\n" + references.join("\n") : "", summaryText].filter(Boolean).join("\n\n"),
           desired_deliverables: requirements.deliverables.join('; '),
           budget_range: requirements.estimate_display,
           launch_requirements: requirements,
@@ -877,7 +928,7 @@
     } catch (err) {
       setStatus(err.message || 'Submission failed. Please try again.', true);
     } finally {
-      if (els.submitBtn) els.submitBtn.disabled = false;
+      if (els.submitBtn) { delete els.submitBtn.dataset.submitting; els.submitBtn.disabled = catalog.computeLaunchEstimate(currentPayload()).requirements.checkout_eligible; }
     }
   }
 
@@ -901,7 +952,7 @@
     const titleWrap = document.createElement('div');
     const kicker = document.createElement('span');
     kicker.className = 'public-label';
-    kicker.textContent = 'Order Review · Approved Fixed Pricing';
+    kicker.textContent = 'OTP Launch · Order review';
     const h3 = document.createElement('h3');
     h3.id = 'lc-review-title';
     h3.textContent = `Confirm ${service.name}`;
@@ -914,26 +965,40 @@
     closeBtn.textContent = '×';
     head.append(titleWrap, closeBtn);
 
-    const hero = document.createElement('div');
-    hero.className = 'launch-review-hero';
-    const img = document.createElement('img');
-    img.src = service.previewImage || '/assets/services/starter-website.webp';
-    img.alt = service.name;
-    img.width = 1280;
-    img.height = 800;
-    const heroMeta = document.createElement('div');
-    const heroTitle = document.createElement('strong');
-    heroTitle.textContent = service.name;
-    const heroTime = document.createElement('div');
-    heroTime.className = 'public-muted';
-    heroTime.style.fontSize = '0.82rem';
-    heroTime.textContent = `Estimated timeline: ${service.timeline}`;
-    heroMeta.append(heroTitle, heroTime);
-    hero.append(img, heroMeta);
+    const dueCents = requirements.fixed_price_cents || 19900;
+    const reviewIcon = (path) => `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
+    const lockIcon = reviewIcon('M6 11h12v10H6zm2 0V7a4 4 0 0 1 8 0v4m-4 4v2');
+    const mailIcon = reviewIcon('M3 5h18v14H3zm0 2 9 6 9-6');
+    const buildIcon = reviewIcon('M3 4h18v13H3zm5 17h8m-4-4v4');
+    const reviewCheck = reviewIcon('M20 6 9 17l-5-5');
+    const price = document.createElement('section');
+    price.className = 'launch-review-price';
+    price.setAttribute('aria-label', 'Price and billing');
+    const priceCopy = document.createElement('div');
+    const priceLabel = document.createElement('strong');
+    priceLabel.textContent = 'One-time payment';
+    const priceHint = document.createElement('p');
+    priceHint.textContent = '$0 remaining on this order.';
+    priceCopy.append(priceLabel, priceHint);
+    const priceValue = document.createElement('strong');
+    priceValue.className = 'launch-review-amount';
+    priceValue.textContent = catalog.formatUsd(dueCents);
+    const priceBadge = document.createElement('span');
+    priceBadge.className = 'launch-review-symbol';
+    priceBadge.innerHTML = lockIcon;
+    price.append(priceBadge, priceCopy, priceValue);
 
-    const incHeading = document.createElement('span');
-    incHeading.className = 'public-label';
-    incHeading.textContent = 'Included Deliverables';
+    const next = document.createElement('section');
+    next.className = 'launch-review-next';
+    next.innerHTML = `<h4>What happens after payment</h4><ol class="launch-review-steps">
+      <li>${mailIcon}<div><strong>Check email</strong><small>Send your details</small></div></li>
+      <li>${buildIcon}<div><strong>We build</strong><small>OTP confirms timing</small></div></li>
+      <li>${reviewCheck}<div><strong>You review</strong><small>Before launch</small></div></li>
+    </ol>`;
+
+    const scope = document.createElement('details');
+    scope.className = 'launch-review-scope';
+    scope.innerHTML = `<summary><span class="launch-review-included-title">${reviewCheck} See what’s included</span><span class="launch-review-chevron" aria-hidden="true">⌄</span></summary>`;
     const ul = document.createElement('ul');
     ul.className = 'launch-review-list';
     (requirements.deliverables || service.deliverables || []).forEach((d) => {
@@ -941,29 +1006,29 @@
       li.textContent = d;
       ul.append(li);
     });
+    const timeline = document.createElement('p');
+    timeline.textContent = `Estimated build: ${service.timeline}. Timing is confirmed after we review your materials.`;
+    const outsideScope = document.createElement('p');
+    outsideScope.textContent = 'Extra pages, stores, and custom features are quoted separately.';
+    scope.append(ul, timeline, outsideScope);
 
-    const totals = document.createElement('div');
-    totals.className = 'launch-review-totals';
-    const dueCents = requirements.fixed_price_cents || 19900;
-    [
-      ['Selected Enhancements', requirements.enhancements?.length ? requirements.enhancements.map((e) => e.label).join(', ') : 'None added', false],
-      ['Total Investment', catalog.formatUsd(dueCents), false],
-      ['Remaining Balance After Payment', '$0', false],
-      ['Approved Amount Due Today', catalog.formatUsd(dueCents), true]
-    ].forEach(([k, v, isDue]) => {
-      const row = document.createElement('div');
-      row.className = `launch-review-row${isDue ? ' is-due' : ''}`;
-      const s1 = document.createElement('span');
-      s1.textContent = k;
-      const s2 = document.createElement('strong');
-      s2.textContent = v;
-      row.append(s1, s2);
-      totals.append(row);
-    });
+    const questions = document.createElement('section');
+    questions.className = 'launch-review-questions launch-review-starter-terms';
+    questions.setAttribute('aria-labelledby', 'lc-review-terms-title');
+    questions.innerHTML = `<h4 id="lc-review-terms-title">${reviewIcon('M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20m0-11v5m0-8h.01')} Domain, hosting &amp; revisions</h4>
+      <dl>
+        <div><dt>Domain</dt><dd>You own your domain. Ask OTP if you need setup help.</dd></div>
+        <div><dt>Hosting</dt><dd>Quoted separately if you need it.</dd></div>
+        <div><dt>Revisions</dt><dd>One in-scope revision round included.</dd></div>
+      </dl>
+      <div class="launch-review-help-links">
+        <a href="/start-project?source=starter-review-help" target="_blank" rel="noopener noreferrer" aria-label="Ask OTP (opens in a new tab)">Ask OTP</a>
+        <a href="/terms" target="_blank" rel="noopener noreferrer" aria-label="Terms and refunds (opens in a new tab)">Terms and refunds</a>
+      </div>`;
 
     const walletNote = document.createElement('p');
     walletNote.className = 'launch-review-wallets';
-    walletNote.textContent = 'Encrypted Stripe Checkout · Supports Credit & Debit Cards, Apple Pay, Google Pay, and Link when eligible on your device.';
+    walletNote.innerHTML = `${lockIcon}<span><strong>Pay securely with Stripe</strong><small>Cards, Apple Pay, Google Pay, and Link where eligible.</small></span>`;
 
     const actions = document.createElement('div');
     actions.className = 'launch-return-actions';
@@ -978,11 +1043,12 @@
     cancelBtn.style.width = 'auto';
     cancelBtn.textContent = 'Edit Build';
     actions.append(confirmBtn, cancelBtn);
+    actions.classList.add('launch-review-actions');
 
     const emailField = document.createElement('label');
     emailField.className = 'launch-field';
     const emailLabel = document.createElement('span');
-    emailLabel.textContent = 'Email address for your order';
+    emailLabel.textContent = 'Email for order updates';
     const reviewEmail = document.createElement('input');
     reviewEmail.id = 'lc-review-email';
     reviewEmail.type = 'email';
@@ -996,7 +1062,17 @@
     reviewStatus.setAttribute('role', 'alert');
     reviewStatus.hidden = true;
 
-    dialog.append(head, hero, incHeading, ul, totals, emailField, walletNote, reviewStatus, actions);
+    const reviewBody = document.createElement('div');
+    reviewBody.className = 'launch-review-scroll';
+    reviewBody.append(price, questions, next, scope);
+    const reviewFooter = document.createElement('div');
+    reviewFooter.className = 'launch-review-footer';
+    const handoffNote = document.createElement('p');
+    handoffNote.className = 'launch-review-handoff';
+    handoffNote.textContent = 'No payment on this screen.';
+    reviewFooter.append(emailField, reviewStatus, actions, handoffNote);
+    reviewBody.append(walletNote);
+    dialog.append(head, reviewBody, reviewFooter);
     backdrop.append(dialog);
     document.body.append(backdrop);
 
@@ -1007,6 +1083,20 @@
     };
     const onKey = (e) => {
       if (e.key === 'Escape' && !confirmBtn.disabled) cleanup();
+      if (e.key !== 'Tab') return;
+      const controls = [...dialog.querySelectorAll('a[href], button, input, summary')]
+        .filter((el) => !el.disabled && el.getClientRects().length);
+      if (!controls.length) { e.preventDefault(); return; }
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      const active = document.activeElement;
+      if (e.shiftKey && (active === first || active === dialog || !dialog.contains(active))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (active === last || !dialog.contains(active))) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     document.addEventListener('keydown', onKey);
     closeBtn.addEventListener('click', () => cleanup());
@@ -1088,17 +1178,17 @@
         const paused = data.code === 'checkout_temporarily_disabled';
         setStatus(
           paused
-            ? 'Online checkout is temporarily paused. Submit your request or book a consultation cleanly without losing your build.'
+            ? 'Online checkout is temporarily paused. Request an online planning meeting without losing your build.'
             : 'Stripe checkout is currently in local preview mode. Submit your request above to save your build in OTP OS.',
           false
         );
         showResult(
           paused ? 'Checkout Temporarily Paused' : 'Checkout Preview Notice',
-          data.blocker || 'Checkout is unavailable right now. Your project configuration can still be saved via proposal request or consultation.'
+          data.blocker || 'Checkout is unavailable right now. You can still request an online meeting about this build.'
         );
         return paused
-          ? 'Online checkout is temporarily paused. Close this review to request a proposal or planning call.'
-          : 'Checkout is unavailable right now. Close this review to request a proposal or planning call.';
+          ? 'Online checkout is temporarily paused. Close this review to request an online meeting.'
+          : 'Checkout is unavailable right now. Close this review to request an online meeting.';
       }
       throw new Error(data.message || 'Checkout unavailable.');
     } catch (err) {
@@ -1114,10 +1204,6 @@
     const input = currentPayload();
     const { requirements } = catalog.computeLaunchEstimate(input);
     if (!requirements.checkout_eligible) {
-      if (els.submitBtn) {
-        const span = els.submitBtn.querySelector('span');
-        if (span) span.textContent = requirements.checkout_eligible ? 'Or Request Custom Build' : 'Request My Build';
-      }
       setStatus('Custom configurations are reviewed by our team—submit below to receive your personal checkout link.', true);
       return;
     }
@@ -1354,7 +1440,6 @@
     dest.searchParams.set('launch_service', svc.id);
     dest.searchParams.set('service', svc.bookingServiceType);
     dest.searchParams.set('package', requirements.recommended_package);
-    if (input.business_name || input.name) dest.searchParams.set('client', input.business_name || input.name);
     window.location.href = dest.pathname + dest.search;
   }
 
@@ -1423,6 +1508,7 @@
     els.serviceSelect?.addEventListener('change', (e) => selectService(e.target.value, false));
     els.form?.addEventListener('input', updateSummary);
     els.assetsInput?.addEventListener('change', (e) => handleAssetUpload(e.target.files));
+    void loadAttachmentAvailability();
     els.submitBtn?.addEventListener('click', submitProposalRequest);
     els.checkoutBtn?.addEventListener('click', startStarterCheckout);
     document.getElementById('lc-mobile-cta')?.addEventListener('click', (event) => {

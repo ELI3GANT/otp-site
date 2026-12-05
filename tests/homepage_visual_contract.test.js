@@ -60,7 +60,7 @@ assert.match(css, /public-light-drift 46s/, 'shared background drift moves slowl
 assert.match(css, /public-light-drift 58s/, 'second background layer uses a separate slow cycle');
 assert.match(css, /0%, 100% \{ transform: translate3d\(-1\.5%,-1%,0\)/, 'shared background drift loops from the same position');
 const releaseSweep = read('scripts/prod_full_sweep.js');
-assert.ok(releaseSweep.includes('href="/studio#digital"') && releaseSweep.includes('budget-fit-preview') && releaseSweep.includes('budget-guide-intro'), 'production sweep verifies the client navigation and visual budget guidance');
+assert.ok(releaseSweep.includes('href="/studio#digital"') && releaseSweep.includes('20261205-three-paths-v1') && releaseSweep.includes('planning-preference') && releaseSweep.includes('budget-guide-intro'), 'production sweep verifies the client navigation and visual budget guidance');
 assert.ok(releaseSweep.includes('archive-project-newest') && releaseSweep.includes('public-light-drift 46s'), 'production sweep verifies the latest project and subtle background');
 assert.ok(releaseSweep.includes("path: '/archive.css?v=20261112-floivation-newest-v1'") && releaseSweep.includes("path: '/archive.js?v=20261112-floivation-newest-v1'"), 'archive sweep checks the cache-busted assets used by the page');
 assert.ok(releaseSweep.includes("path: '/public-shell.js?v=20261112-client-navigation-v1'") && releaseSweep.includes("path: '/public-system.css?v=20261112-client-navigation-v1'"), 'navigation sweep checks the cache-busted shared assets used by the page');
