@@ -18,6 +18,7 @@
     "starter-tide-and-torque.html",
     "systems-fieldflow.html",
     "tests/bookings_contract.test.js",
+    "tests/homepage_visual_contract.test.js",
     "tests/launch_storefront_contract.test.js"
   ],
   "excludedDirtyFiles": [],
