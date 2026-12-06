@@ -5,10 +5,11 @@
     "booking-intake-compact.css",
     "bookings.html",
     "bookings.js",
+    "release-manifest.json",
     "scripts/prod_full_sweep.js",
+    "tests/booking_conversion_flow.test.js",
     "tests/booking_os_route.integration.test.js",
-    "tests/bookings_contract.test.js",
-    "release-manifest.json"
+    "tests/bookings_contract.test.js"
   ],
   "excludedDirtyFiles": [],
   "generatedArtifactsExcluded": [
