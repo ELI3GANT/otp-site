@@ -1,51 +1,11 @@
 {
-  "releaseName": "otp-public-focus-glow-and-journal-2026-12-06",
-  "baseProductionCommit": "e997eb486643eadb9a1fbb25d0513d641199921a",
+  "releaseName": "otp-logo-share-and-search-preview-2026-12-06",
+  "baseProductionCommit": "a43e0e8c1912a79120f749f9d2cd54e6529f6c24",
   "includedFiles": [
-    "archive.html",
-    "archive.js",
-    "bookings.html",
-    "consultant-audit.html",
-    "floorops.html",
-    "genesis-experience.js",
-    "genesis-src.mjs",
-    "home-example-orbit.css",
-    "home-example-orbit.js",
-    "home-universe.js",
     "index.html",
-    "insight.html",
-    "insights.html",
-    "journal-metadata.js",
-    "launch-catalog.js",
-    "launch-media-manifest.js",
-    "launch-proof-components.js",
-    "launch.html",
-    "launch.js",
-    "privacy.html",
-    "project-stories.js",
-    "proposal.html",
-    "public-shell.js",
-    "server.js",
-    "sitemap.xml",
-    "src/ascension-v2/chapters.js",
-    "studio.html",
-    "terms.html",
-    "tests/archive_case_study_contract.test.js",
-    "tests/archive_url_sync_and_fallback.test.js",
-    "tests/e2e/adversarial_qa.js",
-    "tests/floorops_integration_contract.test.js",
-    "tests/seo_indexing_contract.test.js",
-    "vault/index.html",
-    "vault/privacy.html",
-    "vault/support.html",
-    "vercel.json",
-    "weatheros-privacy.html",
-    "weatheros-support.html",
-    "weatheros.html",
-    "weatheros/index.html",
-    "weatheros/privacy.html",
-    "weatheros/support.html",
     "website-design.html",
+    "tests/seo_indexing_contract.test.js",
+    "assets/seo/otp-eye-share-v3.jpg",
     "release-manifest.json"
   ],
   "excludedDirtyFiles": [],
@@ -61,36 +21,16 @@
   "testsRun": [
     {
       "command": "npm test",
-      "status": "passed: exact candidate 60 local contracts, zero failures"
-    },
-    {
-      "command": "npm run security:scan",
-      "status": "passed: exact candidate"
-    },
-    {
-      "command": "npm run build:speed-insights",
-      "status": "passed: exact candidate"
-    },
-    {
-      "command": "npm run master_test:ci",
-      "status": "passed on unchanged protected integrations at exact production base in run 47632959152; rerun by guarded release"
-    },
-    {
-      "command": "npm run qa:preview:sweep",
-      "status": "passed on unchanged protected integrations at exact production base in run 47632959152; rerun by guarded release"
-    },
-    {
-      "command": "git diff --check; node --check launch.js",
-      "status": "passed source syntax; new commit whitespace rechecked in guarded CI"
+      "status": "passed: 60 local contracts; final image delivery checked in signed scope preview"
     }
   ],
   "browserQa": {
     "status": "passed",
-    "summary": "Local exact candidate tested at 393px WebKit and 1440px Chromium across homepage, Archive, Launch, Start a Project, Portal, Studio, and OTP OS case study. No overflow, no script exceptions, FieldFlow preserved, Archive search works, and all six legacy public FloorOps redirects preserve query strings. Follow-up restores previously approved homepage motion, checks all four clipped paths on mobile WebKit and desktop Chromium, and confirms reduced-motion behavior. Four public Journal pages have article metadata before scripts run. Follow-up restores previously approved homepage motion, checks all four clipped paths on mobile WebKit and desktop Chromium, and confirms reduced-motion behavior. Four public Journal pages have article metadata before scripts run."
+    "summary": "Local WebKit 320px and 390px, Chromium 1440px: no overflow. Correct home title, Rhode Island service heading, final image path, and website project link."
   },
   "authenticatedSweep": {
-    "status": "passed",
-    "summary": "passed on unchanged protected integrations at exact production base in run 47632959152; rerun by guarded release"
+    "status": "pending",
+    "summary": "Preview only. Live release checks are required before any promotion."
   },
   "deploymentTarget": {
     "project": "otp-site",
@@ -100,25 +40,9 @@
     ],
     "verificationRoutes": [
       "/",
-      "/archive",
-      "/launch",
-      "/start-project",
-      "/portal",
-      "/sitemap.xml",
-      "/floorops",
-      "/request-demo?package=core",
-      "/api/launch/checkout-availability",
-      "/vault",
-      "/vault/privacy",
-      "/vault/support",
-      "/insight.html?slug=spooky-luh-ooky",
-      "/insight.html?slug=whats-elegant-about-eli3gant",
-      "/vault",
-      "/vault/privacy",
-      "/vault/support",
-      "/insight.html?slug=spooky-luh-ooky",
-      "/insight.html?slug=whats-elegant-about-eli3gant"
+      "/website-design.html",
+      "/assets/seo/otp-eye-share-v3.jpg"
     ]
   },
-  "releaseIsolation": "Unlist FloorOps, keep its existing product URLs and access, repair only public GET fallbacks, restore bounded homepage card glow, and fix canonical and public Journal preview metadata. No analytics, form writes, checkout, payments, account access, or private records changed."
+  "releaseIsolation": "Unapproved preview only. Logo share artwork and clearer public search and service copy. No active pricing, forms, Stripe, auth, tracking, client data, or paid services changed."
 }
