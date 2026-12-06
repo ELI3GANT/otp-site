@@ -1865,8 +1865,19 @@ function renderSuccess(data, path = 'detailed_brief') {
     ? 'Your inquiry reached OTP.'
     : 'Your full brief reached OTP.';
   els.successCopy.textContent = planning
-    ? 'This time is not reserved yet. OTP will review your request and email a confirmed time and meeting link, or suggest another time.'
-    : 'OTP will review the scope and follow up with questions, a package recommendation, or a proposed next step. This inquiry is not a confirmed booking or purchase.';
+    ? 'Your time is requested, not booked.'
+    : 'Nothing is booked or charged by sending this request.';
+  const replySteps = $('success-next-steps');
+  if (replySteps) {
+    const emailProvided = Boolean((path === 'quick_inquiry' ? els.quickEmail : els.email)?.value.trim());
+    $('success-step-one').textContent = planning ? 'Preferred time noted' : 'Request received';
+    $('success-step-copy-one').textContent = planning ? 'OTP reviews your requested time in Eastern Time.' : 'Your project details are ready for OTP to review.';
+    $('success-step-two').textContent = (planning || emailProvided) ? 'Check your email' : 'Watch for a reply';
+    $('success-step-copy-two').textContent = 'Expect a reply within 2 business days.';
+    $('success-step-three').textContent = planning ? 'Watch for the meeting link' : 'Review your next step';
+    $('success-step-copy-three').textContent = planning ? 'OTP will email a confirmed time and link, or suggest another time.' : 'You’ll get a quote or a few follow-up questions.';
+    replySteps.hidden = false;
+  }
   els.successMeta.replaceChildren();
   els.successActions.replaceChildren();
 
@@ -2125,7 +2136,9 @@ function configureEntryPathUI() {
   $('planning-date').min = `${p.year}-${p.month}-${p.day}`;
   $('planning-date').required = true;
   $('planning-time').required = true;
-  $('quick-inquiry-footnote').textContent = 'Online only. No payment required. OTP emails the meeting link after confirming a time.';
+  $('quick-inquiry-footnote').textContent = 'Online only. No payment required. Your time is not booked yet.';
+  if ($('quick-reply-window')) $('quick-reply-window').textContent = 'Expect an email within 2 business days.';
+  if ($('quick-reply-detail')) $('quick-reply-detail').textContent = 'OTP will confirm your preferred time or suggest another.';
 }
 
 function submitBooking(event) {

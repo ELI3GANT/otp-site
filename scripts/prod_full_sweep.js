@@ -20,14 +20,14 @@ const publicTargets = [
   { name: 'vault-js', path: '/vault/launch.js?v=20261121-preview-sync', kind: 'js', markers: ['transitionToken', 'artist-setup', 'aria-pressed', 'featureButtons'] },
   ...['app-icon', 'studio', 'player', 'library', 'signal', 'artist-setup', 'onboarding'].map((name) => ({ name: `vault-capture-${name}`, path: `/assets/vault/launch/${name}.png`, kind: 'png' })),
   { name: 'home', path: '/', kind: 'html', markers: ['OnlyTruePerspective | Rhode Island Creative Technology &amp; Media Studio', 'rel="canonical" href="https://www.onlytrueperspective.tech/"', 'href="/archive"', 'href="/studio#digital"', 'href="/portal"'] },
-  { name: 'bookings', path: '/bookings', kind: 'html', markers: ['/bookings.css?v=20261205-three-paths-v1', '/bookings.js?v=20261206-compact-intake-v1', 'canonical', 'Your next project starts here.', 'booking-entry-paths', 'planning-preference', 'service-selector', 'budget-guide-intro', 'booking-budget-options', 'data-quick-fit-preview', 'quick-fit-examples'] },
+  { name: 'bookings', path: '/bookings', kind: 'html', markers: ['/bookings.css?v=20261205-three-paths-v1', '/bookings.js?v=20261206-reply-window-v1', 'canonical', 'Your next project starts here.', 'booking-entry-paths', 'planning-preference', 'service-selector', 'budget-guide-intro', 'booking-budget-options', 'data-quick-fit-preview', 'quick-fit-examples'] },
   { name: 'songwars', path: '/songwars', kind: 'html', markers: ['Song Wars Weekend', 'data-songwars-poster', 'discord.gg/Awk2b7RSW', 'rel="canonical" href="https://www.onlytrueperspective.tech/songwars"'] },
   { name: 'songwars-poster', path: '/assets/songwars/songwars-poster.jpg', kind: 'jpg' },
   { name: 'booking-alias', path: '/booking', kind: 'html', markers: ['/bookings.css', '/bookings.js'] },
   { name: 'book-alias', path: '/book', kind: 'html', markers: ['/bookings.css', '/bookings.js'] },
   { name: 'bookings-html', path: '/bookings.html', kind: 'html', markers: ['Your next project starts here.', '/bookings.css'] },
   { name: 'bookings-css', path: '/bookings.css?v=20261205-three-paths-v1', kind: 'css', markers: ['booking-page', 'package-grid', 'button.budget-range-card.is-selected', '.quick-budget-preview', '.quick-fit-icon svg', 'otpStarDrift 54s'] },
-  { name: 'bookings-js', path: '/bookings.js?v=20261206-compact-intake-v1', kind: 'js', markers: ['fetch(\'/api/bookings/config\'', 'fetch(\'/api/bookings/submit\'', 'function renderQuickBudgetPreview', 'Under $500 routes toward a Fast Lane', 'The Signal starts at $500'] },
+  { name: 'bookings-js', path: '/bookings.js?v=20261206-reply-window-v1', kind: 'js', markers: ['fetch(\'/api/bookings/config\'', 'fetch(\'/api/bookings/submit\'', 'function renderQuickBudgetPreview', 'Under $500 routes toward a Fast Lane', 'The Signal starts at $500'] },
   { name: 'booking-animated-logo', path: '/assets/otp-hero-centered.gif', kind: 'gif' },
   { name: 'booking-static-logo', path: '/assets/otp-hero-poster-frame.png', kind: 'png' },
   { name: 'primary-logo', path: '/assets/otp-logo-transparent.png', kind: 'png' },
@@ -121,11 +121,11 @@ const effectivePublicTargets = qaDirectDbDisabled
         ...target,
         markers: target.markers
           .filter((marker) => !['booking-entry-paths', 'planning-preference'].includes(marker))
-          .map((marker) => marker.replace(/20261205-three-paths-v1|20261206-compact-intake-v1/g, legacyBookingsKey))
+          .map((marker) => marker.replace(/20261205-three-paths-v1|20261206-reply-window-v1/g, legacyBookingsKey))
       };
     }
     if (target.name === 'bookings-css' || target.name === 'bookings-js') {
-      return { ...target, path: target.path.replace(/20261205-three-paths-v1|20261206-compact-intake-v1/g, legacyBookingsKey) };
+      return { ...target, path: target.path.replace(/20261205-three-paths-v1|20261206-reply-window-v1/g, legacyBookingsKey) };
     }
     return target;
   })

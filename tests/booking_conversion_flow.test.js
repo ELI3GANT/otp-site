@@ -130,6 +130,10 @@ async function run() {
     assert.equal(quick.project_description, 'A new website with a simpler booking flow.');
     assert.equal(quick.contact_consent, true);
     assert.equal(window.document.querySelector('#success-title').textContent, 'Your inquiry reached OTP.');
+    assert.match(window.document.querySelector('#quick-reply-window').textContent, /2 business days/);
+    assert.equal(window.document.querySelector('#success-next-steps').hidden, false);
+    assert.equal(window.document.querySelector('#success-step-two').textContent, 'Check your email');
+    assert.match(window.document.querySelector('#success-step-copy-two').textContent, /2 business days/);
     assert.equal(window.document.querySelector('#booking-success').classList.contains('hidden'), false);
 
     submit(window, '#quick-inquiry-form');

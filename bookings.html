@@ -29,7 +29,7 @@
     <link rel="stylesheet" href="/bookings.css?v=20261205-three-paths-v1" />
     <link rel="stylesheet" href="/launch-proof.css?v=20261125-otp-controls-v4" />
   <script src="/otp-motion-controller.js?v=20261125-otp-motion-v1" defer></script>
-  <script src="/public-motion.js?v=20261109-visual-intake-v1" defer></script><link rel="stylesheet" href="/booking-intake-compact.css?v=3" /></head>
+  <script src="/public-motion.js?v=20261109-visual-intake-v1" defer></script><link rel="stylesheet" href="/booking-intake-compact.css?v=4" /></head>
   <body class="public-page booking-site">
     <a class="skip-link" href="#quick-inquiry">Skip to quote inquiry</a>
     <main class="booking-page">
@@ -245,6 +245,7 @@
             <input id="quick-consent" type="checkbox" required />
             <span>OTP may contact me about this inquiry.</span>
           </label>
+          <aside class="reply-window" aria-label="When OTP will reply"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><strong id="quick-reply-window">Expect a reply within 2 business days.</strong><span id="quick-reply-detail">OTP will review your project and follow up with a quote or a few questions.</span></div></aside>
           <p id="quick-inquiry-footnote" class="quick-inquiry-footnote">Your request starts a conversation. OTP confirms scope and next steps before any project or payment begins.</p>
           <p id="quick-status" class="form-message hidden" aria-live="polite"></p>
           <p id="quick-error" class="form-message error hidden" role="alert"></p>
@@ -549,6 +550,11 @@
         <p>Request received</p>
         <h2 id="success-title">OTP received your request. We’ll review the scope and reply with the cleanest next step.</h2>
         <span id="success-copy">OTP will review the request and reply with questions, a package recommendation, or a proposed next step. No project or payment is confirmed by this inquiry.</span>
+        <ol id="success-next-steps" class="reply-steps" aria-label="What happens next" hidden>
+          <li><span class="reply-num" aria-hidden="true">01</span><div><strong id="success-step-one">Request received</strong><p id="success-step-copy-one">Your project details are ready for OTP to review.</p></div></li>
+          <li><span class="reply-num" aria-hidden="true">02</span><div><strong id="success-step-two">Check your email</strong><p id="success-step-copy-two">Expect a reply within 2 business days.</p></div></li>
+          <li><span class="reply-num" aria-hidden="true">03</span><div><strong id="success-step-three">Review your next step</strong><p id="success-step-copy-three">You’ll get a quote or a few follow-up questions.</p></div></li>
+        </ol>
         <div id="success-meta" class="success-meta"></div>
         <div id="success-actions" class="success-actions"></div>
       </section>
@@ -576,6 +582,6 @@
     <script src="/launch-media-manifest.js?v=20261125-otp-controls-v4" defer></script>
     <script src="/launch-proof-components.js?v=20261125-otp-controls-v4" defer></script>
     <script src="/launch-context.js?v=20261125-otp-controls-v4" defer></script>
-    <script src="/bookings.js?v=20261206-compact-intake-v1" defer></script>
+    <script src="/bookings.js?v=20261206-reply-window-v1" defer></script>
   </body>
 </html>
