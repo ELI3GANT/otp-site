@@ -9,7 +9,8 @@
     "assets/perspective/floivation.webp",
     "assets/perspective/vault-studio.webp",
     "tests/marketing_site_contract.test.js",
-    "release-manifest.json"
+    "release-manifest.json",
+    "tests/launch_storefront_contract.test.js"
   ],
   "excludedDirtyFiles": [],
   "generatedArtifactsExcluded": [
@@ -75,5 +76,5 @@
       "/systems-fieldflow.html"
     ]
   },
-  "releaseIsolation": "Exact live base with homepage markup, styles, visuals, animation, and marketing test only. No checkout, OTP OS, authenticated route, environment, database or product-page changes."
+  "releaseIsolation": "Exact live base with homepage markup, styles, visuals, animation, and marketing test only. No checkout, OTP OS, authenticated route, environment, database or product-page changes. Existing demo checks normalize Windows line endings in test code only."
 }
