@@ -8,6 +8,7 @@
     "launch.html",
     "launch.js",
     "release-manifest.json",
+    "scripts/prod_full_sweep.js",
     "starter-bloom-room.html",
     "starter-first-light.html",
     "starter-tide-and-torque.html",
@@ -55,6 +56,10 @@
     {
       "command": "npm run build:speed-insights",
       "status": "passed (tracked bundle unchanged)"
+    },
+    {
+      "command": "OTP_SWEEP_HTTP_ONLY=1 node scripts/prod_full_sweep.js",
+      "status": "passed (62/62 public read-only checks; no signed-in evidence claimed)"
     }
   ],
   "browserQa": {
