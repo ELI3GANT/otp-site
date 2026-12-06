@@ -60,6 +60,10 @@
     {
       "command": "OTP_SWEEP_HTTP_ONLY=1 node scripts/prod_full_sweep.js",
       "status": "passed (62/62 public read-only checks; no signed-in evidence claimed)"
+    },
+    {
+      "command": "npm run qa:preview:sweep",
+      "status": "passed (same signed-in script via verification-only CI run 47588876179; 62/62 public, 5/5 authenticated read-only; direct isolated sandbox readiness passed)"
     }
   ],
   "browserQa": {
@@ -67,8 +71,8 @@
     "summary": "Physical iPhone Safari screenshot confirms the $199 review, one-time terms, email field and Stripe button are readable. No payment submitted on phone. Earlier desktop and mobile browser checks covered the exact protected preview; checkout return, receipt and Client HQ passed the separate Stripe sandbox hosted run. Full release browser evidence remains pending."
   },
   "authenticatedSweep": {
-    "status": "pending",
-    "summary": "Not yet run on the exact release candidate."
+    "status": "passed",
+    "summary": "Protected permanent QA, read-only, GitHub Actions 47588876179. 5/5 signed-in endpoint checks. No production credentials or mutations were used."
   },
   "deploymentTarget": {
     "project": "otp-site",
