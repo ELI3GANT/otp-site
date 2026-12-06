@@ -1,0 +1,127 @@
+.launch-review-compact {
+ --review-commit:#f2cb71;--review-commit-ink:#21180a;--review-quiet:color-mix(in srgb,var(--surface-primary) 70%,var(--surface-secondary));
+ border:1px solid var(--border-default);border-radius:20px;width:min(100%,540px);box-shadow:0 22px 56px #0008;
+}
+.launch-review-compact:focus-visible{outline:1px solid color-mix(in srgb,var(--review-commit) 56%,var(--border-default));outline-offset:2px}
+.launch-review-compact .launch-review-head{padding:13px 15px 9px;background:var(--surface-primary)}
+.launch-review-compact .launch-review-head .public-label{font-size:.67rem;letter-spacing:.12em;color:var(--text-secondary)}
+.launch-review-compact .launch-review-head h3{font-size:clamp(1.36rem,5vw,1.85rem);letter-spacing:-.05em;line-height:1.08;margin:.2rem 0 0}
+.launch-review-compact .launch-review-head button{height:44px;width:44px;padding:0;border-radius:11px}
+.launch-review-compact .launch-review-scroll{padding:4px 15px 10px;gap:7px}
+.launch-review-compact .launch-review-price{padding:9px 11px;gap:9px;background:var(--review-quiet);border:1px solid var(--border-default);border-radius:12px}
+.launch-review-compact .launch-review-price p{font-size:.79rem;line-height:1.3;margin:2px 0 0;color:var(--text-secondary)}
+.launch-review-compact .launch-review-amount{font-size:clamp(1.62rem,6.65vw,2.29rem);line-height:1;font-variant-numeric:tabular-nums}
+.launch-review-compact .launch-review-symbol{width:30px;height:30px;border-radius:8px;color:var(--text-primary)}
+.launch-review-compact .launch-review-symbol svg{width:16px;height:16px}
+.launch-review-compact .launch-review-questions{padding:5px 10px 0;background:transparent;border:0;border-radius:0}
+.launch-review-compact .launch-review-questions h4{font-size:.83rem}
+.launch-review-compact .launch-review-questions dl{margin:4px 0 0}
+.launch-review-compact .launch-review-questions dl div{grid-template-columns:minmax(67px,auto) 1fr;gap:8px;align-items:baseline;margin:0;padding:4px 0;border-bottom:1px solid color-mix(in srgb,var(--border-default) 75%,transparent)}
+.launch-review-compact .launch-review-questions dt,.launch-review-compact .launch-review-questions dd{font-size:.81rem;line-height:1.3}
+.launch-review-compact .launch-review-help-links{display:flex;gap:16px;margin:0;padding:0}
+.launch-review-compact .launch-review-help-links a{display:inline-flex;align-items:center;min-height:32px;font-size:.76rem}
+.launch-review-compact .launch-review-scope,.launch-review-compact .launch-review-client-proof{margin:0;background:var(--review-quiet);border:1px solid var(--border-default);border-radius:10px;padding:0 10px;font-size:.84rem}
+.launch-review-compact .launch-review-scope summary,.launch-review-compact .launch-review-client-proof summary{display:flex;align-items:center;min-height:43px;cursor:pointer}
+.launch-review-compact .launch-review-client-proof summary:before{content:"›";font-size:1.15rem;margin-right:7px}.launch-review-compact .launch-review-client-proof[open] summary:before{transform:rotate(90deg)}
+.launch-review-compact .launch-review-scope[open],.launch-review-compact .launch-review-client-proof[open]{padding-bottom:8px}
+.launch-review-compact .launch-review-next{margin:8px 0 0}.launch-review-compact .launch-review-steps li{padding:6px;gap:4px}.launch-review-compact .launch-review-steps li small{font-size:.71rem}
+.launch-review-compact .launch-review-footer{padding:8px 15px max(8px,env(safe-area-inset-bottom));gap:4px;box-shadow:none}
+.launch-review-compact .launch-review-footer .launch-field{gap:3px;margin:0}
+.launch-review-compact .launch-review-footer .launch-field>span{font-size:.83rem;margin:0}.launch-review-compact .launch-review-footer .launch-field input{min-height:44px;padding:8px 11px;border-radius:9px}
+.launch-review-compact #lc-review-proceed-btn{min-height:45px;border-radius:9px;background:var(--review-commit);border-color:var(--review-commit);color:var(--review-commit-ink)!important;font-size:.91rem;font-weight:740;letter-spacing:0}
+.launch-review-compact #lc-review-proceed-btn:hover{background:#ffe09e;color:var(--review-commit-ink)!important}
+.launch-review-compact #lc-review-proceed-btn:disabled{opacity:.67}
+.launch-review-compact .launch-review-actions{grid-template-columns:minmax(0,1fr) auto;gap:7px}
+.launch-review-compact .launch-review-actions .launch-secondary-btn{margin:0;min-height:44px;padding:0 6px;font-size:.75rem}
+.launch-review-compact .launch-review-handoff{font-size:.73rem;line-height:1.3;text-align:left}
+.launch-review-compact .launch-review-wallets{margin:0;font-size:.7rem;gap:5px;color:var(--text-secondary)}
+.launch-review-compact .launch-review-wallets svg{width:13px;height:13px;flex:0 0 13px;display:none}
+.launch-review-compact .launch-review-wallets strong{display:none}
+.launch-review-compact :is(button,a,input,summary):focus-visible{outline:2px solid color-mix(in srgb,var(--text-primary) 78%,var(--review-commit));outline-offset:2px}
+@media(max-width:365px){.launch-review-compact .launch-review-head,.launch-review-compact .launch-review-scroll,.launch-review-compact .launch-review-footer{padding-inline:10px}.launch-review-compact .launch-review-actions{gap:4px}}
+
+/* A single, signed-off-looking gold foil panel; policy and payment stay legible. */
+.launch-review-compact{
+ border-radius:22px;
+ border-color:color-mix(in srgb,var(--review-commit) 28%,var(--border-default));
+ box-shadow:0 25px 80px #0009,0 1px 0 #e6be6920 inset;
+}
+.launch-review-compact .launch-review-head{padding-block:13px 12px}
+.launch-review-compact .launch-review-head .public-label{font-size:.62rem;letter-spacing:.16em;display:flex;align-items:center;gap:7px}
+.launch-review-compact .launch-review-head .public-label::before{content:"";width:6px;height:6px;background:currentColor;transform:rotate(45deg);flex:none}
+.launch-review-compact .launch-review-head h3{font-size:clamp(1.48rem,5.85vw,2rem)}
+.launch-review-compact .launch-review-price{
+ position:relative;isolation:isolate;overflow:hidden;min-height:77px;padding:11px 13px;
+ color:#fcf1dc;background:radial-gradient(ellipse at 90% -92%,#755126 0%,transparent 75%),linear-gradient(130deg,#12110e 10%,#211b12 100%);
+ border-color:#9c753b;border-radius:14px;box-shadow:inset 0 1px 0 #f2cb7140,0 7px 16px #03020125;
+}
+.launch-review-compact .launch-review-price p{color:#e4d5b8;font-size:.74rem}
+.launch-review-compact .launch-review-price strong{color:#fff3da}
+.launch-review-compact .launch-review-amount{
+ font-size:clamp(2.05rem,8.3vw,2.85rem);letter-spacing:-.075em;
+ text-shadow:0 3px 14px #000a;
+}
+.launch-review-compact .launch-review-price-art{position:absolute;z-index:-1;inset:0 0 0 45%;color:#edbc64;opacity:.37;pointer-events:none;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 44%)}
+.launch-review-compact .launch-review-price-art svg{width:100%;height:100%;position:absolute;inset:0;transform:scale(1.24) translate(2%,-7%)}
+.launch-review-compact .launch-review-symbol{color:#ffd990;background:#292012;border-color:#7c5d31}
+.launch-review-compact .launch-review-questions{padding:7px 2px 0}
+.launch-review-compact .launch-review-questions dl div{padding:5px 0}
+.launch-review-compact .launch-review-help-links a{min-height:37px;text-underline-offset:3px}
+.launch-review-compact .launch-review-scope{background:color-mix(in srgb,var(--surface-primary) 85%,var(--surface-secondary))}
+.launch-review-compact .launch-review-scope summary{min-height:44px}
+.launch-review-compact .launch-review-client-proof{margin-top:10px}
+.launch-review-compact .launch-review-client-proof img{width:100%;height:auto;display:block;border-radius:8px}
+.launch-review-compact .launch-review-footer{padding-top:10px}
+.launch-review-compact #lc-review-proceed-btn{
+ display:flex;align-items:center;gap:9px;min-height:48px;
+ background:linear-gradient(108deg,#ffdf92 0%,#f3cb73 55%,#deb064 100%);
+ box-shadow:0 2px 9px #ae742831,inset 0 1px 0 #fff5;
+}
+.launch-review-compact #lc-review-proceed-btn svg{width:16px;height:16px;flex:none;transition:transform .18s ease}
+.launch-review-compact #lc-review-proceed-btn:hover svg{transform:translateX(3px)}
+.launch-review-compact #lc-review-proceed-btn:active{box-shadow:inset 0 1px 5px #65420a4a}
+@media(prefers-reduced-motion:no-preference){
+ .launch-review-compact .launch-review-price::after{
+  content:"";position:absolute;inset:-15% 0;z-index:-1;pointer-events:none;
+  background:linear-gradient(103deg,transparent 38%,#ffce7926 49%,transparent 61%);
+  opacity:0;animation:otp-review-foil 1100ms 90ms ease-out both;
+ }
+ @keyframes otp-review-foil{0%{opacity:0;transform:translateX(-85%)}26%{opacity:1}86%{opacity:.58}100%{transform:translateX(85%);opacity:0}}
+}
+@media(prefers-reduced-motion:reduce){
+ .launch-review-compact #lc-review-proceed-btn svg{transition:none;transform:none}
+}
+@media(max-width:355px){
+ .launch-review-compact .launch-review-price{padding-inline:8px;gap:7px}
+ .launch-review-compact .launch-review-symbol{width:26px;height:26px}
+}
+.launch-review-compact .launch-review-scope:not([open]) > .launch-review-client-proof{display:none}
+
+#starter-demo-picker{scroll-margin-top:5rem}
+.launch-page .af-gallery .af-card .af-copy strong{overflow-wrap:anywhere}
+.launch-page .starter-demo-button span{margin-inline-start:.28em}
+@media(max-width:640px){
+ .launch-page .af-gallery .af-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .launch-page .af-gallery .af-grid .af-card{grid-column:auto;grid-row:auto;border-radius:13px}
+ .launch-page .af-gallery .af-card .af-art{min-height:0;aspect-ratio:1.45}
+ .launch-page .af-gallery .af-card .af-copy{padding:10px;gap:4px}
+ .launch-page .af-gallery .af-card .af-copy strong{font-size:clamp(.94rem,4.3vw,1.2rem)}
+ .launch-page .af-gallery .af-card .af-copy small,.launch-page .af-gallery .af-card .af-action{font-size:.73rem}
+ .launch-page .af-gallery .af-card .af-scope{inset:7px auto auto 7px;font-size:.62rem}
+ .launch-page .launch-mobile-bar{bottom:max(10px,env(safe-area-inset-bottom));z-index:20}
+ .launch-page .starter-proof-top{gap:6px}
+ .launch-page .starter-proof-top span{font-size:.73rem;white-space:nowrap}
+}
+@media(max-height:665px){.launch-review-compact .launch-review-head{padding-block:7px}.launch-review-compact .launch-review-price{min-height:62px;padding-block:7px}.launch-review-compact .launch-review-help-links a{min-height:32px}.launch-review-compact .launch-review-questions dl div{padding-block:4px}.launch-review-compact .launch-review-footer{gap:3px}}
+.launch-page :is(#lc-hero-direct-btn,#lc-mobile-cta){
+ --launch-buy-fill:linear-gradient(108deg,#ffdf92,#f3cb73 64%,#e5b864);
+ background:var(--launch-buy-fill);
+ border-color:#e6bd6c;color:#21180a!important;
+}
+.launch-page :is(#lc-hero-direct-btn,#lc-mobile-cta):hover{background:#ffdf92;color:#21180a!important}
+.launch-page .otp-reel-media.is-portrait .otp-iphone{width:min(27%,104px);margin:0}
+.launch-page .otp-reel-media.is-portrait .otp-iphone-screen{isolation:isolate}
+.launch-page .otp-reel-media.is-portrait .otp-iphone-screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0c0d10}
+@media(max-width:1024px){
+ .launch-page .launch-mobile-bar.is-browsing-examples:not(:focus-within){visibility:hidden;opacity:0;pointer-events:none}
+}

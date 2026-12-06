@@ -298,7 +298,7 @@
       poster: '/assets/demos/vault-foreground-iphone.webp',
       secondaryStill: '/assets/demos/vault-nowplaying-iphone.webp',
       alt: 'VAULT iPhone music player interface showing clear track library and waveform playback',
-      href: '/archive',
+      href: '/vault',
       outcome: 'Private iPhone music player designed to organize unreleased tracks and masters.',
       serviceIds: Object.freeze(['native-app', 'artist-epk']),
       approvedForProposals: true

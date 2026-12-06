@@ -257,7 +257,7 @@ async function runAdversarialQA() {
             const review = checkoutPage.locator('#lc-order-review-modal');
             await review.waitFor({state:'visible',timeout:10000});
             const reviewText = await review.innerText();
-            report('Starter review opens from ' + id + ' at ' + viewport.width, reviewText.includes('$199') && reviewText.includes('$0'));
+            report('Starter review opens from ' + id + ' at ' + viewport.width, (await review.locator('.launch-review-amount').innerText()).trim() === '$199' && reviewText.includes('Total at Stripe') && !/\$0 remaining/i.test(reviewText));
             const email = review.locator('#lc-review-email');
             await email.fill('invalid');
             await review.locator('#lc-review-proceed-btn').click();

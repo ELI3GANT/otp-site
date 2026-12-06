@@ -1,12 +1,14 @@
 {
-  "releaseName": "otp-launch-starter-showcase-motion-2026-12-06",
-  "baseProductionCommit": "3efebb055d8b4fd50847be6571d462ea87d8fb42",
+  "releaseName": "otp-launch-order-review-and-demo-polish-2026-12-06",
+  "baseProductionCommit": "8c2604447fc3bdf387d5f01f2b2977f3a14cc4b5",
   "includedFiles": [
     "launch.html",
-    "starter-polish.css",
-    "starter-polish.js",
+    "launch.js",
+    "launch-media-manifest.js",
+    "order-review-polish.css",
     "tests/launch_storefront_contract.test.js",
-    "release-manifest.json"
+    "release-manifest.json",
+    "tests/e2e/adversarial_qa.js"
   ],
   "excludedDirtyFiles": [],
   "generatedArtifactsExcluded": [
@@ -33,28 +35,28 @@
     },
     {
       "command": "npm run master_test:ci",
-      "status": "passed on unchanged signed-in integration in predecessor run 47614175714 attempt 2; must rerun with protected production workflow"
+      "status": "passed on unchanged integrations at exact live base in signed run 47614923889; this release reruns the protected gates"
     },
     {
       "command": "npm run qa:preview:sweep",
-      "status": "passed on unchanged signed-in integration in predecessor run 47614175714 attempt 2; must rerun with protected production workflow"
+      "status": "passed on unchanged integrations at exact live base in signed run 47614923889; this release reruns the protected gates"
     },
     {
-      "command": "git diff --check; node --check starter-polish.js",
+      "command": "git diff --check; node --check launch.js; node --check launch-media-manifest.js",
       "status": "passed"
     }
   ],
   "browserQa": {
     "status": "passed",
-    "summary": "390 and 1440 px full Launch dry browser checks passed. Three fictional examples switch and link to their original demos. Visual preview verified border motion, keyboard, 320 px fit and reduced-motion behavior. No checkout submit."
+    "summary": "Approved static preview: 320px through desktop, light and dark, reduced motion, four demo routes and restored service and VAULT media. Production-source fixture: iPhone WebKit and desktop Chromium, exact $199 request intercepted locally, no payment."
   },
   "authenticatedSweep": {
     "status": "passed",
-    "summary": "Verified on the unchanged authenticated QA integration in predecessor run 47614175714 attempt 2. This release does not change checkout, authentication, API, or integration flags. Production gate reruns checks."
+    "summary": "Unchanged authenticated integration at exact base verified in run 47614923889. Protected release workflow reruns all gates."
   },
   "deploymentTarget": {
     "project": "otp-site",
-    "previewUrl": "https://otp-preview-apex-nj2domsku-only-true-perspective.vercel.app",
+    "previewUrl": "https://otp-preview-apex-lq854vtls-only-true-perspective.vercel.app",
     "aliases": [
       "https://www.onlytrueperspective.tech",
       "https://onlytrueperspective.tech"
@@ -69,8 +71,12 @@
       "/starter-tide-and-torque.html",
       "/starter-bloom-room.html",
       "/starter-first-light.html",
-      "/systems-fieldflow.html"
+      "/systems-fieldflow.html",
+      "/order-review-polish.css?v=5",
+      "/api/launch/checkout-availability",
+      "/assets/demos/vault-foreground-iphone.webp",
+      "/assets/services/starter-website.webp"
     ]
   },
-  "releaseIsolation": "Exact approved homepage predecessor; only Launch proof markup, demo border motion, and tests. Do not promote until predecessor is verified live and all release guards pass. No change to checkout implementation, external routing, customer data or pricing."
+  "releaseIsolation": "Approved Launch UI and portfolio presentation only. Checkout execution function and its payload, server, pricing, routing, data, and configuration unchanged. Do not deploy the separate expired-session patch."
 }
