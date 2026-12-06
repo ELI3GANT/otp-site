@@ -131,7 +131,7 @@
                 slug: 'spooky-luh-ooky',
                 category: 'Visuals',
                 created_at: '2026-01-08T12:00:00Z',
-                image_url: 'assets/seo/otp-og-image.webp',
+                image_url: 'assets/otp-social-preview.png',
                 content: `### Visual Architecture & Atmospheric Direction
 
 OnlyTruePerspective deconstructs the aesthetic markers that define the dark-modernist visual rollout:
@@ -148,7 +148,7 @@ OnlyTruePerspective deconstructs the aesthetic markers that define the dark-mode
                 slug: 'whats-elegant-about-eli3gant',
                 category: 'Strategy',
                 created_at: '2026-01-12T12:00:00Z',
-                image_url: 'assets/seo/otp-og-image.webp',
+                image_url: 'assets/seo/eli3gant-founder.webp',
                 content: `### Strategic Core & Brand Foundation
 
 OnlyTruePerspective bridges high-end media production with modern web architecture and automation pipelines:
@@ -165,7 +165,7 @@ OnlyTruePerspective bridges high-end media production with modern web architectu
                 slug: '24h-tech-repair-fixline-playbook',
                 category: 'Strategy',
                 created_at: '2026-01-20T12:00:00Z',
-                image_url: 'assets/seo/otp-og-image.webp',
+                image_url: 'assets/fixline-product-preview.png',
                 content: `### Rapid Tech Diagnostics & Hotfix Architecture
 
 When business websites, client portals, or automation pipelines break, speed and accuracy are everything:
@@ -182,7 +182,7 @@ When business websites, client portals, or automation pipelines break, speed and
                 slug: 'next-gen-web-portals-for-creators',
                 category: 'Visuals',
                 created_at: '2026-01-24T12:00:00Z',
-                image_url: 'assets/seo/otp-og-image.webp',
+                image_url: 'assets/demos/otp-os-desktop.webp',
                 content: `### The Shift From Static Pages to Interactive Portals
 
 Static landing pages are no longer enough to manage complex creative services and client relationships:
@@ -248,6 +248,7 @@ Static landing pages are no longer enough to manage complex creative services an
             document.querySelector('meta[property="og:description"]')?.setAttribute('content', postExcerpt);
             document.querySelector('meta[property="og:image"]')?.setAttribute('content', postImage);
             document.querySelector('meta[property="og:url"]')?.setAttribute('content', postUrl);
+            document.querySelector('link[rel="canonical"]')?.setAttribute('href', postUrl);
             document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', post.title);
             document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', postExcerpt);
             document.querySelector('meta[name="twitter:image"]')?.setAttribute('content', postImage);

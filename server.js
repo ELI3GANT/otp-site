@@ -2884,6 +2884,17 @@ function isEvehaloAuthorized(req) {
     return false;
 }
 
+const { renderJournalMetadata } = require('./journal-metadata');
+app.get(['/insight', '/insight.html'], async (req, res, next) => {
+    try {
+        const template = await fs.promises.readFile(path.join(staticPath, 'insight.html'), 'utf8');
+        noStoreHtml(res);
+        return res.type('html').send(renderJournalMetadata(template, req.query.slug));
+    } catch (error) {
+        return next(error);
+    }
+});
+
 const privateStaticAliases = new Set(['/portal', '/portal-gate', '/payment-success']);
 Object.entries(staticAliases).forEach(([route, file]) => {
     app.get(route, (req, res) => {

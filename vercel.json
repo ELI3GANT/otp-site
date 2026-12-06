@@ -342,6 +342,10 @@
       "dest": "/server.js"
     },
     {
+      "src": "^/(?:insight|insight\\.html)/?$",
+      "dest": "/server.js"
+    },
+    {
       "handle": "filesystem"
     },
     {

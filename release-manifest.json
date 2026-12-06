@@ -1,5 +1,5 @@
 {
-  "releaseName": "otp-public-focus-and-sitemap-2026-12-06",
+  "releaseName": "otp-public-focus-glow-and-journal-2026-12-06",
   "baseProductionCommit": "e997eb486643eadb9a1fbb25d0513d641199921a",
   "includedFiles": [
     "archive.html",
@@ -9,10 +9,13 @@
     "floorops.html",
     "genesis-experience.js",
     "genesis-src.mjs",
+    "home-example-orbit.css",
+    "home-example-orbit.js",
     "home-universe.js",
     "index.html",
     "insight.html",
     "insights.html",
+    "journal-metadata.js",
     "launch-catalog.js",
     "launch-media-manifest.js",
     "launch-proof-components.js",
@@ -32,6 +35,9 @@
     "tests/floorops_integration_contract.test.js",
     "tests/seo_indexing_contract.test.js",
     "vault/index.html",
+    "vault/privacy.html",
+    "vault/support.html",
+    "vercel.json",
     "weatheros-privacy.html",
     "weatheros-support.html",
     "weatheros.html",
@@ -79,7 +85,7 @@
   ],
   "browserQa": {
     "status": "passed",
-    "summary": "Local exact candidate tested at 393px WebKit and 1440px Chromium across homepage, Archive, Launch, Start a Project, Portal, Studio, and OTP OS case study. No overflow, no script exceptions, FieldFlow preserved, Archive search works, and all six legacy public FloorOps redirects preserve query strings."
+    "summary": "Local exact candidate tested at 393px WebKit and 1440px Chromium across homepage, Archive, Launch, Start a Project, Portal, Studio, and OTP OS case study. No overflow, no script exceptions, FieldFlow preserved, Archive search works, and all six legacy public FloorOps redirects preserve query strings. Follow-up restores previously approved homepage motion, checks all four clipped paths on mobile WebKit and desktop Chromium, and confirms reduced-motion behavior. Four public Journal pages have article metadata before scripts run."
   },
   "authenticatedSweep": {
     "status": "passed",
@@ -100,8 +106,13 @@
       "/sitemap.xml",
       "/floorops",
       "/request-demo?package=core",
-      "/api/launch/checkout-availability"
+      "/api/launch/checkout-availability",
+      "/vault",
+      "/vault/privacy",
+      "/vault/support",
+      "/insight.html?slug=spooky-luh-ooky",
+      "/insight.html?slug=whats-elegant-about-eli3gant"
     ]
   },
-  "releaseIsolation": "Unlist FloorOps from OTP public discovery, preserve its product and existing access, repair customer-facing legacy GET links and canonical sitemap. No changes to product auth, form writes, Stripe, or private workspaces."
+  "releaseIsolation": "Unlist FloorOps, keep its existing product URLs and access, repair only public GET fallbacks, restore bounded homepage card glow, and fix canonical and public Journal preview metadata. No analytics, form writes, checkout, payments, account access, or private records changed."
 }
