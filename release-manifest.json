@@ -1,13 +1,11 @@
 {
-  "releaseName": "otp-hyh-case-study-2026-12-06",
-  "baseProductionCommit": "b1a4d917b3d29fc2516456729ee6f93fdc62f324",
+  "releaseName": "otp-home-selected-work-2026-12-06",
+  "baseProductionCommit": "99ecbdb43cc975c44a535fb045be671ad47054d0",
   "includedFiles": [
-    "hyh-case-story.js",
-    "hyh-case.css",
-    "hyh-case.js",
-    "project-stories.js",
+    "home-work-polish.css",
+    "index.html",
     "release-manifest.json",
-    "tests/archive_case_study_contract.test.js"
+    "tests/homepage_visual_contract.test.js"
   ],
   "excludedDirtyFiles": [],
   "generatedArtifactsExcluded": [
@@ -22,7 +20,7 @@
   "testsRun": [
     {
       "command": "npm test",
-      "status": "passed: full local suite including original HYH comparison evidence and exact CTA path."
+      "status": "passed: local suite, including exact featured card destinations and preserved FLOIVATION playback."
     },
     {
       "command": "npm run security:scan",
@@ -34,24 +32,24 @@
     },
     {
       "command": "npm run master_test:ci",
-      "status": "passed on the protected Archive baseline in run 47685129427; guarded release reruns this check."
+      "status": "passed on the protected HYH baseline in run 47695725759; guarded release reruns this check."
     },
     {
       "command": "npm run qa:preview:sweep",
-      "status": "passed on the protected Archive baseline in run 47685129427; guarded release reruns this check."
+      "status": "passed on the protected HYH baseline in run 47695725759; guarded release reruns this check."
     },
     {
-      "command": "git diff --check; node --check project-stories.js; node --check hyh-case.js; node --check hyh-case-story.js",
+      "command": "git diff --check; node --check tests/homepage_visual_contract.test.js",
       "status": "passed: scoped syntax and clean whitespace."
     }
   ],
   "browserQa": {
     "status": "passed",
-    "summary": "Hosted review and real local production renderer passed 320/390 WebKit and 1440 Chromium tests for original captures, Before/Split/After, native keyboard range, themes and preserved quote link."
+    "summary": "Hosted section review and integrated full homepage passed at WebKit 320/390 and desktop Chromium 1440: both real card images, same-width mobile cards, both themes, and unchanged case study destinations."
   },
   "authenticatedSweep": {
     "status": "passed",
-    "summary": "Protected Archive baseline passed authenticated reads on isolated Preview and Production in 47685129427. HYH is a public case-study-only presentation change; release gate reruns the protected sweeps."
+    "summary": "Protected HYH baseline passed authenticated reads on isolated Preview and Production in 47695725759. This static homepage presentation release reruns the same safeguards."
   },
   "deploymentTarget": {
     "project": "otp-site",
@@ -60,12 +58,13 @@
       "https://onlytrueperspective.tech"
     ],
     "verificationRoutes": [
+      "/",
       "/projects/hyh-architecture-design",
-      "/archive",
+      "/projects/weatheros",
       "/projects/otp-os",
-      "/bookings",
+      "/archive",
       "/api/launch/checkout-availability"
     ]
   },
-  "releaseIsolation": "HYH public case study only, using the same original before-and-after assets. No changes to homepage, client project hosting, checkout, pricing or private data."
+  "releaseIsolation": "Only the two Selected Work homepage cards and their responsive presentation. Existing assets, FLOIVATION video, Starter examples, navigation, checkout and pricing preserved."
 }

@@ -33,6 +33,15 @@ for (const [file, active] of [['index.html', 'Home'], ['archive.html', 'Archive'
   dom.window.close();
 }
 const home = new JSDOM(read('index.html')).window.document;
+const selectedWork = home.querySelector('#work .hw-pair');
+const selectedCards = [...selectedWork.querySelectorAll('a.hw-card')];
+assert.deepEqual(selectedCards.map(card => card.getAttribute('href')), ['/projects/hyh-architecture-design', '/projects/weatheros']);
+assert.ok(selectedCards[0].querySelector('img[src="/assets/hyh-otp-rebuild.jpg"]'));
+assert.ok(selectedCards[0].querySelector('.hw-original img[src="/assets/hyh-previous-website.jpg"]'));
+assert.ok(selectedCards[1].querySelector('img[src="/assets/weatheros/screenshots/today-public.webp"]'));
+assert.ok(home.querySelector('link[href="/home-work-polish.css?v=1"]'));
+assert.ok(home.querySelector('#work .home-feature video[data-otp-viewport-video]'), 'FLOIVATION playback preserved');
+
 assert.equal(home.querySelector('main > section').id, 'home-hero');
 assert.ok(home.querySelector('.home-hero-proof[href="/projects/floivation"]'));
 const starterAction = home.querySelector('.home-hero-actions .public-button');
