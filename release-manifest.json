@@ -2,15 +2,16 @@
   "releaseName": "otp-logo-share-and-search-2026-12-06",
   "baseProductionCommit": "a43e0e8c1912a79120f749f9d2cd54e6529f6c24",
   "includedFiles": [
-    "index.html",
-    "website-design.html",
-    "tests/seo_indexing_contract.test.js",
     "assets/seo/otp-eye-share-v3.jpg",
+    "index.html",
     "release-manifest.json",
+    "scripts/prod_full_sweep.js",
+    "scripts/prod_terminal_sweep.js",
+    "tests/homepage_visual_contract.test.js",
     "tests/marketing_site_contract.test.js",
     "tests/release_guardrails_contract.test.js",
-    "scripts/prod_full_sweep.js",
-    "scripts/prod_terminal_sweep.js"
+    "tests/seo_indexing_contract.test.js",
+    "website-design.html"
   ],
   "excludedDirtyFiles": [],
   "generatedArtifactsExcluded": [
