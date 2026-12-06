@@ -81,8 +81,8 @@ async function run() {
     assert.match(window.document.querySelector('#quick-fit-examples').textContent, /One focused page or booking-flow fix/);
 
     submit(window, '#quick-inquiry-form');
-    assert.equal(page.requests.length, 0, 'Quick Inquiry requires a service choice before submission');
-    assert.match(window.document.querySelector('#quick-error').textContent, /service.*project description.*name.*email or phone/i);
+    assert.equal(page.requests.length, 0, 'Quick Inquiry requires contact details and a project description');
+    assert.match(window.document.querySelector('#quick-error').textContent, /project description.*name.*email or phone/i);
 
     setValue(window, '#quick-service', 'Website / Digital System', 'change');
     assert.match(window.document.querySelector('#quick-fit-examples').textContent, /One page or form fix/);

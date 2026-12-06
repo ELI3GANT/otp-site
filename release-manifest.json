@@ -1,14 +1,16 @@
 {
-  "releaseName": "otp-launch-order-review-and-demo-polish-2026-12-06",
-  "baseProductionCommit": "8c2604447fc3bdf387d5f01f2b2977f3a14cc4b5",
+  "releaseName": "otp-compact-project-intake-and-playback-2026-12-06",
+  "baseProductionCommit": "bc99d5bbea66ba79a80ead006fc976689148f7c2",
   "includedFiles": [
-    "launch.html",
-    "launch.js",
-    "launch-media-manifest.js",
-    "order-review-polish.css",
-    "tests/launch_storefront_contract.test.js",
+    "booking-intake-compact.css",
+    "bookings.html",
+    "bookings.js",
     "release-manifest.json",
-    "tests/e2e/adversarial_qa.js"
+    "scripts/prod_full_sweep.js",
+    "starter-polish.css",
+    "tests/booking_conversion_flow.test.js",
+    "tests/booking_os_route.integration.test.js",
+    "tests/bookings_contract.test.js"
   ],
   "excludedDirtyFiles": [],
   "generatedArtifactsExcluded": [
@@ -23,60 +25,56 @@
   "testsRun": [
     {
       "command": "npm test",
-      "status": "passed (isolated candidate; no external mutation)"
+      "status": "passed on exact application changes in Linux and Windows CI run 47629071356; the evidence-only commit reruns CI"
     },
     {
       "command": "npm run security:scan",
-      "status": "passed (isolated candidate; no external mutation)"
+      "status": "passed on exact application changes in Linux and Windows CI run 47629071356; the evidence-only commit reruns CI"
     },
     {
       "command": "npm run build:speed-insights",
-      "status": "passed (isolated candidate; no external mutation)"
+      "status": "passed on exact application changes in Linux and Windows CI run 47629071356; the evidence-only commit reruns CI"
     },
     {
       "command": "npm run master_test:ci",
-      "status": "passed on unchanged integrations at exact live base in signed run 47614923889; this release reruns the protected gates"
+      "status": "passed against the protected QA stack for the unchanged integrations in main run 47617139658; the unrelated whitespace failure was corrected without changing CSS behavior"
     },
     {
       "command": "npm run qa:preview:sweep",
-      "status": "passed on unchanged integrations at exact live base in signed run 47614923889; this release reruns the protected gates"
+      "status": "passed against the protected QA stack for the unchanged integrations in main run 47617139658; the unrelated whitespace failure was corrected without changing CSS behavior"
     },
     {
-      "command": "git diff --check; node --check launch.js; node --check launch-media-manifest.js",
-      "status": "passed"
+      "command": "git diff --check; node --check bookings.js",
+      "status": "passed on isolated source"
     }
   ],
   "browserQa": {
     "status": "passed",
-    "summary": "Approved static preview: 320px through desktop, light and dark, reduced motion, four demo routes and restored service and VAULT media. Production-source fixture: iPhone WebKit and desktop Chromium, exact $199 request intercepted locally, no payment."
+    "summary": "390px Chromium checks for Starter deep link, quick quote, all three package choices, Fast Lane, and meeting entry. Signal playback and Pause confirmed in iPhone WebKit emulation; video assets preserved. Real booking endpoint tested with loopback writer, no production records or charges."
   },
   "authenticatedSweep": {
     "status": "passed",
-    "summary": "Unchanged authenticated integration at exact base verified in run 47614923889. Protected release workflow reruns all gates."
+    "summary": "passed against the protected QA stack for the unchanged integrations in main run 47617139658; the unrelated whitespace failure was corrected without changing CSS behavior; new main CI and the guarded release repeat the protected checks."
   },
   "deploymentTarget": {
     "project": "otp-site",
-    "previewUrl": "https://otp-preview-apex-lq854vtls-only-true-perspective.vercel.app",
+    "previewUrl": "https://otp-preview-apex-hv85jtpjo-only-true-perspective.vercel.app/start-project",
     "aliases": [
       "https://www.onlytrueperspective.tech",
       "https://onlytrueperspective.tech"
     ],
     "verificationRoutes": [
-      "/",
-      "/launch",
       "/start-project",
-      "/portal",
-      "/os",
-      "/vault",
-      "/starter-tide-and-torque.html",
-      "/starter-bloom-room.html",
-      "/starter-first-light.html",
-      "/systems-fieldflow.html",
-      "/order-review-polish.css?v=5",
+      "/start-project?mode=consultation",
+      "/bookings",
+      "/launch",
       "/api/launch/checkout-availability",
-      "/assets/demos/vault-foreground-iphone.webp",
-      "/assets/services/starter-website.webp"
+      "/api/bookings/config",
+      "/booking-intake-compact.css?v=3",
+      "/assets/flow/booking/the-signal.mp4",
+      "/assets/flow/booking/the-engine.mp4",
+      "/assets/flow/booking/the-system.mp4"
     ]
   },
-  "releaseIsolation": "Approved Launch UI and portfolio presentation only. Checkout execution function and its payload, server, pricing, routing, data, and configuration unchanged. Do not deploy the separate expired-session patch."
+  "releaseIsolation": "Owner-approved compact booking intake and media controls. No changes to routes, booking writer, hosting, checkout, secrets, Stripe, or pricing. Preserve shared reports and private records. Remove one pre-existing trailing whitespace in starter-polish.css for the protected whitespace check; no visual change."
 }

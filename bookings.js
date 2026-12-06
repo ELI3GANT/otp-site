@@ -548,9 +548,41 @@ function optionList(select, values, placeholder) {
   });
 }
 
+function mountServiceMotion() {
+  const proof = window.OTP_LAUNCH_PROOF;
+  const media = window.OTP_LAUNCH_MEDIA;
+  if (!proof || !media) return;
+  const visuals = {
+    'Video / Content': 'artist-epk',
+    'Website / Digital System': 'business-website',
+    'Brand Launch': 'starter-website',
+    'Same-Day Reel': 'redesign-repair',
+    'Custom Build': 'custom-web-app'
+  };
+  document.querySelectorAll('.service-selector-card[data-quick-service]').forEach((card) => {
+    const visual = media.getServiceVisual(visuals[card.dataset.quickService]);
+    const clip = visual?.flowSlot?.mp4;
+    const original = card.querySelector('.service-card-visual');
+    if (!clip || !original || card.parentElement?.classList.contains('compact-service-tile')) return;
+    const title = card.querySelector('.service-card-title')?.textContent || 'Service concept';
+    const wrapper = document.createElement('div');
+    wrapper.className = 'compact-service-tile';
+    const figure = proof.createMediaElement({
+      title: title + ' concept',
+      poster: visual.poster,
+      mp4: clip,
+      alt: visual.alt || title
+    }, { autoplayWhenVisible: true, showPlayButton: true });
+    card.before(wrapper);
+    wrapper.append(figure, card);
+    original.hidden = true;
+  });
+}
+
 function fillQuickSelects() {
   optionList(els.quickService, QUICK_SERVICE_OPTIONS, 'Choose a service');
   optionList(els.quickBudget, state.config.budgetRanges || fallbackConfig.budgetRanges, 'Select if known');
+  optionList($('quick-fast-offer'), fastLaneOffers().map(offer => offer.label), 'No Fast Lane selected');
 }
 
 function budgetGuideFor(range) {
@@ -998,6 +1030,8 @@ function updateSummaries() {
 function selectPackage(packageName, options = {}) {
   const pkg = packageByName(packageName);
   state.selectedPackage = pkg ? packageLabel(pkg) : text(packageName, '');
+  const quickPackage = $('quick-package-choice');
+  if (quickPackage) quickPackage.value = pkg ? packageLabel(pkg) : '';
   if (els.package) {
     els.package.value = state.selectedPackage;
     window.OTP_LAUNCH_CONTEXT?.syncEnhancedSelect?.(els.package);
@@ -1155,7 +1189,7 @@ function wireQuickSelectors() {
   if (!els.quickSelectors.length) return;
   els.quickSelectors.forEach((control) => {
     control.setAttribute('aria-pressed', 'false');
-    mountQuickServiceMotion(control);
+
     control.addEventListener('click', () => selectQuickService(control));
   });
 }
@@ -1446,13 +1480,13 @@ function renderPackages() {
       selectPackage(name);
       trackBookingEvent('booking_package_selected', { package: name });
       window.requestAnimationFrame(() => {
-        openDetailedBrief({ scroll: false });
-        if (els.form) els.form.scrollIntoView({ behavior: motionBehavior(), block: 'start' });
+        els.quickForm?.scrollIntoView({ behavior: motionBehavior(), block: 'start' });
+        els.quickName?.focus({ preventScroll: true });
       });
     };
     card.addEventListener('click', handleSelect);
     card.addEventListener('keydown', (event) => {
-      if (event.target && event.target.closest('.booking-pkg-details')) return;
+      if (event.target !== card) return;
       if (event.key !== 'Enter' && event.key !== ' ') return;
       event.preventDefault();
       handleSelect();
@@ -1607,10 +1641,11 @@ function wireInquiryFieldSync() {
 function payload(path = 'detailed_brief') {
   const isQuick = path === 'quick_inquiry';
   const selectedService = isQuick ? els.quickService.value : els.service.value;
-  const selectedOffer = fastLaneOfferForService(selectedService);
-  const fastLanePackage = selectedOffer ? fastLanePackageFitFor(selectedService) : '';
-  const selectedPackage = isQuick ? state.selectedPackage : els.package.value;
   const planning = consultationRequestMode();
+  const quickFast = isQuick && !planning ? $('quick-fast-offer')?.value : '';
+  const selectedOffer = fastLaneOfferForService(quickFast || selectedService);
+  const fastLanePackage = selectedOffer ? fastLanePackageFitFor(quickFast || selectedService) : '';
+  const selectedPackage = isQuick ? ($('quick-package-choice')?.value || state.selectedPackage) : els.package.value;
   const preference = planning ? planningPreference() : null;
   const description = (isQuick ? els.quickDescription.value : els.description.value).trim();
   return {
@@ -1625,18 +1660,18 @@ function payload(path = 'detailed_brief') {
     business_name: isQuick ? '' : els.business.value.trim(),
     preferred_contact_method: planning ? 'Email' : (isQuick ? '' : els.contactMethod.value.trim()),
     social_link: isQuick ? els.quickLink.value.trim() : els.social.value.trim(),
-    service_type: String(selectedService || '').trim(),
+    service_type: String(selectedService || (isQuick ? 'Custom Request' : '')).trim(),
     project_type: isQuick ? '' : els.projectType.value.trim(),
     package_interest: planning ? 'Not Sure Yet' : String(selectedPackage || (isQuick ? 'Not Sure Yet' : '')).trim(),
     selected_fast_offer: !planning && selectedOffer ? selectedOffer.label : '',
     fast_lane_package: planning ? '' : fastLanePackage,
     project_description: preference?.label
-      ? `Online planning meeting requested. Preferred time: ${preference.label}. Please confirm and send the meeting link by email. Project brief: ${description}`
-      : description,
+      ? `Online planning meeting requested. Preferred time: ${preference.label}. Please confirm and send the meeting link by email.${description ? ' Project brief: ' + description : ''}`
+      : (quickFast && selectedPackage ? `${description} Requested package: ${selectedPackage}. Please confirm availability and scope.` : description),
     desired_deliverables: isQuick ? '' : els.deliverables.value.trim(),
     reference_link: isQuick ? '' : els.reference.value.trim(),
     budget_range: (isQuick ? els.quickBudget.value : els.budget.value).trim(),
-    ideal_deadline: isQuick ? '' : els.deadline.value.trim(),
+    ideal_deadline: isQuick ? (quickFast ? $('quick-deadline')?.value || '' : '') : els.deadline.value.trim(),
     urgency_level: isQuick ? (selectedOffer?.urgency || '') : els.urgency.value.trim(),
     deposit_readiness: isQuick ? '' : els.deposit.value.trim(),
     location: isQuick ? '' : els.location.value.trim(),
@@ -1665,10 +1700,11 @@ function quickInquiryMissing() {
   const missing = [];
   if (!p.service_type) missing.push('service');
   const description = els.quickDescription.value.trim();
-  if (!description) missing.push('project description');
-  else if (description.length < 12) missing.push('a little more project detail');
-  if (!p.name) missing.push('name');
   const planning = consultationRequestMode();
+  if (!planning && !description) missing.push('project description');
+  else if (!planning && description.length < 12) missing.push('a little more project detail');
+  if (!p.name) missing.push('name');
+  if (!planning && $('quick-fast-offer')?.value && $('quick-deadline')?.validity.rangeUnderflow) missing.push('an upcoming Fast Lane deadline');
   if (!p.email && (planning || !p.phone)) missing.push(planning ? 'email' : 'email or phone');
   if (planning) { const preference = planningPreference(); if (preference.error) missing.push(preference.error); }
   if (p.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email)) missing.push('valid email');
@@ -1683,6 +1719,7 @@ function focusQuickInquiryError(missing) {
       : first === 'name' ? els.quickName
         : first === 'email or phone' ? (els.quickEmail.value ? els.quickPhone : els.quickEmail)
           : first === 'email' || first === 'valid email' ? els.quickEmail
+            : first.includes('Fast Lane') ? $('quick-deadline')
             : first.includes('date') ? $('planning-date')
               : first.includes('time') ? $('planning-time')
             : first === 'contact consent' ? els.quickConsent : null;
@@ -2079,6 +2116,9 @@ function configureEntryPathUI() {
     if (section) section.hidden = true;
   }
   if (els.quickEmail) els.quickEmail.required = true;
+  if (els.quickDescription) els.quickDescription.required = false;
+  if ($('quick-description-required-copy')) $('quick-description-required-copy').textContent = 'Optional';
+  if ($('quick-package-choices')) $('quick-package-choices').hidden = true;
   $('quick-email-required-copy').textContent = 'Required';
   $('planning-preference').hidden = false;
   const p = easternParts(new Date());
@@ -2181,6 +2221,7 @@ async function init() {
   }
 
   hydrateLaunchBridge(urlParams);
+  if (!consultationRequestMode()) mountServiceMotion();
 
   if (statusParam === 'deposit_paid') {
     showStatus('⚡ Deposit Received! Your Fast-Lane priority slot is locked. OTP team will confirm scope details with you shortly.');
@@ -2207,6 +2248,19 @@ if (els.service) els.service.addEventListener('change', () => {
   trackBookingEvent('booking_service_selected', { service: els.service.value, intake_path: 'detailed_brief' });
 });
 if (els.quickForm) els.quickForm.addEventListener('submit', submitQuickInquiry);
+$('quick-package-choice')?.addEventListener('change', (event) => {
+  selectPackage(event.target.value, { preserveService: true });
+  if (event.target.value) trackBookingEvent('booking_package_selected', { package: event.target.value, intake_path: 'quick_inquiry' });
+});
+$('quick-fast-offer')?.addEventListener('change', (event) => {
+  const deadline = $('quick-deadline');
+  const enabled = Boolean(event.target.value);
+  $('quick-deadline-field').hidden = !enabled;
+  deadline.disabled = !enabled;
+  const date = easternParts(new Date());
+  deadline.min = `${date.year}-${date.month}-${date.day}`;
+  if (!enabled) deadline.value = '';
+});
 els.openDetailedButtons.forEach((button) => {
   button.setAttribute('aria-controls', 'detailed-brief');
   button.setAttribute('aria-expanded', 'false');
@@ -2419,14 +2473,25 @@ function hydrateLaunchBridge(urlParams) {
   const bridgeMedia = document.createElement('div');
   bridgeMedia.className = 'launch-bridge-thumb';
   const conceptVisual = window.OTP_LAUNCH_MEDIA?.getServiceVisual?.(svc?.id || 'starter-website');
-  const thumbImg = document.createElement('img');
-  thumbImg.src = conceptVisual?.poster || '/assets/services/starter-website.webp';
-  thumbImg.width = 1280;
-  thumbImg.height = 800;
-  thumbImg.alt = conceptVisual?.alt || (svc ? `${svc.name} studio concept visual` : 'OTP LAUNCH studio offering preview');
-  thumbImg.loading = 'lazy';
-  thumbImg.decoding = 'async';
-  bridgeMedia.append(thumbImg);
+  const bridgeClip = conceptVisual?.flowSlot?.mp4;
+  const bridgeProof = window.OTP_LAUNCH_PROOF;
+  if (bridgeClip && bridgeProof) {
+    bridgeMedia.append(bridgeProof.createMediaElement({
+      title: 'OTP Launch estimator concept',
+      poster: conceptVisual.poster,
+      mp4: bridgeClip,
+      alt: conceptVisual.alt || 'OTP Launch concept visual'
+    }, { autoplayWhenVisible: true, showPlayButton: true }));
+  } else {
+    const thumbImg = document.createElement('img');
+    thumbImg.src = conceptVisual?.poster || '/assets/services/starter-website.webp';
+    thumbImg.width = 1280;
+    thumbImg.height = 800;
+    thumbImg.alt = conceptVisual?.alt || (svc ? `${svc.name} studio concept visual` : 'OTP LAUNCH studio offering preview');
+    thumbImg.loading = 'lazy';
+    thumbImg.decoding = 'async';
+    bridgeMedia.append(thumbImg);
+  }
 
   const copy = document.createElement('div');
   copy.className = 'launch-bridge-copy';
