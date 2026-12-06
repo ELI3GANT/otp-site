@@ -2,7 +2,7 @@ name: Starter release read-only verification
 on:
   push:
     branches: [qa/starter-readonly-sweep-20261205]
-    paths: [.github/workflows/starter-read-only-verification.yml]
+    paths: [.github/workflows/starter-read-only-verification.yml, scripts/prod_full_sweep.js]
 permissions:
   contents: read
 concurrency:
