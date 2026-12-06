@@ -45,7 +45,7 @@ assert.ok(
     'index homepage canonical/og use final www canonical host'
 );
 assert.ok(!index.includes('https://onlytrueperspective.tech/og.jpg'), 'index avoids apex social image URLs in head/schema because apex redirects to www');
-assert.ok(index.includes('helps artists, creators, and businesses build cinematic visuals'), 'index meta description uses SEO entity summary');
+assert.ok(index.includes('builds websites, booking systems, and custom apps'), 'index meta description uses SEO entity summary');
 assert.ok(index.includes('"@type": "ProfessionalService"'), 'index includes ProfessionalService entity schema');
 assert.ok(index.includes('ELI3GANT is the creative artist identity of Elijah Huertas'), 'index includes official ELI3GANT schema description');
 assert.ok(!index.includes('https://onlytrueperspective.tech/'), 'index avoids apex-only https homepage URLs in head/schema');
@@ -65,8 +65,9 @@ for (const [label, html] of [
     ['privacy', privacy],
     ['bookings', bookings]
 ]) {
-    assert.ok(html.includes(`property="og:image" content="${officialSocialImage}"`), `${label} uses official OTP OG image`);
-    assert.ok(html.includes(`name="twitter:image" content="${officialSocialImage}"`), `${label} uses official OTP Twitter image`);
+    const expectedSocial = label === 'index' ? 'https://www.onlytrueperspective.tech/assets/seo/otp-eye-share-v3.jpg' : officialSocialImage;
+    assert.ok(html.includes(`property="og:image" content="${expectedSocial}"`), `${label} uses official OTP OG image`);
+    assert.ok(html.includes(`name="twitter:image" content="${expectedSocial}"`), `${label} uses official OTP Twitter image`);
 }
 assert.ok(![index, insight, archive, insightsList, terms, privacy, bookings].join('\n').includes('https://www.onlytrueperspective.tech/og.jpg'), 'public pages no longer point social cards at the generic OG image');
 assert.ok(index.includes('"image": "https://www.onlytrueperspective.tech/assets/seo/eli3gant-founder.webp"'), 'homepage schema keeps optimized ELI3GANT founder image');

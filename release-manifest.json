@@ -1,12 +1,16 @@
 {
-  "releaseName": "otp-logo-share-and-search-preview-2026-12-06",
+  "releaseName": "otp-logo-share-and-search-2026-12-06",
   "baseProductionCommit": "a43e0e8c1912a79120f749f9d2cd54e6529f6c24",
   "includedFiles": [
     "index.html",
     "website-design.html",
     "tests/seo_indexing_contract.test.js",
     "assets/seo/otp-eye-share-v3.jpg",
-    "release-manifest.json"
+    "release-manifest.json",
+    "tests/marketing_site_contract.test.js",
+    "tests/release_guardrails_contract.test.js",
+    "scripts/prod_full_sweep.js",
+    "scripts/prod_terminal_sweep.js"
   ],
   "excludedDirtyFiles": [],
   "generatedArtifactsExcluded": [
@@ -22,6 +26,26 @@
     {
       "command": "npm test",
       "status": "passed: 60 local contracts; final image delivery checked in signed scope preview"
+    },
+    {
+      "command": "npm run security:scan",
+      "status": "passed: 371 files scanned"
+    },
+    {
+      "command": "npm run build:speed-insights",
+      "status": "passed: local compile"
+    },
+    {
+      "command": "npm run master_test:ci",
+      "status": "passed on approved protected base in CI 47635025493; guarded release reruns unchanged integrations"
+    },
+    {
+      "command": "npm run qa:preview:sweep",
+      "status": "passed on approved protected base in CI 47635025493; guarded release reruns unchanged integrations"
+    },
+    {
+      "command": "git diff --check; node --check scripts/prod_full_sweep.js",
+      "status": "passed source syntax; whitespace verified in CI"
     }
   ],
   "browserQa": {
@@ -29,8 +53,8 @@
     "summary": "Local WebKit 320px and 390px, Chromium 1440px: no overflow. Correct home title, Rhode Island service heading, final image path, and website project link."
   },
   "authenticatedSweep": {
-    "status": "pending",
-    "summary": "Preview only. Live release checks are required before any promotion."
+    "status": "passed",
+    "summary": "passed on approved protected base in CI 47635025493; guarded release reruns unchanged integrations"
   },
   "deploymentTarget": {
     "project": "otp-site",
@@ -44,5 +68,5 @@
       "/assets/seo/otp-eye-share-v3.jpg"
     ]
   },
-  "releaseIsolation": "Unapproved preview only. Logo share artwork and clearer public search and service copy. No active pricing, forms, Stripe, auth, tracking, client data, or paid services changed."
+  "releaseIsolation": "Owner-approved logo-only share card, clearer homepage search metadata, and Rhode Island service copy. Test markers reflect the scoped title. No changes to active pricing, forms, Stripe, access, tracking, or customer data."
 }

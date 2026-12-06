@@ -19,7 +19,7 @@ const publicTargets = [
   { name: 'vault-css', path: '/vault/launch.css?v=20261121-launch', kind: 'css', markers: ['prefers-reduced-motion', '.hero'] },
   { name: 'vault-js', path: '/vault/launch.js?v=20261121-preview-sync', kind: 'js', markers: ['transitionToken', 'artist-setup', 'aria-pressed', 'featureButtons'] },
   ...['app-icon', 'studio', 'player', 'library', 'signal', 'artist-setup', 'onboarding'].map((name) => ({ name: `vault-capture-${name}`, path: `/assets/vault/launch/${name}.png`, kind: 'png' })),
-  { name: 'home', path: '/', kind: 'html', markers: ['OnlyTruePerspective | Rhode Island Creative Technology &amp; Media Studio', 'rel="canonical" href="https://www.onlytrueperspective.tech/"', 'href="/archive"', 'href="/studio#digital"', 'href="/portal"'] },
+  { name: 'home', path: '/', kind: 'html', markers: ['Websites, Booking Systems &amp; Apps | OnlyTruePerspective', 'rel="canonical" href="https://www.onlytrueperspective.tech/"', 'href="/archive"', 'href="/studio#digital"', 'href="/portal"'] },
   { name: 'bookings', path: '/bookings', kind: 'html', markers: ['/bookings.css?v=20261205-three-paths-v1', '/bookings.js?v=20261206-reply-window-v1', 'canonical', 'Your next project starts here.', 'booking-entry-paths', 'planning-preference', 'service-selector', 'budget-guide-intro', 'booking-budget-options', 'data-quick-fit-preview', 'quick-fit-examples'] },
   { name: 'songwars', path: '/songwars', kind: 'html', markers: ['Song Wars Weekend', 'data-songwars-poster', 'discord.gg/Awk2b7RSW', 'rel="canonical" href="https://www.onlytrueperspective.tech/songwars"'] },
   { name: 'songwars-poster', path: '/assets/songwars/songwars-poster.jpg', kind: 'jpg' },
@@ -107,6 +107,9 @@ const qaDirectDbDisabled = process.env.OTP_SWEEP_QA_DIRECT_DB_DISABLED === '1'
 const legacyBookingsKey = '20261112-budget-fit-preview-v2';
 const effectivePublicTargets = qaDirectDbDisabled
   ? publicTargets.map((target) => {
+    if (target.name === 'home') {
+      return { ...target, markers: target.markers.map(marker => marker === 'Websites, Booking Systems &amp; Apps | OnlyTruePerspective' ? 'OnlyTruePerspective | Rhode Island Creative Technology &amp; Media Studio' : marker) };
+    }
     // The permanent QA site intentionally keeps its older VAULT copy.
     if (target.name === 'vault-product') {
       return {
