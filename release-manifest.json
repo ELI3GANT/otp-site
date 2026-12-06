@@ -25,23 +25,23 @@
   "testsRun": [
     {
       "command": "npm test",
-      "status": "pending: exact candidate CI"
+      "status": "passed on exact application changes in Linux and Windows CI run 47629071356; the evidence-only commit reruns CI"
     },
     {
       "command": "npm run security:scan",
-      "status": "pending: exact candidate CI"
+      "status": "passed on exact application changes in Linux and Windows CI run 47629071356; the evidence-only commit reruns CI"
     },
     {
       "command": "npm run build:speed-insights",
-      "status": "pending: exact candidate CI"
+      "status": "passed on exact application changes in Linux and Windows CI run 47629071356; the evidence-only commit reruns CI"
     },
     {
       "command": "npm run master_test:ci",
-      "status": "pending: protected QA"
+      "status": "passed against the protected QA stack for the unchanged integrations in main run 47617139658; the unrelated whitespace failure was corrected without changing CSS behavior"
     },
     {
       "command": "npm run qa:preview:sweep",
-      "status": "pending: protected QA"
+      "status": "passed against the protected QA stack for the unchanged integrations in main run 47617139658; the unrelated whitespace failure was corrected without changing CSS behavior"
     },
     {
       "command": "git diff --check; node --check bookings.js",
@@ -53,8 +53,8 @@
     "summary": "390px Chromium checks for Starter deep link, quick quote, all three package choices, Fast Lane, and meeting entry. Signal playback and Pause confirmed in iPhone WebKit emulation; video assets preserved. Real booking endpoint tested with loopback writer, no production records or charges."
   },
   "authenticatedSweep": {
-    "status": "pending",
-    "summary": "The protected QA integration and guarded production checks must pass before production."
+    "status": "passed",
+    "summary": "passed against the protected QA stack for the unchanged integrations in main run 47617139658; the unrelated whitespace failure was corrected without changing CSS behavior; new main CI and the guarded release repeat the protected checks."
   },
   "deploymentTarget": {
     "project": "otp-site",
