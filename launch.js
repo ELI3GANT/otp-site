@@ -941,7 +941,7 @@
 
     const dialog = document.createElement('div');
     dialog.id = 'lc-order-review-modal';
-    dialog.className = 'launch-review-dialog';
+    dialog.className = 'launch-review-dialog launch-review-compact';
     dialog.setAttribute('role', 'dialog');
     dialog.setAttribute('aria-modal', 'true');
     dialog.setAttribute('aria-labelledby', 'lc-review-title');
@@ -955,7 +955,7 @@
     kicker.textContent = 'OTP Launch · Order review';
     const h3 = document.createElement('h3');
     h3.id = 'lc-review-title';
-    h3.textContent = `Confirm ${service.name}`;
+    h3.textContent = service.name;
     titleWrap.append(kicker, h3);
 
     const closeBtn = document.createElement('button');
@@ -976,9 +976,9 @@
     price.setAttribute('aria-label', 'Price and billing');
     const priceCopy = document.createElement('div');
     const priceLabel = document.createElement('strong');
-    priceLabel.textContent = 'One-time payment';
+    priceLabel.textContent = 'Total at Stripe';
     const priceHint = document.createElement('p');
-    priceHint.textContent = '$0 remaining on this order.';
+    priceHint.textContent = 'One-time payment · USD';
     priceCopy.append(priceLabel, priceHint);
     const priceValue = document.createElement('strong');
     priceValue.className = 'launch-review-amount';
@@ -986,7 +986,19 @@
     const priceBadge = document.createElement('span');
     priceBadge.className = 'launch-review-symbol';
     priceBadge.innerHTML = lockIcon;
-    price.append(priceBadge, priceCopy, priceValue);
+    const priceArt = document.createElement('span');
+    priceArt.className = 'launch-review-price-art';
+    priceArt.setAttribute('aria-hidden', 'true');
+    priceArt.innerHTML = `<svg viewBox="0 0 290 130" fill="none">
+      <path d="M42 128 145 0m-69 130L180 0m-67 130L216 0m-66 130L251 0m-66 130L287 0M0 36h290M0 66h290M0 96h290" stroke="currentColor" opacity=".21"/>
+      <g transform="translate(128 23) skewX(-15)" stroke="currentColor">
+        <rect width="115" height="76" rx="8" fill="#1c160e" fill-opacity=".69"/>
+        <path d="M0 16h115M8 8h2m5 0h2m5 0h2M12 26h55v34H12zM76 31h23m-23 8h28m-28 8h17M12 66h87"/>
+        <path d="m17 53 12-11 8 7 10-13 14 17" stroke-linecap="round" opacity=".75"/>
+      </g>
+      <path d="M256 19v10m-5-5h10M97 93v8m-4-4h8m164-48v5m-2.5-2.5h5" stroke="currentColor" stroke-linecap="round"/>
+    </svg>`;
+    price.append(priceArt, priceBadge, priceCopy, priceValue);
 
     const next = document.createElement('section');
     next.className = 'launch-review-next';
@@ -1017,9 +1029,9 @@
     questions.setAttribute('aria-labelledby', 'lc-review-terms-title');
     questions.innerHTML = `<h4 id="lc-review-terms-title">${reviewIcon('M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20m0-11v5m0-8h.01')} Domain, hosting &amp; revisions</h4>
       <dl>
-        <div><dt>Domain</dt><dd>You own your domain. Ask OTP if you need setup help.</dd></div>
-        <div><dt>Hosting</dt><dd>Quoted separately if you need it.</dd></div>
-        <div><dt>Revisions</dt><dd>One in-scope revision round included.</dd></div>
+        <div><dt>Domain</dt><dd>You own it.</dd></div>
+        <div><dt>Hosting</dt><dd>Quoted separately if needed.</dd></div>
+        <div><dt>Revisions</dt><dd>1 in-scope round included.</dd></div>
       </dl>
       <div class="launch-review-help-links">
         <a href="/start-project?source=starter-review-help" target="_blank" rel="noopener noreferrer" aria-label="Ask OTP (opens in a new tab)">Ask OTP</a>
@@ -1036,7 +1048,7 @@
     confirmBtn.type = 'button';
     confirmBtn.id = 'lc-review-proceed-btn';
     confirmBtn.className = 'public-button';
-    confirmBtn.textContent = 'Continue to Stripe Checkout →';
+    confirmBtn.innerHTML = `<span>Continue to Stripe</span>${reviewIcon('M5 12h13m-5-5 5 5-5 5')}`;
     const cancelBtn = document.createElement('button');
     cancelBtn.type = 'button';
     cancelBtn.className = 'launch-secondary-btn';
@@ -1048,7 +1060,7 @@
     const emailField = document.createElement('label');
     emailField.className = 'launch-field';
     const emailLabel = document.createElement('span');
-    emailLabel.textContent = 'Email for order updates';
+    emailLabel.textContent = 'Your email';
     const reviewEmail = document.createElement('input');
     reviewEmail.id = 'lc-review-email';
     reviewEmail.type = 'email';
@@ -1070,14 +1082,14 @@
       <img src="/assets/demos/floivation-gallery.webp" alt="FLOIVATION website redesign by OTP" loading="lazy" width="480" height="270">
       <p>FLOIVATION is client work, not an example of the $199 scope.
       <a href="/projects/floivation" target="_blank" rel="noopener noreferrer">See the case study <span aria-hidden="true">↗</span></a></p>`;
-    reviewBody.append(price, questions, clientProof, next, scope);
+    scope.append(next, clientProof);
+    reviewBody.append(price, questions, scope);
     const reviewFooter = document.createElement('div');
     reviewFooter.className = 'launch-review-footer';
     const handoffNote = document.createElement('p');
     handoffNote.className = 'launch-review-handoff';
-    handoffNote.textContent = 'No payment on this screen.';
-    reviewFooter.append(emailField, reviewStatus, actions, handoffNote);
-    reviewBody.append(walletNote);
+    handoffNote.textContent = 'You’ll confirm payment on Stripe.';
+    reviewFooter.append(emailField, reviewStatus, actions, handoffNote, walletNote);
     dialog.append(head, reviewBody, reviewFooter);
     backdrop.append(dialog);
     document.body.append(backdrop);
@@ -1146,7 +1158,7 @@
       closeBtn.disabled = false;
       cancelBtn.disabled = false;
       reviewEmail.disabled = false;
-      confirmBtn.textContent = 'Continue to Stripe Checkout →';
+      confirmBtn.innerHTML = `<span>Continue to Stripe</span>${reviewIcon('M5 12h13m-5-5 5 5-5 5')}`;
     });
     dialog.focus({ preventScroll: true });
   }

@@ -25,10 +25,10 @@
   <script src="/public-motion.js?v=20261125-otp-commerce-v5" defer></script>
   <script src="/otp-attribution.js?v=16.9.1" defer></script>
   <script src="/launch-catalog.js?v=20261125-otp-commerce-v5" defer></script>
-  <script src="/launch-media-manifest.js?v=20261125-otp-commerce-v5" defer></script>
+  <script src="/launch-media-manifest.js?v=noir-20261125-otp-commerce-v5" defer></script>
   <script src="/launch-proof-components.js?v=20261125-otp-commerce-v5" defer></script>
   <script src="/launch-context.js?v=20261125-otp-commerce-v5" defer></script>
-  <script src="/launch.js?v=20261205-starter-direct" defer></script>
+  <script src="/launch.js?v=review-noir-1" defer></script>
 <style>
 .starter-proof-layout{row-gap:18px;align-items:start}
 @media(min-width:1025px){.starter-proof-layout .starter-proof{grid-column:2;grid-row:1 / span 2;align-self:start}.starter-proof-details{grid-column:1}}
@@ -71,6 +71,7 @@
 .starter-open-example:focus-visible{outline:3px solid #95e4ca;outline-offset:3px}
 </style>
 <link rel="stylesheet" href="/starter-polish.css?v=1"><script src="/starter-polish.js?v=1" defer></script>
+<link rel="stylesheet" href="/order-review-polish.css?v=5">
 </head>
 <body class="public-page launch-page" data-disable-service-worker="true">
   <a class="public-skip" href="#main">Skip to content</a>
@@ -91,18 +92,18 @@
         <p class="public-lead public-muted">One mobile-ready page for your services, your work, and a clear way for customers to reach you.</p>
         <div class="launch-hero-actions">
           <span id="starter-order" class="launch-starter-anchor" aria-hidden="true"></span><a id="lc-hero-direct-btn" href="#configurator" class="public-button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h12v10H6zm2 0V7a4 4 0 0 1 8 0v4m-4 4v2"/></svg><span>Review my $199 order</span></a>
-          <a class="starter-demo-button" href="/starter-tide-and-torque.html" data-starter-demo-open>Try the Starter example</a>
+          <a class="starter-demo-button" href="#starter-demo-picker">Explore the demos <span aria-hidden="true">↓</span></a>
         </div>
       </div>
 
-      <aside class="starter-proof af-starter-proof" aria-label="Interactive $199 Starter examples">
-<div class="starter-proof-top"><strong>See what $199 gets you</strong><span>Fictional demos</span></div>
+      <aside id="starter-demo-picker" class="starter-proof af-starter-proof" aria-label="Interactive $199 Starter examples">
+<div class="starter-proof-top"><strong>See what $199 gets you</strong><span>Sample sites</span></div>
 <div class="proof-demo">
 <div class="proof-picker" aria-label="Starter demo industries"><button aria-pressed="true" data-pick="tide">Detailing</button><button aria-pressed="false" data-pick="bloom">Florist</button><button aria-pressed="false" data-pick="coffee">Coffee</button></div>
 <div class="proof-stage">
-<a data-example="tide" class="proof-frame tide" href="/starter-tide-and-torque.html" data-starter-demo-open><img class="starter-example-photo" src="/afterglow-tide.webp" width="1200" height="800" alt="Dark sports car in a teal-lit detailing studio" fetchpriority="high"><span class="demo-tag">Fictional demo</span><div class="proof-caption"><small>TIDE &amp; TORQUE</small><strong>Detail that shows.</strong><span>Open demo <b aria-hidden="true">↗︎</b></span></div></a>
-<a data-example="bloom" class="proof-frame bloom" href="/starter-bloom-room.html" hidden><img src="/afterglow-bloom.webp" width="1200" height="800" alt="Flowers arranged in a sunlit florist studio" loading="lazy"><span class="demo-tag">Fictional demo</span><div class="proof-caption"><small>BLOOM ROOM</small><strong>Flowers with feeling.</strong><span>Open demo <b aria-hidden="true">↗︎</b></span></div></a>
-<a data-example="coffee" class="proof-frame coffee" href="/starter-first-light.html" hidden><img src="/afterglow-coffee.webp" width="1200" height="800" alt="Cup of specialty coffee on a warm cafe counter" loading="lazy"><span class="demo-tag">Fictional demo</span><div class="proof-caption"><small>FIRST LIGHT</small><strong>Start with good coffee.</strong><span>Open demo <b aria-hidden="true">↗︎</b></span></div></a>
+<a data-example="tide" class="proof-frame tide" href="/starter-tide-and-torque.html" data-starter-demo-open><img class="starter-example-photo" src="/afterglow-tide.webp" width="1200" height="800" alt="Dark sports car in a teal-lit detailing studio" fetchpriority="high"><div class="proof-caption"><small>TIDE &amp; TORQUE</small><strong>Detail that shows.</strong><span>Open demo <b aria-hidden="true">↗︎</b></span></div></a>
+<a data-example="bloom" class="proof-frame bloom" href="/starter-bloom-room.html" hidden><img src="/afterglow-bloom.webp" width="1200" height="800" alt="Flowers arranged in a sunlit florist studio" loading="lazy"><div class="proof-caption"><small>BLOOM ROOM</small><strong>Flowers with feeling.</strong><span>Open demo <b aria-hidden="true">↗︎</b></span></div></a>
+<a data-example="coffee" class="proof-frame coffee" href="/starter-first-light.html" hidden><img src="/afterglow-coffee.webp" width="1200" height="800" alt="Cup of specialty coffee on a warm cafe counter" loading="lazy"><div class="proof-caption"><small>FIRST LIGHT</small><strong>Start with good coffee.</strong><span>Open demo <b aria-hidden="true">↗︎</b></span></div></a>
 </div>
 </div>
 <div class="af-starter-scope">One custom page <span aria-hidden="true">·</span> Mobile-ready <span aria-hidden="true">·</span> Inquiry or booking button</div>
@@ -153,9 +154,9 @@
             <span class="af-action">Explore demo <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12l8-8M5 4h7v7"/></svg></span></span>
         </a>
         <a class="af-card af-field starter-systems-card" href="/systems-fieldflow.html">
-          <span class="af-art"><div class="af-field-art" aria-hidden="true"><div class="af-field-window"><div class="af-field-bar"><i></i><i></i><i></i><strong>Dispatch</strong></div><div class="af-field-lanes"><div><span>Queued</span><b></b><b></b></div><div><span>En route</span><b></b></div><div><span>Done</span><b></b><b></b></div></div></div></div><span class="af-scope">Custom Systems · Quoted separately</span></span>
+          <span class="af-art"><div class="af-field-art" aria-hidden="true"><div class="af-field-window"><div class="af-field-bar"><i></i><i></i><i></i><strong>Dispatch</strong></div><div class="af-field-lanes"><div><span>Queued</span><b></b><b></b></div><div><span>En route</span><b></b></div><div><span>Done</span><b></b><b></b></div></div></div></div><span class="af-scope">Custom system</span></span>
           <span class="af-copy"><span class="af-sector">Dispatch workflow</span><strong>FieldFlow</strong><small>Move a sample job through dispatch. Not part of the $199 Starter.</small>
-            <span class="af-action">Try systems demo <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12l8-8M5 4h7v7"/></svg></span></span>
+            <span class="af-action">Open demo <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12l8-8M5 4h7v7"/></svg></span></span>
         </a>
       </div>
       <p class="af-note">Fictional examples you can try safely. Custom interactions are quoted separately.</p>
@@ -383,6 +384,23 @@
       message.textContent = 'Preview only. No order or charge was made.';
     }, true);
   }
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!('IntersectionObserver' in window)) return;
+    const bar = document.getElementById('lc-mobile-bar');
+    const browsing = new Set();
+    const view = new IntersectionObserver((items) => {
+      for (const item of items) {
+        if (item.isIntersecting) browsing.add(item.target);
+        else browsing.delete(item.target);
+      }
+      if (browsing.size && bar.contains(document.activeElement)) return;
+      bar.classList.toggle('is-browsing-examples', browsing.size > 0);
+    }, { rootMargin: '-22% 0px -39% 0px' });
+    ['starter-examples', 'launch-proof-grid'].forEach((id) => {
+      const section = document.getElementById(id);
+      if (section) view.observe(section);
+    });
+  }, {once:true});
   document.addEventListener('DOMContentLoaded', () => {
     const params = new URLSearchParams(location.search);
     if (!['starter-black-card','start-project','homepage-hero','homepage-cta'].includes(params.get('source')) || params.get('service') !== 'starter-website' || location.hash !== '#starter-order') return;
