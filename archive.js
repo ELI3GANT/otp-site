@@ -18,7 +18,7 @@
     protocol: 'Music, identity, and a digital release world for ELI3GANT.',
     'song-wars': 'Song Wars 2026 winner: KawaiiBoyDamani. Explore the official spotlight and original campaign.',
     'otp-os': 'The private operational system behind OTP’s client work, documents, and delivery.',
-    floivation: 'A digital home for FLOIVATION’s streetwear, fitness, and community story. Live now, with shop and content updates in progress.'
+    floivation: 'A live site for FLOIVATION’s streetwear, fitness, and community.'
   };
   const node = (tag, className, text) => {
     const element = document.createElement(tag);
@@ -26,15 +26,27 @@
     if (text !== undefined) element.textContent = String(text);
     return element;
   };
-  const safeHref = (value) => {
+  const safeHref = (value, fallback = document.body.dataset.archiveLinkOrigin || root.location.origin) => {
     try {
-      const url = new URL(value, root.location.origin);
+      const url = new URL(value, fallback);
       return ['https:', 'http:'].includes(url.protocol) ? url.href : '';
     } catch { return ''; }
   };
   function createAction(label, url, className) {
     const href = safeHref(url);
-    const action = node(href ? 'a' : 'span', className, label);
+    const arrow = /\s*↗\s*$/.test(label);
+    const action = node(href ? 'a' : 'span', className, arrow ? label.replace(/\s*↗\s*$/, '') : label);
+    if (arrow) {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox','0 0 16 16');
+      svg.setAttribute('aria-hidden','true');
+      svg.setAttribute('focusable','false');
+      svg.setAttribute('class','arc-action-arrow');
+      const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+      path.setAttribute('d','M4 12 12 4M6 4h6v6');
+      svg.append(path);
+      action.append(svg);
+    }
     if (href) action.href = href;
     else action.setAttribute('aria-disabled', 'true');
     return action;
@@ -44,15 +56,22 @@
     card.dataset.projectId = project.id;
     const titleId = `archive-project-${project.id}`;
     card.setAttribute('aria-labelledby', titleId);
+    const proofOnly = project.id === 'protocol';
     const featureUrl = project.id === 'song-wars' ? project.projectUrl : project.caseStudyUrl;
-    const media = createAction('', featureUrl, `archive-project-media${project.heroFit === 'contain' ? ' is-contain' : ''}`);
-    media.setAttribute('aria-label', `Explore ${project.title}`);
+    const mediaClass = 'archive-project-media' + (project.heroFit === 'contain' ? ' is-contain' : '');
+    const media = proofOnly ? node('div', mediaClass) : createAction('', featureUrl, mediaClass);
+    if (!proofOnly) media.setAttribute('aria-label', 'Explore ' + project.title);
     const img = document.createElement('img');
-    img.src = safeHref(project.heroImage.src);
-    img.alt = project.heroImage.alt;
+    const artwork = {
+      'otp-os': { src: '/assets/archive/os-gallery-v3.jpg', alt: 'OTP OS cover with the public sample client workspace' },
+      'otp-fixline': { src: '/assets/archive/fixline-gallery-v3.jpg', alt: 'FIXLINE cover showing the real public review intake' },
+      protocol: { src: '/assets/archive/protocol-website.jpg', alt: 'PROTOCOL’s public music release page' }
+    }[project.id] || project.heroImage;
+    img.src = safeHref(artwork.src, root.location.origin);
+    img.alt = artwork.alt;
     img.width = project.heroImage.width;
     img.height = project.heroImage.height;
-    img.loading = project.id === order[0] ? 'eager' : 'lazy';
+    img.loading = order.indexOf(project.id) < 2 ? 'eager' : 'lazy';
     img.decoding = 'async';
     img.addEventListener('error', () => { img.hidden = true; media.append(node('span', 'archive-image-unavailable', `${project.title} · Image unavailable`)); }, { once: true });
     media.append(img);
@@ -88,25 +107,28 @@
     card.append(media);
     const content = node('div', 'archive-project-content');
     const meta = node('div', 'archive-project-meta');
-    meta.append(node('span', '', project.category), node('span', '', project.status));
+    meta.append(node('span', '', project.category), node('span', '', proofOnly ? 'Past release' : project.status));
     if (project.id === order[0]) meta.append(node('span', 'archive-project-newest', 'Newest'));
     content.append(meta);
     const title = node('h2', 'archive-project-title');
     title.id = titleId;
-    title.append(createAction(project.title, featureUrl, ''));
+    title.append(proofOnly ? document.createTextNode(project.title) : createAction(project.title, featureUrl, ''));
     content.append(title, node('p', 'archive-project-summary', blurbs[project.id] || project.shortDescription));
+    if (proofOnly) { card.append(content); return card; }
     const actions = node('div', 'archive-project-actions');
     const primaryLabel = project.id === 'song-wars'
       ? 'Meet the winner ↗'
       : project.id === 'floivation'
         ? `${project.caseStudyCtaLabel || 'Read Case Study'} ↗`
         : 'Explore project ↗';
-    actions.append(createAction(primaryLabel, project.id === 'song-wars' ? `${project.projectUrl}#winner` : project.caseStudyUrl, 'archive-project-action-primary'));
+    const primary = createAction(primaryLabel, project.id === 'song-wars' ? project.projectUrl + '#winner' : project.caseStudyUrl, 'archive-project-action-primary');
+    primary.setAttribute('aria-label', primaryLabel.replace(/\s*↗\s*$/, '') + ': ' + project.title);
+    actions.append(primary);
     const booking = createAction(project.bookingCtaLabel, project.bookingUrl, 'archive-project-action-conversion');
     if (project.id === 'otp-fixline') booking.dataset.fixlineEvent = 'audit_cta_selected';
     actions.append(booking);
     if (project.id === 'floivation' && project.liveUrl) {
-      const live = createAction('Visit live site ↗', project.liveUrl, 'archive-project-action-live');
+      const live = createAction('Live site ↗', project.liveUrl, 'archive-project-action-live');
       live.target = '_blank';
       live.rel = 'noopener noreferrer';
       actions.append(live);
@@ -313,7 +335,7 @@
         ? node('time', '', new Date(`${project.launchDate}T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }))
         : node('span', '', String(project.year));
       if (project.launchDate) date.dateTime = project.launchDate;
-      row.append(date, createAction(project.title, project.caseStudyUrl, ''), node('span', '', project.category));
+      row.append(date, project.id === 'protocol' ? node('strong', '', project.title) : createAction(project.title, project.caseStudyUrl, ''), node('span', '', project.category));
       timeline.append(row);
     });
   }

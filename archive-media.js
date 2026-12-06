@@ -15,12 +15,12 @@
       const media = document.createElement('div');
       media.className = 'archive-film-image';
       const img = document.createElement('img');
-      img.src = film.thumbnail;
+      img.src = /^[A-Za-z0-9_-]{11}$/.test(film.id) ? '/assets/archive/film/' + film.id + '.jpg' : film.thumbnail;
       img.alt = film.title ? `${film.title} film preview` : 'OTP film preview';
       img.width = 480; img.height = 360; img.loading = 'lazy';
-      img.addEventListener('error', () => { img.hidden = true; }, { once: true });
+      img.addEventListener('error', () => { if (img.src !== film.thumbnail) img.src = film.thumbnail; else img.hidden = true; });
       const action = document.createElement('span');
-      action.textContent = 'Watch film ↗';
+      action.textContent = 'Watch film';
       media.append(img, action);
       const label = document.createElement('p'); label.className = 'public-label'; label.textContent = film.category;
       const title = document.createElement('h3'); title.textContent = film.title;
