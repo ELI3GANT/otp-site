@@ -1,24 +1,14 @@
 {
-  "releaseName": "otp-archive-gallery-v3-2026-12-06",
-  "baseProductionCommit": "e894cb9811f3a88bc31f7845137d61139b5637f8",
+  "releaseName": "otp-os-case-v2-2026-12-06",
+  "baseProductionCommit": "3e3e674664f9751e5e3ca0d7efccce6fa7c00a9d",
   "includedFiles": [
-    "archive-gallery.css",
-    "archive-gallery.js",
-    "archive-media.js",
     "archive.html",
     "archive.js",
-    "assets/archive/film/5uPeZWd5jVo.jpg",
-    "assets/archive/film/KYVTqzsovU8.jpg",
-    "assets/archive/film/L-5bRU7Ai0U.jpg",
-    "assets/archive/film/MGvCpDN-Tss.jpg",
-    "assets/archive/film/gq5dkcnOkok.jpg",
-    "assets/archive/film/j70o4Psmxfk.jpg",
-    "assets/archive/film/oFM_roer79A.jpg",
-    "assets/archive/film/vNxUzSmr7x0.jpg",
-    "assets/archive/fixline-gallery-v3.jpg",
-    "assets/archive/os-gallery-v3.jpg",
-    "assets/archive/protocol-website.jpg",
-    "assets/archive/vault-gallery-v3.jpg",
+    "assets/otp-os-case/client-workspace.jpg",
+    "assets/otp-os-case/cover-v2.jpg",
+    "otp-os-case.css",
+    "otp-os-case.js",
+    "project-stories.js",
     "release-manifest.json",
     "scripts/prod_full_sweep.js",
     "tests/archive_case_study_contract.test.js",
@@ -37,7 +27,7 @@
   "testsRun": [
     {
       "command": "npm test",
-      "status": "passed: local Archive and case study contracts and full test suite."
+      "status": "passed: full local test suite including Archive and OTP OS rendered case study contracts."
     },
     {
       "command": "npm run security:scan",
@@ -49,24 +39,24 @@
     },
     {
       "command": "npm run master_test:ci",
-      "status": "passed on protected production baseline in 47682582843; immutable QA integration unchanged and guarded release reruns it."
+      "status": "passed on the protected baseline in run 47685129427; guarded production release reruns this check."
     },
     {
       "command": "npm run qa:preview:sweep",
-      "status": "passed on protected production baseline in 47682582843; preserved the permanent QA Archive bundle checks and guarded release reruns them."
+      "status": "passed on the protected baseline in run 47685129427; guarded production release reruns this check."
     },
     {
-      "command": "git diff --check; node --check archive.js",
-      "status": "passed: syntax and whitespace."
+      "command": "git diff --check; node --check project-stories.js; node --check otp-os-case.js",
+      "status": "passed: scoped syntax and clean whitespace."
     }
   ],
   "browserQa": {
     "status": "passed",
-    "summary": "Hosted V3 verified in WebKit at 320 and 390 and Chromium at 1440: all local artwork, spotlight, filters, URL search, film links, themes, timeline, and proof-only PROTOCOL. Followed all six public project entries and VAULT to their real destinations; HYH comparison and Song Wars winner anchor present. No live writes."
+    "summary": "Hosted cover V2 plus integrated local routes verified in WebKit at 320 and 390 and Chromium at 1440: Archive opens case study, both themes, four workflow steps, fictional sample workspace, and existing custom quote CTAs."
   },
   "authenticatedSweep": {
     "status": "passed",
-    "summary": "Most recent guard 47682582843 passed authenticated reads on isolated Preview and Production. This public Archive-only release makes no change to any application or authorization path, and the same protected sweeps rerun before deploy."
+    "summary": "Protected Archive baseline passed authenticated reads on isolated Preview and Production in 47685129427. This public presentation-only change has no auth or application logic changes; release gate reruns these sweeps."
   },
   "deploymentTarget": {
     "project": "otp-site",
@@ -76,15 +66,13 @@
     ],
     "verificationRoutes": [
       "/archive",
-      "/projects/floivation",
-      "/projects/hyh-architecture-design",
-      "/projects/weatheros",
       "/projects/otp-os",
-      "/projects/otp-fixline",
-      "/songwars",
-      "/vault",
+      "/assets/otp-os-case/cover-v2.jpg",
+      "/assets/otp-os-case/client-workspace.jpg",
+      "/projects/hyh-architecture-design",
+      "/bookings",
       "/api/launch/checkout-availability"
     ]
   },
-  "releaseIsolation": "Public Archive only: code, exact same-origin art, and Archive assertions. PROTOCOL standalone route remains intact, with no Archive card or timeline links. No checkout, production data, client assets, or pricing changes."
+  "releaseIsolation": "OTP OS public case study and Archive card only. Screenshot contains fictional records from the public read-only sample. No checkout, pricing, app, authorization or customer-data changes."
 }
