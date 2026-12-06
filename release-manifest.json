@@ -1,11 +1,28 @@
 {
-  "releaseName": "otp-starter-checkout-expiry-recovery-2026-12-06",
-  "baseProductionCommit": "b60fe886c4566dcd672e00dbfa31c2abf24e5475",
+  "releaseName": "otp-archive-gallery-v3-2026-12-06",
+  "baseProductionCommit": "e894cb9811f3a88bc31f7845137d61139b5637f8",
   "includedFiles": [
-    "launch.html",
-    "launch.js",
+    "archive-gallery.css",
+    "archive-gallery.js",
+    "archive-media.js",
+    "archive.html",
+    "archive.js",
+    "assets/archive/film/5uPeZWd5jVo.jpg",
+    "assets/archive/film/KYVTqzsovU8.jpg",
+    "assets/archive/film/L-5bRU7Ai0U.jpg",
+    "assets/archive/film/MGvCpDN-Tss.jpg",
+    "assets/archive/film/gq5dkcnOkok.jpg",
+    "assets/archive/film/j70o4Psmxfk.jpg",
+    "assets/archive/film/oFM_roer79A.jpg",
+    "assets/archive/film/vNxUzSmr7x0.jpg",
+    "assets/archive/fixline-gallery-v3.jpg",
+    "assets/archive/os-gallery-v3.jpg",
+    "assets/archive/protocol-website.jpg",
+    "assets/archive/vault-gallery-v3.jpg",
     "release-manifest.json",
-    "tests/launch_storefront_contract.test.js"
+    "scripts/prod_full_sweep.js",
+    "tests/archive_case_study_contract.test.js",
+    "tests/homepage_visual_contract.test.js"
   ],
   "excludedDirtyFiles": [],
   "generatedArtifactsExcluded": [
@@ -20,36 +37,36 @@
   "testsRun": [
     {
       "command": "npm test",
-      "status": "passed (isolated exact candidate code; no live mutations)"
+      "status": "passed: local Archive and case study contracts and full test suite."
     },
     {
       "command": "npm run security:scan",
-      "status": "passed (isolated exact candidate code; no live mutations)"
+      "status": "passed: local scoped release scan."
     },
     {
       "command": "npm run build:speed-insights",
-      "status": "passed (isolated exact candidate code; no live mutations)"
+      "status": "passed: compiled and no tracked bundle changed."
     },
     {
       "command": "npm run master_test:ci",
-      "status": "passed: existing protected QA integration in GitHub Actions run 47682136170 on this candidate content"
+      "status": "passed on protected production baseline in 47682582843; immutable QA integration unchanged and guarded release reruns it."
     },
     {
       "command": "npm run qa:preview:sweep",
-      "status": "passed: existing protected QA integration in GitHub Actions run 47682136170 on this candidate content"
+      "status": "passed on protected production baseline in 47682582843; preserved the permanent QA Archive bundle checks and guarded release reruns them."
     },
     {
-      "command": "git diff --check; node --check launch.js",
-      "status": "passed (isolated exact candidate code; no live mutations)"
+      "command": "git diff --check; node --check archive.js",
+      "status": "passed: syntax and whitespace."
     }
   ],
   "browserQa": {
     "status": "passed",
-    "summary": "Isolated iPhone WebKit and desktop Chromium checkout recovery; physical iPhone also confirmed expiry recovery in the Stripe Sandbox. Local unit and contract checks rerun against this rebased storefront. No production orders."
+    "summary": "Hosted V3 verified in WebKit at 320 and 390 and Chromium at 1440: all local artwork, spotlight, filters, URL search, film links, themes, timeline, and proof-only PROTOCOL. Followed all six public project entries and VAULT to their real destinations; HYH comparison and Song Wars winner anchor present. No live writes."
   },
   "authenticatedSweep": {
     "status": "passed",
-    "summary": "GitHub Actions run 47682136170 passed the authenticated read-only isolated Preview sweep; production gate must rerun it. No live orders, test charges, or form submissions."
+    "summary": "Most recent guard 47682582843 passed authenticated reads on isolated Preview and Production. This public Archive-only release makes no change to any application or authorization path, and the same protected sweeps rerun before deploy."
   },
   "deploymentTarget": {
     "project": "otp-site",
@@ -58,17 +75,16 @@
       "https://onlytrueperspective.tech"
     ],
     "verificationRoutes": [
-      "/",
-      "/launch",
-      "/start-project",
-      "/portal",
-      "/os",
+      "/archive",
+      "/projects/floivation",
+      "/projects/hyh-architecture-design",
+      "/projects/weatheros",
+      "/projects/otp-os",
+      "/projects/otp-fixline",
+      "/songwars",
       "/vault",
-      "/starter-tide-and-torque.html",
-      "/starter-bloom-room.html",
-      "/starter-first-light.html",
-      "/systems-fieldflow.html"
+      "/api/launch/checkout-availability"
     ]
   },
-  "releaseIsolation": "Current live storefront plus checkout recovery only; preserves SEO, demos, pricing, portal, and project intake."
+  "releaseIsolation": "Public Archive only: code, exact same-origin art, and Archive assertions. PROTOCOL standalone route remains intact, with no Archive card or timeline links. No checkout, production data, client assets, or pricing changes."
 }

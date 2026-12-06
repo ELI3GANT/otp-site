@@ -81,7 +81,7 @@ assert.ok(archiveClient.includes("const order = ['floivation', 'hyh-architecture
 const archiveJsonLd = JSON.parse(archive.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 const archiveList = archiveJsonLd['@graph'].find((entry) => entry['@type'] === 'ItemList');
 assert.deepStrictEqual(archiveList.itemListElement.slice(0, 2).map((item) => item.name), ['FLOIVATION', 'HYH Architecture & Design'], 'structured project list follows the same newest-first order');
-assert.ok(archiveClient.includes("floivation: 'A digital home"), 'client-side Archive keeps the FLOIVATION description');
+assert.ok(archiveClient.includes("floivation: 'A live site"), 'client-side Archive keeps the FLOIVATION description');
 assert.strictEqual(floorops.heroImage.src, '/images/warehouse/handheld-barcode-scanning.jpg', 'FloorOps uses a warehouse scanner photo rather than the parent-company logo');
 assert.strictEqual(floorops.heroFit, 'cover', 'FloorOps photograph fills the Archive thumbnail');
 assert.ok(!archive.includes('archive-floorops-mini-panel'), 'static Archive does not render unlisted FloorOps');
@@ -89,8 +89,8 @@ assert.ok(archiveClient.includes('archive-floorops-mini-panel'), 'client-side re
 assert.ok(archiveStyles.includes('.archive-floorops-scene {'), 'Archive provides responsive styling for the bespoke FloorOps cover');
 
 
-assert.ok(protocol && protocol.featured, 'PROTOCOL is a featured Archive case study');
-assert.strictEqual(protocol.projectUrl, '/protocol', 'PROTOCOL links to its live project');
+assert.ok(protocol && protocol.featured, 'PROTOCOL remains as Archive proof of past work');
+assert.strictEqual(protocol.projectUrl, '/protocol', 'PROTOCOL direct project route remains intact outside the Archive');
 assert.strictEqual(protocol.bookingUrl, '/bookings?source=archive-protocol&service=artist-campaign', 'PROTOCOL routes conversion CTA to artist campaign intake');
 assert.ok(protocol.disciplines.includes('Music Rollout'), 'PROTOCOL exposes rollout discipline');
 assert.ok(protocol.disciplines.includes('Brand Identity'), 'PROTOCOL exposes identity discipline');
@@ -172,13 +172,22 @@ const renderedDocument = dom.window.document;
 const flooropsCard = renderedDocument.querySelector('[data-project-id="floorops"]');
 const floivationCard = renderedDocument.querySelector('[data-project-id="floivation"]');
 assert.equal(flooropsCard, null, 'runtime Archive does not reintroduce unlisted FloorOps');
-assert.strictEqual(floivationCard.querySelector('.archive-project-action-primary').textContent, 'Read Case Study ↗', 'FLOIVATION keeps its custom case-study action in the rendered Archive card');
-assert.ok(archive.includes('archive.css?v=20261112-floivation-newest-v1') && archive.includes('archive.js?v=20261206-public-focus-v1'), 'Archive refreshes its newest-first project layout assets');
+assert.strictEqual(floivationCard.querySelector('.archive-project-action-primary').textContent, 'Read Case Study', 'FLOIVATION keeps its custom case-study action in the rendered Archive card');
+assert.ok(archive.includes('archive.css?v=20261112-floivation-newest-v1') && archive.includes('archive.js?v=archive-gallery-v3'), 'Archive refreshes its newest-first project layout assets');
 
+const proofCard = renderedDocument.querySelector('[data-project-id="protocol"]');
+assert.ok(proofCard.textContent.includes('Past release'), 'PROTOCOL stays visible as past work');
+const staticProof = new JSDOM(archive).window.document.querySelector('[data-project-id="protocol"]');
+assert.ok(!staticProof.querySelector('a, button, [tabindex]'), 'static PROTOCOL is display-only');
+assert.ok(!proofCard.querySelector('a, button, [tabindex]'), 'runtime PROTOCOL is display-only');
+assert.ok(!renderedDocument.querySelector('[data-archive-timeline] a[href*="/projects/protocol"]'), 'timeline does not link PROTOCOL');
+assert.ok(archive.includes('/archive-gallery.css?v=archive-gallery-v3') && archive.includes('/archive-gallery.js?v=archive-gallery-v3'), 'new gallery assets are versioned');
+assert.ok(archive.includes('data-archive-showcase'), 'archive renders the featured gallery');
+for (const slug of ['vault','os','fixline']) assert.ok(fs.statSync(path.join(root, 'assets', 'archive', slug + '-gallery-v3.jpg')).size > 10000, slug + ' ships a local gallery cover');
 const publicProjects = projects.filter(project => project.id !== 'floorops');
 assert.strictEqual(renderedDocument.querySelectorAll('.archive-case-study-card').length, publicProjects.length, 'runtime renders every public project');
-assert.strictEqual(renderedDocument.querySelectorAll('.archive-project-action-primary').length, publicProjects.length, 'runtime renders one primary action per project');
-assert.strictEqual(renderedDocument.querySelectorAll('.archive-project-action-conversion').length, publicProjects.length, 'runtime renders one booking conversion action per project');
+assert.strictEqual(renderedDocument.querySelectorAll('.archive-project-action-primary').length, publicProjects.length - 1, 'runtime renders one primary action per navigable project');
+assert.strictEqual(renderedDocument.querySelectorAll('.archive-project-action-conversion').length, publicProjects.length - 1, 'runtime renders one booking conversion action per navigable project');
 const ids = () => [...renderedDocument.querySelectorAll('[data-project-id]')].map(card => card.dataset.projectId);
 const set = (key, value) => {
   const control = renderedDocument.querySelector(`[data-archive-${key}]`);
@@ -210,6 +219,7 @@ for (const button of renderedDocument.querySelectorAll('[data-archive-collection
 }
 reset();
 for (const project of publicProjects) {
+  if (project.id === 'protocol') continue;
   const card = renderedDocument.querySelector(`[data-project-id="${project.id}"]`);
   assert.equal(card.querySelector('.archive-project-action-primary').getAttribute('href'), new URL(project.id === 'song-wars' ? '/songwars#winner' : project.caseStudyUrl, dom.window.location.origin).href);
   assert.equal(card.querySelector('.archive-project-action-conversion').getAttribute('href'), new URL(project.bookingUrl, dom.window.location.origin).href);
@@ -251,6 +261,6 @@ const unsafeProjects = projects.map(p => ({ ...p, title: '<img src=x onerror=ale
 hostile.window.OTP_PROJECT_LIBRARY = { ...library, getProjects: () => unsafeProjects };
 hostile.window.eval(archiveClient);
 assert.equal(hostile.window.document.querySelectorAll('[href^="javascript:"], [href^="data:"], [src^="javascript:"], [onerror]').length, 0, 'unsafe project URLs and markup cannot execute');
-assert.equal(hostile.window.document.querySelectorAll('.archive-project-action-primary[aria-disabled="true"]').length, publicProjects.length);
+assert.equal(hostile.window.document.querySelectorAll('.archive-project-action-primary[aria-disabled="true"]').length, publicProjects.length - 1);
 hostile.window.close();
 console.log('Archive filtering, safe rendering and eight project detail contracts passed.');
