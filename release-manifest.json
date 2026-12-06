@@ -1,26 +1,20 @@
 {
-  "releaseName": "otp-client-launch-2026-12-05",
-  "baseProductionCommit": "c79434dff7be005530bd2c2c57561fcb65077554",
+  "releaseName": "otp-starter-fast-path-release",
+  "baseProductionCommit": "89e9240928e8274f23cd5f2f6157efd9b70a03a3",
   "includedFiles": [
-    "bookings.css",
-    "bookings.html",
-    "bookings.js",
+    "fieldflow-motion.css",
+    "index.html",
     "launch.css",
     "launch.html",
     "launch.js",
     "release-manifest.json",
-    "scripts/prod_full_sweep.js",
-    "starter-bloom-room-art.webp",
     "starter-bloom-room.html",
-    "starter-first-light-art.webp",
     "starter-first-light.html",
-    "starter-tide-and-torque-art.webp",
     "starter-tide-and-torque.html",
     "systems-fieldflow.html",
-    "tests/bookings_contract.test.js",
-    "tests/e2e/adversarial_qa.js",
-    "tests/homepage_visual_contract.test.js",
-    "tests/launch_storefront_contract.test.js"
+    "tests/launch_storefront_contract.test.js",
+    "tide-motion.css",
+    "tide-motion.js"
   ],
   "excludedDirtyFiles": [],
   "generatedArtifactsExcluded": [
@@ -28,55 +22,27 @@
     ".env.*",
     ".vercel",
     "node_modules",
-    "test-report.xml",
     "output/playwright",
+    "test-report.xml",
     "*.har"
   ],
   "testsRun": [
     {
-      "command": "npm run contracts:verify",
-      "status": "passed (pinned contract verification on Linux and Windows); merged CI 47548533726"
-    },
-    {
-      "command": "npm test",
-      "status": "passed (60 local checks and both CI master suites); merged CI 47548533726"
-    },
-    {
-      "command": "npm run security:scan",
-      "status": "passed (CI Linux and Windows); merged CI 47548533726"
-    },
-    {
-      "command": "npm run build:speed-insights",
-      "status": "passed (CI Linux and Windows; existing tracked output unchanged); merged CI 47548533726"
-    },
-    {
-      "command": "npm run master_test:ci",
-      "status": "passed (protected Preview live contracts); merged CI 47548533726"
-    },
-    {
-      "command": "npm run qa:preview:sweep",
-      "status": "passed (authenticated read-only fixed QA Preview sweep); merged CI 47548533726"
-    },
-    {
-      "command": "git diff --check; node --check launch.js; node --check bookings.js",
-      "status": "passed (local exact source and merged CI syntax and whitespace check); merged CI 47548533726"
-    },
-    {
-      "command": "npm run test:e2e",
-      "status": "passed (70 isolated browser checks and merged CI Linux 47548533726)"
+      "command": "node --check launch.js; node --check tide-motion.js; git diff --check production..candidate",
+      "status": "passed"
     }
   ],
   "browserQa": {
-    "status": "passed",
-    "summary": "Chromium test widths 320, 390, 768, 1440; light and dark, blocked preview charge, exact Starter $199, custom quote vs Starter split, sticky CTA, optional reference links and negotiated small uploads, three fictional Starter demos and FieldFlow simulation. Planning meeting mocks verified future Eastern date/time, required email, no phone key, and no booking until confirmation. No physical-device test or live customer write."
+    "status": "pending",
+    "summary": "Exact protected preview passed previous desktop and mobile browser checks; physical iPhone and full release browser QA pending. Stripe hosted sandbox passed on the protected QA storefront, not on production."
   },
   "authenticatedSweep": {
-    "status": "passed",
-    "summary": "Merged main 7e9e7d600e3ceaf31a400073d8f7228ed9dc5e48 GitHub CI 47548533726 passed protected Preview live contracts and authenticated read-only checks. The fixed sandbox retains its original booking-shell expectations; production requires the new three-path shell. Production release workflow repeats the checks."
+    "status": "pending",
+    "summary": "Not yet run on the exact release candidate."
   },
   "deploymentTarget": {
     "project": "otp-site",
-    "previewUrl": "https://otp-site-1lzhgyjyg-only-true-perspective.vercel.app",
+    "previewUrl": "https://otp-site-6gbntj9tf-only-true-perspective.vercel.app",
     "aliases": [
       "https://www.onlytrueperspective.tech",
       "https://onlytrueperspective.tech"
@@ -84,12 +50,10 @@
     "verificationRoutes": [
       "/",
       "/launch",
-      "/vault",
-      "/archive",
       "/start-project",
       "/portal",
-      "/signal",
       "/os",
+      "/vault",
       "/starter-tide-and-torque.html",
       "/starter-bloom-room.html",
       "/starter-first-light.html",
