@@ -32,11 +32,11 @@
     },
     {
       "command": "npm run master_test:ci",
-      "status": "pending"
+      "status": "passed: existing protected QA integration in GitHub Actions run 47682136170 on this candidate content"
     },
     {
       "command": "npm run qa:preview:sweep",
-      "status": "pending"
+      "status": "passed: existing protected QA integration in GitHub Actions run 47682136170 on this candidate content"
     },
     {
       "command": "git diff --check; node --check launch.js",
@@ -48,8 +48,8 @@
     "summary": "Isolated iPhone WebKit and desktop Chromium checkout recovery; physical iPhone also confirmed expiry recovery in the Stripe Sandbox. Local unit and contract checks rerun against this rebased storefront. No production orders."
   },
   "authenticatedSweep": {
-    "status": "pending",
-    "summary": "Pending current guarded storefront integration checks."
+    "status": "passed",
+    "summary": "GitHub Actions run 47682136170 passed the authenticated read-only isolated Preview sweep; production gate must rerun it. No live orders, test charges, or form submissions."
   },
   "deploymentTarget": {
     "project": "otp-site",
