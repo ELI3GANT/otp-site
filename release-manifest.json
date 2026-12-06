@@ -1,10 +1,13 @@
 {
-  "releaseName": "otp-homepage-demo-card-glow-2026-12-06",
-  "baseProductionCommit": "4b70a43d1548122b3d2112bf75f2a356e1051869",
+  "releaseName": "otp-business-day-reply-window-2026-12-06",
+  "baseProductionCommit": "6cea6ff1fdd9d06802d8d158793fd5f8945414e2",
   "includedFiles": [
-    "index.html",
-    "home-example-orbit.css",
-    "home-example-orbit.js",
+    "bookings.html",
+    "bookings.js",
+    "booking-intake-compact.css",
+    "scripts/prod_full_sweep.js",
+    "tests/bookings_contract.test.js",
+    "tests/booking_conversion_flow.test.js",
     "release-manifest.json"
   ],
   "excludedDirtyFiles": [],
@@ -20,55 +23,51 @@
   "testsRun": [
     {
       "command": "npm test",
-      "status": "passed on unchanged application integrations at the exact merged base in protected CI run 47629395925; the new branch and guarded release rerun the test"
+      "status": "passed on the exact candidate: 60 tests, no failures"
     },
     {
       "command": "npm run security:scan",
-      "status": "passed on unchanged application integrations at the exact merged base in protected CI run 47629395925; the new branch and guarded release rerun the test"
+      "status": "passed at exact production base (guarded run 47630526200); unchanged integration, rerun by protected CI and guarded production gates"
     },
     {
       "command": "npm run build:speed-insights",
-      "status": "passed on unchanged application integrations at the exact merged base in protected CI run 47629395925; the new branch and guarded release rerun the test"
+      "status": "passed at exact production base (guarded run 47630526200); unchanged integration, rerun by protected CI and guarded production gates"
     },
     {
       "command": "npm run master_test:ci",
-      "status": "passed on unchanged application integrations at the exact merged base in protected CI run 47629395925; the new branch and guarded release rerun the test"
+      "status": "passed at exact production base (guarded run 47630526200); unchanged integration, rerun by protected CI and guarded production gates"
     },
     {
       "command": "npm run qa:preview:sweep",
-      "status": "passed on unchanged application integrations at the exact merged base in protected CI run 47629395925; the new branch and guarded release rerun the test"
+      "status": "passed at exact production base (guarded run 47630526200); unchanged integration, rerun by protected CI and guarded production gates"
     },
     {
-      "command": "git diff --check; node --check home-example-orbit.js",
-      "status": "passed: only additive includes and two clean static assets"
+      "command": "git diff --check; node --check bookings.js",
+      "status": "passed source checks: no whitespace errors and syntax checks"
     }
   ],
   "browserQa": {
     "status": "passed",
-    "summary": "Home gallery preview verified in iPhone-size WebKit: all four cards present; actual SVG stroke offset changes; reduced motion disables the animation. The same exact HTML/CSS/JS ships."
+    "summary": "Exact production source rendered in iPhone-size WebKit with an isolated response. Quote displays two business days and the next step; consultation confirms a requested Eastern time, not a reservation. Nothing sent to production."
   },
   "authenticatedSweep": {
     "status": "passed",
-    "summary": "passed on the unchanged protected configuration at protected base CI run 47629395925; the release repeats the authenticated checks"
+    "summary": "passed at exact production base (guarded run 47630526200); unchanged integration, rerun by protected CI and guarded production gates"
   },
   "deploymentTarget": {
     "project": "otp-site",
-    "previewUrl": "https://otp-preview-apex-gt04scnns-only-true-perspective.vercel.app/#home-examples",
     "aliases": [
       "https://www.onlytrueperspective.tech",
       "https://onlytrueperspective.tech"
     ],
     "verificationRoutes": [
-      "/",
-      "/home-example-orbit.css?v=1",
-      "/home-example-orbit.js?v=1",
-      "/starter-tide-and-torque.html",
-      "/starter-bloom-room.html",
-      "/starter-first-light.html",
-      "/systems-fieldflow.html",
+      "/start-project",
+      "/start-project?mode=consultation",
+      "/bookings",
       "/launch",
-      "/start-project"
+      "/",
+      "/api/launch/checkout-availability"
     ]
   },
-  "releaseIsolation": "Owner-approved homepage effect only on four existing demo cards. No change to pricing, demo destinations, forms, checkout, data, or infrastructure."
+  "releaseIsolation": "Owner-approved two-business-day response guidance and verified receipt UI. No backend, request destination, analytics, checkout, Stripe, or data changes. Preview-only simulation code excluded."
 }

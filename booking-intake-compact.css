@@ -51,3 +51,17 @@ html body.booking-site .otp-media-slot > button.otp-media-play-toggle:focus-visi
   z-index:12!important;
 }
 html body.booking-site .otp-media-slot > button.otp-media-play-toggle::after { content:none!important; }
+
+
+.booking-site .reply-window{border:1px solid color-mix(in srgb,var(--active-accent,var(--accent)) 42%,var(--border));background:var(--active-surface,var(--surface));border-radius:12px}
+.booking-site .reply-window{display:flex;align-items:flex-start;gap:9px;padding:11px 12px;margin-top:5px}
+.booking-site .reply-window svg{width:21px;height:21px;flex:none;fill:none;stroke:var(--active-accent,var(--accent));stroke-width:1.8;stroke-linecap:round}
+.booking-site .reply-window strong,.booking-site .reply-window span{display:block}
+.booking-site .reply-window strong{color:var(--text);font-size:.88rem}
+.booking-site .reply-window span{color:var(--muted-2,var(--text-secondary));font-size:.76rem;margin-top:3px}
+
+.booking-site .reply-steps{list-style:none;padding:0;display:grid;gap:6px;margin:15px 0 8px}
+.booking-site .reply-steps[hidden]{display:none}
+.booking-site .reply-steps li{display:flex;gap:12px;border-top:1px solid var(--border);padding:9px 0}
+.booking-site .reply-steps p{color:var(--muted-2,var(--text-secondary));margin:2px 0;font-size:.85rem}
+.booking-site .reply-num{color:var(--active-accent,var(--accent));font:700 .8rem var(--font-mono);padding-top:4px}

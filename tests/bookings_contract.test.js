@@ -21,7 +21,7 @@ const bookingHandoff = read('server/booking-handoff.js');
 const fullProductionSweep = read('scripts/prod_full_sweep.js');
 const terminalProductionSweep = read('scripts/prod_terminal_sweep.js');
 const offerSystemKey = '20261205-three-paths-v1';
-const intakeScriptKey = '20261206-compact-intake-v1';
+const intakeScriptKey = '20261206-reply-window-v1';
 
 assert.match(server, /'\/bookings': 'bookings\.html'/);
 assert.match(server, /'\/booking': 'bookings\.html'/);
@@ -82,7 +82,7 @@ for (const sweep of [fullProductionSweep, terminalProductionSweep]) {
     assert.ok(sweep.includes('Your next project starts here.'), 'production sweeps expect the current booking hero');
     assert.ok(!sweep.includes('Start a Project with OTP.'), 'production sweeps do not require the retired booking hero');
 }
-assert.ok(fullProductionSweep.includes("path: '/bookings.css?v=20261205-three-paths-v1'") && fullProductionSweep.includes("path: '/bookings.js?v=20261206-compact-intake-v1'"), 'public sweep verifies the same cache-busted booking assets that the page loads');
+assert.ok(fullProductionSweep.includes("path: '/bookings.css?v=20261205-three-paths-v1'") && fullProductionSweep.includes("path: '/bookings.js?v=20261206-reply-window-v1'"), 'public sweep verifies the same cache-busted booking assets that the page loads');
 assert.ok(fullProductionSweep.includes("const legacyBookingsKey = '20261112-budget-fit-preview-v2'"));
 assert.ok(fullProductionSweep.includes('const effectivePublicTargets = qaDirectDbDisabled'), 'legacy assets are restricted to verified isolated QA mode');
 assert.ok(fullProductionSweep.includes('partitionPublicTargets(effectivePublicTargets)'), 'isolated and production sweeps both assert the appropriate public shell');
