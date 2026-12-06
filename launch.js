@@ -1163,12 +1163,21 @@
     dialog.focus({ preventScroll: true });
   }
 
+  function rotateStarterCheckoutAttempt(expiredAttempt) {
+    const latestAttempt = launchCtx?.getOrCreateCheckoutAttemptId?.(expiredAttempt) || expiredAttempt;
+    state.checkoutAttemptId = latestAttempt !== expiredAttempt
+      ? latestAttempt
+      : launchCtx?.rotateCheckoutAttemptId?.() || `RETRY-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2,12).toUpperCase()}`;
+  }
+
   async function executeStarterCheckout() {
     const input = currentPayload();
     const { requirements } = catalog.computeLaunchEstimate(input);
     if (!requirements.checkout_eligible || !input.email) {
       return 'Please review your eligible Starter build and enter your email.';
     }
+    const submittedAttempt = launchCtx?.getOrCreateCheckoutAttemptId?.(state.checkoutAttemptId) || state.checkoutAttemptId;
+    state.checkoutAttemptId = submittedAttempt;
     setStatus('Preparing secure Stripe checkout session...');
     if (els.checkoutBtn) els.checkoutBtn.disabled = true;
 
@@ -1184,13 +1193,21 @@
           customer_name: input.name || input.business_name,
           origin: window.location.origin,
           requirements,
-          idempotency_key: `LAUNCH-CHK-${state.checkoutAttemptId}`
+          idempotency_key: `LAUNCH-CHK-${submittedAttempt}`
         })
       });
       const data = await response.json().catch(() => ({}));
       if (data.ok && data.checkout_url) {
         window.location.href = data.checkout_url;
         return null;
+      }
+      if (response.status === 409 && data.code === 'checkout_session_expired') {
+        // The server confirmed the old Stripe session is no longer payable.
+        // Use a fresh attempt on the customer's next explicit click, never on a timeout.
+        rotateStarterCheckoutAttempt(submittedAttempt);
+        const message = 'Your previous Stripe checkout expired. Continue again to open a fresh checkout. Nothing was charged by this retry.';
+        setStatus(message, true);
+        return message;
       }
       if (data.code === 'stripe_not_configured' || data.code === 'checkout_temporarily_disabled') {
         const paused = data.code === 'checkout_temporarily_disabled';
@@ -1384,7 +1401,7 @@
         retryBtn.className = 'public-button';
         retryBtn.textContent = 'Review & Retry Checkout →';
         retryBtn.addEventListener('click', () => {
-          state.checkoutAttemptId = launchCtx?.rotateCheckoutAttemptId?.() || `RETRY-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2, 12).toUpperCase()}`;
+          // The current order attempt is rechecked by the server when Continue is pressed.
           main.classList.remove('is-post-purchase-focus');
           document.getElementById('configurator')?.scrollIntoView({ behavior: 'smooth' });
         });

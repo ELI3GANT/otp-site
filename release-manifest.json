@@ -1,17 +1,11 @@
 {
-  "releaseName": "otp-logo-share-and-search-2026-12-06",
-  "baseProductionCommit": "a43e0e8c1912a79120f749f9d2cd54e6529f6c24",
+  "releaseName": "otp-starter-checkout-expiry-recovery-2026-12-06",
+  "baseProductionCommit": "b60fe886c4566dcd672e00dbfa31c2abf24e5475",
   "includedFiles": [
-    "assets/seo/otp-eye-share-v3.jpg",
-    "index.html",
+    "launch.html",
+    "launch.js",
     "release-manifest.json",
-    "scripts/prod_full_sweep.js",
-    "scripts/prod_terminal_sweep.js",
-    "tests/homepage_visual_contract.test.js",
-    "tests/marketing_site_contract.test.js",
-    "tests/release_guardrails_contract.test.js",
-    "tests/seo_indexing_contract.test.js",
-    "website-design.html"
+    "tests/launch_storefront_contract.test.js"
   ],
   "excludedDirtyFiles": [],
   "generatedArtifactsExcluded": [
@@ -26,36 +20,36 @@
   "testsRun": [
     {
       "command": "npm test",
-      "status": "passed: 60 local contracts; final image delivery checked in signed scope preview"
+      "status": "passed (isolated exact candidate code; no live mutations)"
     },
     {
       "command": "npm run security:scan",
-      "status": "passed: 371 files scanned"
+      "status": "passed (isolated exact candidate code; no live mutations)"
     },
     {
       "command": "npm run build:speed-insights",
-      "status": "passed: local compile"
+      "status": "passed (isolated exact candidate code; no live mutations)"
     },
     {
       "command": "npm run master_test:ci",
-      "status": "passed on approved protected base in CI 47635025493; guarded release reruns unchanged integrations"
+      "status": "pending"
     },
     {
       "command": "npm run qa:preview:sweep",
-      "status": "passed on approved protected base in CI 47635025493; guarded release reruns unchanged integrations"
+      "status": "pending"
     },
     {
-      "command": "git diff --check; node --check scripts/prod_full_sweep.js",
-      "status": "passed source syntax; whitespace verified in CI"
+      "command": "git diff --check; node --check launch.js",
+      "status": "passed (isolated exact candidate code; no live mutations)"
     }
   ],
   "browserQa": {
     "status": "passed",
-    "summary": "Local WebKit 320px and 390px, Chromium 1440px: no overflow. Correct home title, Rhode Island service heading, final image path, and website project link."
+    "summary": "Isolated iPhone WebKit and desktop Chromium checkout recovery; physical iPhone also confirmed expiry recovery in the Stripe Sandbox. Local unit and contract checks rerun against this rebased storefront. No production orders."
   },
   "authenticatedSweep": {
-    "status": "passed",
-    "summary": "passed on approved protected base in CI 47635025493; guarded release reruns unchanged integrations"
+    "status": "pending",
+    "summary": "Pending current guarded storefront integration checks."
   },
   "deploymentTarget": {
     "project": "otp-site",
@@ -65,9 +59,16 @@
     ],
     "verificationRoutes": [
       "/",
-      "/website-design.html",
-      "/assets/seo/otp-eye-share-v3.jpg"
+      "/launch",
+      "/start-project",
+      "/portal",
+      "/os",
+      "/vault",
+      "/starter-tide-and-torque.html",
+      "/starter-bloom-room.html",
+      "/starter-first-light.html",
+      "/systems-fieldflow.html"
     ]
   },
-  "releaseIsolation": "Owner-approved logo-only share card, clearer homepage search metadata, and Rhode Island service copy. Test markers reflect the scoped title. No changes to active pricing, forms, Stripe, access, tracking, or customer data."
+  "releaseIsolation": "Current live storefront plus checkout recovery only; preserves SEO, demos, pricing, portal, and project intake."
 }
