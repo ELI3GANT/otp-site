@@ -1,0 +1,32 @@
+name: Checkout recovery read-only integration
+on:
+  push:
+    branches: [qa/checkout-recovery-on-current-site-20261206]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'ELI3GANT/otp-site' && github.ref == 'refs/heads/qa/checkout-recovery-on-current-site-20261206'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - run: npm ci
+      - name: Existing read-only protected Preview contracts
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: npm run master_test:ci
+      - name: Existing authenticated isolated Preview sweep
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          OTP_SWEEP_ADMIN_PASSCODE: ${{ secrets.OTP_QA_SWEEP_ADMIN_PASSCODE }}
+        run: npm run qa:preview:sweep
