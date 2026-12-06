@@ -296,6 +296,10 @@ proofDom.window.OTP_LAUNCH_CATALOG = catalog;
 proofDom.window.eval(read('launch-proof-components.js'));
 proofDom.window.eval(read('launch.js'));
 assert.ok(proofDom.window.document.querySelector('.starter-proof img.starter-example-photo'), 'Launch shows the Starter example in its hero');
+assert.deepEqual([...proofDom.window.document.querySelectorAll('.starter-proof [data-pick]')].map(b=>b.dataset.pick), ['tide','bloom','coffee'], 'the featured proof switches among the three Starter industries');
+assert.deepEqual([...proofDom.window.document.querySelectorAll('.starter-proof [data-example]')].map(a=>a.getAttribute('href')), ['/starter-tide-and-torque.html','/starter-bloom-room.html','/starter-first-light.html'], 'each featured example opens its actual demo');
+assert.match(read('starter-polish.css'), /orbit-trace/);
+assert.match(read('starter-polish.js'), /prefers-reduced-motion: reduce/);
 const homeCatalog = new JSDOM(read('index.html')).window.document.querySelector('#home-examples');
 assert.deepEqual([...homeCatalog.querySelectorAll('.af-card')].map(card => card.getAttribute('href')), [
     '/starter-tide-and-torque.html', '/starter-bloom-room.html', '/starter-first-light.html', '/systems-fieldflow.html'
