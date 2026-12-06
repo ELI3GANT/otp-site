@@ -7,7 +7,8 @@
     "launch-media-manifest.js",
     "order-review-polish.css",
     "tests/launch_storefront_contract.test.js",
-    "release-manifest.json"
+    "release-manifest.json",
+    "tests/e2e/adversarial_qa.js"
   ],
   "excludedDirtyFiles": [],
   "generatedArtifactsExcluded": [
