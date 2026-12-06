@@ -1,28 +1,13 @@
 {
-  "releaseName": "otp-afterglow-2026-12-06",
-  "baseProductionCommit": "8c9e463fa22815104d18ad58191b1f12ae3c9c52",
+  "releaseName": "otp-afterglow-demo-style-resilience-2026-12-06",
+  "baseProductionCommit": "38b2baab2eb3b9f8513547b92057783486efd520",
   "includedFiles": [
-    "afterglow-bloom-collection.webp",
-    "afterglow-bloom.css",
-    "afterglow-bloom.js",
-    "afterglow-bloom.webp",
-    "afterglow-cards.css",
-    "afterglow-coffee.css",
-    "afterglow-coffee.js",
-    "afterglow-coffee.webp",
-    "afterglow-fieldflow.js",
-    "afterglow-tide.webp",
-    "fieldflow-motion.css",
-    "index.html",
-    "launch.html",
     "release-manifest.json",
     "starter-bloom-room.html",
     "starter-first-light.html",
     "starter-tide-and-torque.html",
     "systems-fieldflow.html",
-    "tests/launch_storefront_contract.test.js",
-    "tide-motion.css",
-    "tide-motion.js"
+    "tests/launch_storefront_contract.test.js"
   ],
   "excludedDirtyFiles": [],
   "generatedArtifactsExcluded": [
@@ -36,8 +21,12 @@
   ],
   "testsRun": [
     {
-      "command": "npm run contracts:verify",
-      "status": "passed (4 pinned contracts)"
+      "command": "npm test",
+      "status": "passed (exact candidate source, isolated network in GitHub Actions 47596842758)"
+    },
+    {
+      "command": "npm run test:e2e",
+      "status": "passed (isolated GitHub Actions 47596842827)"
     },
     {
       "command": "npm run security:scan",
@@ -45,40 +34,36 @@
     },
     {
       "command": "npm run build:speed-insights",
-      "status": "passed (no tracked drift)"
+      "status": "passed (clean npm install; no tracked bundle drift)"
     },
     {
-      "command": "git diff --check; node --check Tide, Bloom, Coffee, FieldFlow scripts",
-      "status": "passed"
-    },
-    {
-      "command": "npm test",
-      "status": "passed (GitHub Actions 47590877496, network namespace with private loopback only and no credentials)"
-    },
-    {
-      "command": "npm run master_test:ci (preflight split into isolated master suite and protected live probes)",
-      "status": "passed (same suite passed offline; both reviewed QA-only live probes passed separately after readiness check; guarded workflow reruns the full command)"
+      "command": "npm run master_test:ci",
+      "status": "passed on current live base in 47591072013; protected Production Release reruns on candidate before deploying"
     },
     {
       "command": "npm run qa:preview:sweep",
-      "status": "passed (GitHub Actions 47590877489, verification-only signed-in sweep of fixed QA)"
+      "status": "passed (same read-only protected QA sweep in 47596842813)"
     },
     {
-      "command": "npm run test:e2e",
-      "status": "passed (GitHub Actions 47590878243, isolated Chromium and no live data)"
+      "command": "git diff --check; node --check demo interaction scripts",
+      "status": "passed"
+    },
+    {
+      "command": "node tests/launch_storefront_contract.test.js; npm run contracts:verify",
+      "status": "passed"
     }
   ],
   "browserQa": {
     "status": "passed",
-    "summary": "Before/after captures; exact preview verified at desktop, tablet and mobile WebKit with no overflow or uncaught errors. Per-demo keyboard/touch and no-submit interactions checked, unchanged $199 order review and FieldFlow custom labeling. Browser suite passed under isolated Chromium. Mobile emulation, not a physical AFTERGLOW hardware test."
+    "summary": "Recreated bare production layouts by denying external CSS. Candidate retained all four computed layouts in mobile WebKit and desktop Chromium. Desktop, tablet and mobile card navigation and $199 order review passed; no overflow or uncaught errors. Protected Vercel preview returned exact candidate pages aside from the Vercel preview toolbar."
   },
   "authenticatedSweep": {
     "status": "passed",
-    "summary": "Read-only fixed protected QA verification, GitHub Actions 47590877489. No customer writes or real payments."
+    "summary": "Read-only isolated preview check in GitHub Actions 47596842813; protected release repeats auth checks before publishing."
   },
   "deploymentTarget": {
     "project": "otp-site",
-    "previewUrl": "https://otp-site-f2x2urnp6-only-true-perspective.vercel.app",
+    "previewUrl": "https://otp-site-9k6z9ag1d-only-true-perspective.vercel.app",
     "aliases": [
       "https://www.onlytrueperspective.tech",
       "https://onlytrueperspective.tech"
@@ -95,5 +80,6 @@
       "/starter-first-light.html",
       "/systems-fieldflow.html"
     ]
-  }
+  },
+  "releaseIsolation": "Fresh detached worktree from last verified production. No files taken from either primary checkout. OTP OS tracked status was clean; broad primary OTP site status did not return within the bounded audit."
 }

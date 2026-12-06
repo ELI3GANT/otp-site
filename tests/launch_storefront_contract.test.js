@@ -73,6 +73,21 @@ assert.ok(exampleDom.window.document.querySelector('footer a[href$="#starter-ord
 assert.ok(exampleDom.window.document.querySelector('button#tide-quote-button[type="button"]'), 'Example demonstrates a non-submitting inquiry preview');
 assert.ok(exampleDom.window.document.querySelector('input[type="range"]'), 'Example supports a keyboard-operable comparison');
 exampleDom.window.close();
+// Demo appearance must survive a failed linked stylesheet request.
+for (const [demo, css] of [
+  ['starter-tide-and-torque.html', 'tide-motion.css'],
+  ['starter-bloom-room.html', 'afterglow-bloom.css'],
+  ['starter-first-light.html', 'afterglow-coffee.css'],
+  ['systems-fieldflow.html', 'fieldflow-motion.css'],
+]) {
+  const doc = new JSDOM(read(demo));
+  const sheet = doc.window.document.querySelector('style[data-demo-css]');
+  assert.equal(sheet?.getAttribute('data-demo-css'), css, demo + ' embeds its primary stylesheet');
+  assert.equal(sheet.textContent.trim(), read(css).trim(), demo + ' uses the exact canonical stylesheet');
+  assert.equal(doc.window.document.querySelectorAll('link[rel="stylesheet"]').length, 0, demo + ' does not require a separate stylesheet fetch');
+  doc.window.close();
+}
+
 assert.ok(dom.window.document.getElementById('lc-pathway-custom'), 'Custom projects keep their own path');
 const disclosures = [...dom.window.document.querySelectorAll('details.launch-options')];
 assert.equal(disclosures.length, 2);
