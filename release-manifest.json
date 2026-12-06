@@ -1,19 +1,25 @@
 {
-  "releaseName": "otp-starter-fast-path-release",
-  "baseProductionCommit": "89e9240928e8274f23cd5f2f6157efd9b70a03a3",
+  "releaseName": "otp-afterglow-2026-12-06",
+  "baseProductionCommit": "8c9e463fa22815104d18ad58191b1f12ae3c9c52",
   "includedFiles": [
+    "afterglow-bloom-collection.webp",
+    "afterglow-bloom.css",
+    "afterglow-bloom.js",
+    "afterglow-bloom.webp",
+    "afterglow-cards.css",
+    "afterglow-coffee.css",
+    "afterglow-coffee.js",
+    "afterglow-coffee.webp",
+    "afterglow-fieldflow.js",
+    "afterglow-tide.webp",
     "fieldflow-motion.css",
     "index.html",
-    "launch.css",
     "launch.html",
-    "launch.js",
     "release-manifest.json",
-    "scripts/prod_full_sweep.js",
     "starter-bloom-room.html",
     "starter-first-light.html",
     "starter-tide-and-torque.html",
     "systems-fieldflow.html",
-    "tests/homepage_visual_contract.test.js",
     "tests/launch_storefront_contract.test.js",
     "tide-motion.css",
     "tide-motion.js"
@@ -30,65 +36,49 @@
   ],
   "testsRun": [
     {
-      "command": "node --check launch.js; node --check tide-motion.js; git diff --check production..candidate",
-      "status": "passed"
-    },
-    {
       "command": "npm run contracts:verify",
-      "status": "passed (4 pinned contracts, offline)"
-    },
-    {
-      "command": "node tests/launch_storefront_contract.test.js",
-      "status": "passed"
-    },
-    {
-      "command": "node tests/homepage_visual_contract.test.js",
-      "status": "passed (asserts reviewed CTA copy and exact direct Starter target)"
-    },
-    {
-      "command": "node tests/bookings_contract.test.js; node tests/portal_route_contract.test.js; node tests/theme.test.js; node tests/release_scope_validation.test.js",
-      "status": "passed"
+      "status": "passed (4 pinned contracts)"
     },
     {
       "command": "npm run security:scan",
-      "status": "passed (481 tracked files, then rerun on final scope)"
+      "status": "passed (491 source files)"
     },
     {
       "command": "npm run build:speed-insights",
-      "status": "passed (tracked bundle unchanged)"
+      "status": "passed (no tracked drift)"
     },
     {
-      "command": "OTP_SWEEP_HTTP_ONLY=1 node scripts/prod_full_sweep.js",
-      "status": "passed (62/62 public read-only checks; no signed-in evidence claimed)"
-    },
-    {
-      "command": "npm run qa:preview:sweep",
-      "status": "passed (same signed-in script via verification-only CI run 47588876179; 62/62 public, 5/5 authenticated read-only; direct isolated sandbox readiness passed)"
+      "command": "git diff --check; node --check Tide, Bloom, Coffee, FieldFlow scripts",
+      "status": "passed"
     },
     {
       "command": "npm test",
-      "status": "passed (GitHub Actions 47589599931 with no credentials or network except private loopback)"
+      "status": "passed (GitHub Actions 47590877496, network namespace with private loopback only and no credentials)"
     },
     {
-      "command": "npm run master_test:ci (preflight split into isolated master suite and its two live-only probes)",
-      "status": "passed (same master suite isolated, and both exact protected QA-only live probes ran and passed separately; protected Production Release reruns the full command in CI)"
+      "command": "npm run master_test:ci (preflight split into isolated master suite and protected live probes)",
+      "status": "passed (same suite passed offline; both reviewed QA-only live probes passed separately after readiness check; guarded workflow reruns the full command)"
+    },
+    {
+      "command": "npm run qa:preview:sweep",
+      "status": "passed (GitHub Actions 47590877489, verification-only signed-in sweep of fixed QA)"
     },
     {
       "command": "npm run test:e2e",
-      "status": "passed (70/70 in private loopback, GitHub Actions 47589564093)"
+      "status": "passed (GitHub Actions 47590878243, isolated Chromium and no live data)"
     }
   ],
   "browserQa": {
     "status": "passed",
-    "summary": "Exact protected preview desktop/mobile matrices including dark/light and direct review, iPhone Safari screenshot confirms visible $199 and Stripe CTA. Isolated Playwright 70/70 covered route navigation, custom booking, review, checkout failure and mobile overflow. Protected Preview portal and OS routes checked; separate real Stripe Sandbox payment returned to hosted confirmation with receipt and active Client HQ. No live payments or customer writes."
+    "summary": "Before/after captures; exact preview verified at desktop, tablet and mobile WebKit with no overflow or uncaught errors. Per-demo keyboard/touch and no-submit interactions checked, unchanged $199 order review and FieldFlow custom labeling. Browser suite passed under isolated Chromium. Mobile emulation, not a physical AFTERGLOW hardware test."
   },
   "authenticatedSweep": {
     "status": "passed",
-    "summary": "Protected permanent QA, read-only, GitHub Actions 47588876179. 5/5 signed-in endpoint checks. No production credentials or mutations were used."
+    "summary": "Read-only fixed protected QA verification, GitHub Actions 47590877489. No customer writes or real payments."
   },
   "deploymentTarget": {
     "project": "otp-site",
-    "previewUrl": "https://otp-site-6gbntj9tf-only-true-perspective.vercel.app",
+    "previewUrl": "https://otp-site-f2x2urnp6-only-true-perspective.vercel.app",
     "aliases": [
       "https://www.onlytrueperspective.tech",
       "https://onlytrueperspective.tech"
