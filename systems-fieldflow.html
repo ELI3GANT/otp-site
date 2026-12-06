@@ -1,49 +1,117 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>FieldFlow Dispatch | OTP Custom Systems demo</title><style>
-*{box-sizing:border-box}body{margin:0;background:#09131e;color:#edf6fb;font:16px/1.5 system-ui,sans-serif}p,h1,h2,h3{margin:0}a{color:#9bf8dc}button,select,input{font:inherit}button,input{min-height:44px}.wrap{max-width:1120px;margin:auto;padding:20px max(16px,4vw) 40px}.top,.bar,.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.top{padding:12px max(16px,4vw);background:#132434;color:#d3e4ef;font-size:.85rem}.hero{padding:clamp(22px,4vw,55px) 0 22px}.hero h1{font-size:clamp(2.45rem,7vw,6.4rem);letter-spacing:-.075em;line-height:.93}.tag{display:inline-flex;color:#9bf8dc;border:1px solid #3b7168;border-radius:999px;padding:4px 10px;font-weight:700;font-size:.8rem;margin-bottom:12px}.hero p,.hint,.meta{color:#bacfdd;margin-top:8px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:6px 0 15px}.stat,.desk,.job{background:#102331;border:1px solid #39536a;border-radius:13px}.stat{padding:12px;color:#c7d9e6;font-size:.83rem;overflow-wrap:anywhere}.stat strong{display:block;font-size:clamp(1.48rem,4vw,2.9rem);letter-spacing:-.065em;color:#9bf8dc;line-height:1}.desk{padding:clamp(12px,3vw,23px)}.bar{align-items:end}.search{display:grid;gap:4px;font-size:.86rem;color:#d7e6ed;width:min(100%,275px);font-weight:650}.search input{width:100%;color:#eef5fa;background:#0a1926;border:1px solid #4f6a7d;border-radius:8px;padding:5px 11px}.queue{display:grid;gap:8px;margin-top:13px}.job{background:#0d1b28;padding:11px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center}.job h3{font-size:.96rem}.meta{font-size:.8rem;margin-top:3px}.status{font-size:.83rem;font-weight:750}.status[data-status="Complete"]{color:#9bf8dc}.status[data-status="New"]{color:#f5d09d}.status[data-status="Assigned"]{color:#bdd9f8}.status[data-status="In progress"]{color:#c9baf8}button{padding:6px 11px;border-radius:8px;border:1px solid #5d8a8c;background:#16333d;color:#e8fffa;font-weight:700;cursor:pointer;white-space:nowrap}button:disabled{opacity:.55;cursor:default}.feedback{min-height:24px;color:#a0f5dc;font-size:.88rem;margin-top:8px}.foot{margin-top:18px;color:#bad0dc;padding-top:12px}.button{min-height:44px;display:inline-flex;align-items:center;background:#9bf8dc;color:#082018;text-decoration:none;padding:9px 14px;border-radius:8px;font-weight:800}a:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid #9bf8dc;outline-offset:3px}[hidden]{display:none!important}@media(max-width:480px){.job{grid-template-columns:1fr auto;gap:4px 8px}.job>div{grid-column:1/-1}.meta{margin:0}.job button{justify-self:end}.hero{padding-top:16px}.bar{gap:7px}.search{width:100%}}
-</style><meta name="description" content="Fictional read-only field service dispatch concept with browser-local interaction."><link rel="stylesheet" href="fieldflow-motion.css"></head><body class="layout-dashboard"><header class="top"><span><strong>OTP Systems</strong> · Fictional interactive demo</span><a href="/launch#starter-examples">Back to OTP Launch</a></header><main class="wrap"><article class="page" id="page-home"><div class="hero"><span class="tag">Field service operations</span><h1>FieldFlow Dispatch</h1><p>From the first assignment to the finished job, see exactly where work stands.</p><a class="field-jump" href="#queue-desk">Try the dispatch board <span aria-hidden="true">↓</span></a><div class="field-graphic" aria-hidden="true"><svg viewBox="0 0 400 180"><path d="M6 147H90Q108 147 108 129V76Q108 58 126 58H220Q239 58 239 76V112Q239 131 257 131H319Q337 131 337 111V22"/><circle cx="108" cy="77" r="9"/><circle cx="239" cy="87" r="9"/><circle cx="337" cy="22" r="9"/></svg></div></div><div class="stats" aria-label="Sample queue counts"><div class="stat"><strong>2</strong>New</div><div class="stat"><strong>2</strong>In motion</div><div class="stat"><strong>1</strong>Completed</div></div><section class="desk" id="queue-desk"><div class="bar"><div><h2>Dispatch queue</h2><p class="hint">Try the steps yourself. These jobs are synthetic.</p></div><label class="search" for="dispatch-search">Find a sample job<input id="dispatch-search" type="search" placeholder="Try north or thermostat" autocomplete="off"></label></div><div class="stage-list" aria-label="Workflow stages"><span>01 · New</span><span>02 · Assigned</span><span>03 · In progress</span><span>04 · Complete</span></div><div class="queue"><div class="job" data-index="0" data-initial="0"><div><h3>Replace thermostat</h3><p class="meta">North route</p></div><span class="status">New</span><button type="button" aria-label="Advance Replace thermostat">Advance</button></div><div class="job" data-index="1" data-initial="1"><div><h3>Inspect rooftop unit</h3><p class="meta">East route</p></div><span class="status">Assigned</span><button type="button" aria-label="Advance Inspect rooftop unit">Advance</button></div><div class="job" data-index="2" data-initial="2"><div><h3>Seasonal tune-up</h3><p class="meta">South route</p></div><span class="status">In progress</span><button type="button" aria-label="Advance Seasonal tune-up">Advance</button></div><div class="job" data-index="3" data-initial="3"><div><h3>Drain line cleared</h3><p class="meta">West route</p></div><span class="status">Complete</span><button type="button" aria-label="Advance Drain line cleared">Advance</button></div><div class="job" data-index="0" data-initial="0"><div><h3>Service call follow-up</h3><p class="meta">North route</p></div><span class="status">New</span><button type="button" aria-label="Advance Service call follow-up">Advance</button></div><p id="dispatch-empty" hidden="">No sample jobs match that search.</p></div><p id="dispatch-feedback" class="feedback" role="status"></p><button type="button" id="dispatch-reset">Reset sample queue</button></section><div class="foot"><div><strong>No live jobs or customer data.</strong><p>Changes only last on this page and never leave your browser.</p></div><a class="button" href="/start-project?source=systems-demo&amp;mode=proposal">Request a custom systems quote</a></div></article></main><script>
-(() => {
-  const states=['New','Assigned','In progress','Complete'];
-  const cards=[...document.querySelectorAll('.job')];
-  const search=document.querySelector('#dispatch-search');
-  const output=document.querySelector('#dispatch-feedback');
-  const empty=document.querySelector('#dispatch-empty');
-  const advance=['Assign','Start','Complete','Done'];
-  const update = () => {
-    const q=search.value.trim().toLowerCase();
-    let visible=0, active=0, news=0, done=0;
-    cards.forEach(card => {
-      const i=Number(card.dataset.index);
-      const status=card.querySelector('.status');
-      const button=card.querySelector('button');
-      status.textContent=status.dataset.status=states[i];
-      button.textContent=advance[i];
-      button.setAttribute('aria-label',advance[i]+' '+card.querySelector('h3').textContent);
-      card.style.setProperty('--progress',((i+1)*25)+'%');
-      card.dataset.stage=String(i);
-      button.disabled=i===3;
-      card.hidden=!(card.querySelector('h3').textContent+' '+card.querySelector('.meta').textContent+' '+states[i]).toLowerCase().includes(q);
-      if(!card.hidden) visible++;
-      if(i===0) news++; else if(i===3) done++; else active++;
-    });
-    empty.hidden=visible!==0;
-    [news,active,done].forEach((n,i)=>{document.querySelectorAll('.stat strong')[i].textContent=n;});
-  };
-  cards.forEach(card=>card.querySelector('button').addEventListener('click',()=>{
-    const i=Number(card.dataset.index);
-    if(i>=3) return;
-    card.dataset.index=i+1;
-    update();
-    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches && card.animate) card.animate([{transform:'translateX(0)'},{transform:'translateX(4px)'},{transform:'translateX(0)'}],{duration:290,easing:'ease-out'});
-    output.textContent=card.querySelector('h3').textContent+' moved to '+states[i+1]+'.';
-    if(card.hidden||i===2) search.focus();
-  }));
-  search.addEventListener('input',update);
-  document.querySelector('#dispatch-reset').addEventListener('click',()=>{
-    search.value='';
-    cards.forEach(card=>card.dataset.index=card.dataset.initial);
-    update();
-    output.textContent='Sample queue reset.';
-  });
-  update();
-})();
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#091526">
+  <meta name="description" content="FieldFlow is a fictional dispatch demo. Explore an example workflow using sample data that never leaves this page.">
+  <title>FieldFlow Dispatch | OTP Custom Systems demo</title>
+  <link rel="stylesheet" href="/fieldflow-motion.css">
+  <script defer src="/afterglow-fieldflow.js"></script>
+</head>
+<body class="layout-dashboard">
+  <a class="skip" href="#queue-desk">Skip to dispatch queue</a>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a4 4 0 0 0 0-8h-4a2 2 0 1 1 0-4h6"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 12l2-7h12l2 7v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 12h5l1 3h4l1-3h5"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h5l3-6 3 12 2-6h5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H6m5-5-5 5 5 5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.3 6-11a6 6 0 0 0-12 0c0 5.7 6 11 6 11z"/><circle cx="12" cy="10" r="2"/></symbol>
+  </svg>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="#overview" aria-label="FieldFlow overview"><span class="brand-icon"><svg class="icon"><use href="#i-route"/></svg></span><span>fieldflow<span class="brand-period">.</span><small>OPERATIONS CONSOLE</small></span></a>
+      <div class="top-links"><span class="sample-badge"><i></i> Sample data</span><a class="back" href="/launch#starter-examples"><svg class="icon"><use href="#i-back"/></svg> <span>Back to OTP Launch</span></a></div>
+    </div>
+  </header>
+  <main class="wrap" id="overview">
+    <article class="page" id="page-home">
+      <section class="hero" aria-labelledby="fieldflow-title">
+        <div class="hero-copy">
+          <span class="eyebrow"><span></span> OTP CUSTOM SYSTEMS · INTERACTIVE DEMO</span>
+          <h1 id="fieldflow-title">Dispatch<span>.</span></h1>
+          <p>Turn incoming service calls into assigned and completed jobs, all in one queue.</p>
+          <a class="field-jump" href="#queue-desk">Try the dispatch board <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <figure class="route-map" aria-label="Illustrated sample routes, not a live map">
+          <svg class="route-diagram" viewBox="0 0 400 225" aria-hidden="true">
+            <defs>
+              <pattern id="map-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M 28 0 L 0 0 0 28"/></pattern>
+              <linearGradient id="route-color"><stop stop-color="#31d5fb"/><stop offset="1" stop-color="#716fff"/></linearGradient>
+            </defs>
+            <rect width="400" height="225" class="map-grid-fill" fill="url(#map-grid)"/>
+            <path class="map-streets" d="M0 55h88q15 0 15 15v155m33 0v-38q0-18 18-18h247m-215 56V83q0-19 20-19h194M0 137h42q16 0 16 16v72M304 0v225M355 0v225M0 100h400"/>
+            <path class="route-line" d="M37 176h46q20 0 20-20V89q0-26 26-26h110q25 0 25 25v32q0 20 21 20h66" stroke="url(#route-color)"/>
+            <circle class="map-point" cx="37" cy="176" r="7"/><circle class="map-point hot" cx="177" cy="63" r="7"/><circle class="map-point end" cx="351" cy="140" r="7"/>
+            <circle class="map-ring" cx="177" cy="63" r="16"/>
+          </svg>
+          <figcaption><span><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Sample route map</span><span>No GPS data</span></figcaption>
+        </figure>
+      </section>
+      <div class="stats" aria-label="Sample queue counts">
+        <div class="stat"><span class="metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-inbox"/></svg></span><div><strong>2</strong><span>New</span></div></div>
+        <div class="stat"><span class="metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-pulse"/></svg></span><div><strong>2</strong><span>In motion</span></div></div>
+        <div class="stat"><span class="metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><div><strong>1</strong><span>Completed</span></div></div>
+      </div>
+      <section class="desk" id="queue-desk" aria-labelledby="queue-title">
+        <div class="bar">
+          <div><span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg> DISPATCH WORKSPACE</span><h2 id="queue-title">Job queue</h2></div>
+          <label class="search" for="dispatch-search"><span>Find a sample job</span><span class="input-wrap"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="dispatch-search" type="search" placeholder="Job, route, or ID" autocomplete="off"></span></label>
+        </div>
+        <div class="controls">
+          <div class="stage-list" role="group" aria-label="Filter by job status">
+            <button type="button" aria-pressed="true" data-filter="all">All <span>5</span></button>
+            <button type="button" aria-pressed="false" data-filter="0">New <span>2</span></button>
+            <button type="button" aria-pressed="false" data-filter="1">Assigned <span>1</span></button>
+            <button type="button" aria-pressed="false" data-filter="2">In progress <span>1</span></button>
+            <button type="button" aria-pressed="false" data-filter="3">Complete <span>1</span></button>
+          </div>
+          <p id="dispatch-count" class="count">Showing 5 of 5</p>
+        </div>
+        <div class="queue">
+          <article class="job" data-index="0" data-stage="0" data-initial="0" data-id="FF-1048">
+            <div class="job-main"><span class="job-icon"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg></span><div><span class="job-id">FF-1048</span><h3>Replace thermostat</h3><p class="meta">North route <span aria-hidden="true">·</span> <span data-crew>Not assigned</span></p></div></div>
+            <span class="status" data-status="New">New</span>
+            <button type="button" class="advance" aria-label="Assign Replace thermostat"><span>Assign</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </article>
+          <article class="job" data-index="1" data-stage="1" data-initial="1" data-id="FF-1047">
+            <div class="job-main"><span class="job-icon"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg></span><div><span class="job-id">FF-1047</span><h3>Inspect rooftop unit</h3><p class="meta">East route <span aria-hidden="true">·</span> <span data-crew>Crew Alpha</span></p></div></div>
+            <span class="status" data-status="Assigned">Assigned</span>
+            <button type="button" class="advance" aria-label="Start Inspect rooftop unit"><span>Start</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </article>
+          <article class="job" data-index="2" data-stage="2" data-initial="2" data-id="FF-1045">
+            <div class="job-main"><span class="job-icon"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg></span><div><span class="job-id">FF-1045</span><h3>Seasonal tune-up</h3><p class="meta">South route <span aria-hidden="true">·</span> <span data-crew>Crew Bravo</span></p></div></div>
+            <span class="status" data-status="In progress">In progress</span>
+            <button type="button" class="advance" aria-label="Complete Seasonal tune-up"><span>Complete</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </article>
+          <article class="job" data-index="3" data-stage="3" data-initial="3" data-id="FF-1041">
+            <div class="job-main"><span class="job-icon"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg></span><div><span class="job-id">FF-1041</span><h3>Drain line cleared</h3><p class="meta">West route <span aria-hidden="true">·</span> <span data-crew>Crew Delta</span></p></div></div>
+            <span class="status" data-status="Complete">Complete</span>
+            <button type="button" class="advance" aria-label="Done Drain line cleared" disabled><span>Done</span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></button>
+          </article>
+          <article class="job" data-index="0" data-stage="0" data-initial="0" data-id="FF-1050">
+            <div class="job-main"><span class="job-icon"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg></span><div><span class="job-id">FF-1050</span><h3>Service call follow-up</h3><p class="meta">North route <span aria-hidden="true">·</span> <span data-crew>Not assigned</span></p></div></div>
+            <span class="status" data-status="New">New</span>
+            <button type="button" class="advance" aria-label="Assign Service call follow-up"><span>Assign</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </article>
+          <p id="dispatch-empty" class="empty" hidden>No sample jobs match those filters.</p>
+        </div>
+        <div class="desk-footer">
+          <p id="dispatch-feedback" class="feedback" role="status">Pick a job to try assigning, starting, or completing it.</p>
+          <div class="desk-actions"><button type="button" id="dispatch-undo" disabled>Undo last move</button><button type="button" id="dispatch-reset">Reset sample queue</button></div>
+        </div>
+      </section>
+      <footer class="foot">
+        <div><strong>Custom system, quoted separately</strong><p>Fictional sample jobs, not live customer data. Changes are temporary and never leave this page. Not included in the $199 Starter Website.</p></div>
+        <a class="button" href="/start-project?source=systems-demo&amp;mode=proposal">Request a custom systems quote <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

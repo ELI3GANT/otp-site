@@ -70,6 +70,8 @@ assert.match(read('index.html'), /\/launch\?source=homepage-hero&amp;service=sta
 assert.match(launchHtml, /'starter-black-card','start-project','homepage-hero','homepage-cta'/);
 assert.ok(exampleHtml.includes('Fictional $199 Starter example'));
 assert.ok(exampleDom.window.document.querySelector('footer a[href$="#starter-order"]'));
+assert.ok(exampleDom.window.document.querySelector('button#tide-quote-button[type="button"]'), 'Example demonstrates a non-submitting inquiry preview');
+assert.ok(exampleDom.window.document.querySelector('input[type="range"]'), 'Example supports a keyboard-operable comparison');
 exampleDom.window.close();
 assert.ok(dom.window.document.getElementById('lc-pathway-custom'), 'Custom projects keep their own path');
 const disclosures = [...dom.window.document.querySelectorAll('details.launch-options')];
@@ -278,7 +280,11 @@ proofDom.window.OTP_LAUNCH_CATALOG = catalog;
 proofDom.window.eval(read('launch-proof-components.js'));
 proofDom.window.eval(read('launch.js'));
 assert.ok(proofDom.window.document.querySelector('.starter-proof img.starter-example-photo'), 'Launch shows the Starter example in its hero');
-assert.ok(exampleHtml.includes('Try the inquiry button'), 'Example demonstrates the inquiry path');
+const homeCatalog = new JSDOM(read('index.html')).window.document.querySelector('#home-examples');
+assert.deepEqual([...homeCatalog.querySelectorAll('.af-card')].map(card => card.getAttribute('href')), [
+    '/starter-tide-and-torque.html', '/starter-bloom-room.html', '/starter-first-light.html', '/systems-fieldflow.html'
+]);
+assert.ok(homeCatalog.querySelector('.af-field').textContent.includes('Not part of the $199 Starter'));
 assert.ok(proofDom.window.document.querySelector('#launch-compare-stage input[type="range"]'), 'Launch renders Before/After interactive comparison');
 proofDom.window.close();
 console.log('   OK: OTP LAUNCH V1.3 visual proof, distinct card imagery & device framing');
