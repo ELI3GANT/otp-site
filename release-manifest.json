@@ -1,9 +1,10 @@
 {
-  "releaseName": "otp-tide-content-versioned-script-2026-12-06",
-  "baseProductionCommit": "a36ee002a46b51b7a1379031eaceac87961dba96",
+  "releaseName": "otp-starter-checkout-expiry-recovery-2026-12-06",
+  "baseProductionCommit": "6c8c713eae021f2dbc4bc80abba2dc36e436b816",
   "includedFiles": [
+    "launch.html",
+    "launch.js",
     "release-manifest.json",
-    "starter-tide-and-torque.html",
     "tests/launch_storefront_contract.test.js"
   ],
   "excludedDirtyFiles": [],
@@ -19,40 +20,39 @@
   "testsRun": [
     {
       "command": "npm test",
-      "status": "passed (exact candidate source in isolated GitHub Actions 47597714551)"
+      "status": "passed (isolated exact candidate code; no live mutations)"
     },
     {
       "command": "npm run security:scan",
-      "status": "passed (candidate source)"
+      "status": "passed (isolated exact candidate code; no live mutations)"
     },
     {
       "command": "npm run build:speed-insights",
-      "status": "passed (candidate; no tracked drift)"
+      "status": "passed (isolated exact candidate code; no live mutations)"
     },
     {
       "command": "npm run master_test:ci",
-      "status": "passed on current production base in 47597223642; guard reruns before deploying candidate"
+      "status": "pending"
     },
     {
       "command": "npm run qa:preview:sweep",
-      "status": "passed on unchanged integration code in 47597223642; guard reruns before deploying candidate"
+      "status": "pending"
     },
     {
-      "command": "git diff --check; node --check tide-motion.js",
-      "status": "passed"
+      "command": "git diff --check; node --check launch.js",
+      "status": "passed (isolated exact candidate code; no live mutations)"
     }
   ],
   "browserQa": {
     "status": "passed",
-    "summary": "Verified four demo layouts with CSS requests blocked and Tide comparison and non-sending quote preview in mobile WebKit. Browser used exact candidate Tide HTML and fetched the content-versioned script from the live CDN, which returned exact source."
+    "summary": "Integrated actual Site PR #30 launch assets and OTP OS 5fb198d in memory with fully synthetic Stripe; open, provider-confirmed expired with one explicit retry, and paid/no reissue passed for iPhone WebKit and desktop Chromium (6/6). Browser emulation, not a physical iPhone; hosted Sandbox pairing remains pending."
   },
   "authenticatedSweep": {
-    "status": "passed",
-    "summary": "Signed-in read-only checks passed on same integration code in 47597223642. Protected release reruns auth checks before publishing."
+    "status": "pending",
+    "summary": "Require exact candidate environment and authenticated, read-only QA gate. Existing feature/nexus preview results are not evidence for this candidate."
   },
   "deploymentTarget": {
     "project": "otp-site",
-    "previewUrl": "https://otp-site-nn2rkqppg-only-true-perspective.vercel.app",
     "aliases": [
       "https://www.onlytrueperspective.tech",
       "https://onlytrueperspective.tech"
@@ -70,5 +70,5 @@
       "/systems-fieldflow.html"
     ]
   },
-  "releaseIsolation": "Fresh detached worktree from last verified production. No files taken from either primary checkout. OTP OS tracked status was clean; broad primary OTP site status did not return within the bounded audit."
+  "releaseIsolation": "Detached checkout from exact public production with one isolated checkout change. OTP OS compatible candidate rolls out first. Never submitted a production checkout during QA."
 }
