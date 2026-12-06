@@ -69,12 +69,12 @@ const songWars = projects.find((project) => project.id === 'song-wars');
 const hyh = projects.find((project) => project.id === 'hyh-architecture-design');
 const floorops = projects.find((project) => project.id === 'floorops');
 const floivation = projects.find((project) => project.id === 'floivation');
-assert.ok(floorops, 'FloorOps appears in the Archive');
+assert.ok(floorops, 'FloorOps project record stays available');
 assert.ok(floivation && floivation.status === 'Live', 'FLOIVATION is live client work with ongoing updates');
 assert.strictEqual(floivation.caseStudyUrl, '/projects/floivation', 'FLOIVATION archive card opens the public case study');
 assert.ok(archive.includes('data-project-id="floivation"') && archive.includes('href="/projects/floivation"'), 'static Archive includes a no-JavaScript FLOIVATION case-study card');
 const staticOrder = [...archive.matchAll(/<article class="archive-case-study-card[^>]*" data-project-id="([^"]+)"/g)].map((match) => match[1]);
-assert.deepStrictEqual(staticOrder, ['floivation', 'hyh-architecture-design', 'weatheros', 'floorops', 'otp-os', 'otp-fixline', 'protocol', 'song-wars'], 'static Archive starts with the newest FLOIVATION client work');
+assert.deepStrictEqual(staticOrder, ['floivation', 'hyh-architecture-design', 'weatheros', 'otp-os', 'otp-fixline', 'protocol', 'song-wars'], 'static Archive starts with the newest FLOIVATION client work');
 assert.ok(archive.includes('class="archive-case-study-card is-featured" data-project-id="floivation"'), 'FLOIVATION leads the archive as the featured newest project');
 assert.ok(archive.includes('class="archive-project-newest">Newest</span>'), 'FLOIVATION is clearly marked newest');
 assert.ok(archiveClient.includes("const order = ['floivation', 'hyh-architecture-design'"), 'client renderer uses the same newest-first order');
@@ -84,7 +84,7 @@ assert.deepStrictEqual(archiveList.itemListElement.slice(0, 2).map((item) => ite
 assert.ok(archiveClient.includes("floivation: 'A digital home"), 'client-side Archive keeps the FLOIVATION description');
 assert.strictEqual(floorops.heroImage.src, '/images/warehouse/handheld-barcode-scanning.jpg', 'FloorOps uses a warehouse scanner photo rather than the parent-company logo');
 assert.strictEqual(floorops.heroFit, 'cover', 'FloorOps photograph fills the Archive thumbnail');
-assert.ok(archive.includes('archive-floorops-mini-panel'), 'pre-rendered FloorOps card contains the simulated DockGuard workflow preview');
+assert.ok(!archive.includes('archive-floorops-mini-panel'), 'static Archive does not render unlisted FloorOps');
 assert.ok(archiveClient.includes('archive-floorops-mini-panel'), 'client-side renderer preserves the new FloorOps product interface');
 assert.ok(archiveStyles.includes('.archive-floorops-scene {'), 'Archive provides responsive styling for the bespoke FloorOps cover');
 
@@ -171,16 +171,14 @@ dom.window.eval(archiveClient);
 const renderedDocument = dom.window.document;
 const flooropsCard = renderedDocument.querySelector('[data-project-id="floorops"]');
 const floivationCard = renderedDocument.querySelector('[data-project-id="floivation"]');
-assert.ok(flooropsCard, 'runtime includes FloorOps');
-assert.ok(flooropsCard.querySelector('.archive-project-media img').src.endsWith('/images/warehouse/handheld-barcode-scanning.jpg'), 'runtime uses the correct warehouse photograph');
-assert.ok(flooropsCard.querySelector('.archive-floorops-bigline')?.textContent.includes('CLEAR THE DOCK.'), 'runtime includes FloorOps branded preview headline');
-assert.strictEqual(flooropsCard.querySelectorAll('.archive-floorops-mini-row').length, 3, 'runtime shows three illustrative workflow steps');
+assert.equal(flooropsCard, null, 'runtime Archive does not reintroduce unlisted FloorOps');
 assert.strictEqual(floivationCard.querySelector('.archive-project-action-primary').textContent, 'Read Case Study ↗', 'FLOIVATION keeps its custom case-study action in the rendered Archive card');
-assert.ok(archive.includes('archive.css?v=20261112-floivation-newest-v1') && archive.includes('archive.js?v=20261112-floivation-newest-v1'), 'Archive refreshes its newest-first project layout assets');
+assert.ok(archive.includes('archive.css?v=20261112-floivation-newest-v1') && archive.includes('archive.js?v=20261206-public-focus-v1'), 'Archive refreshes its newest-first project layout assets');
 
-assert.strictEqual(renderedDocument.querySelectorAll('.archive-case-study-card').length, projects.length, 'runtime renders every project');
-assert.strictEqual(renderedDocument.querySelectorAll('.archive-project-action-primary').length, projects.length, 'runtime renders one primary action per project');
-assert.strictEqual(renderedDocument.querySelectorAll('.archive-project-action-conversion').length, projects.length, 'runtime renders one booking conversion action per project');
+const publicProjects = projects.filter(project => project.id !== 'floorops');
+assert.strictEqual(renderedDocument.querySelectorAll('.archive-case-study-card').length, publicProjects.length, 'runtime renders every public project');
+assert.strictEqual(renderedDocument.querySelectorAll('.archive-project-action-primary').length, publicProjects.length, 'runtime renders one primary action per project');
+assert.strictEqual(renderedDocument.querySelectorAll('.archive-project-action-conversion').length, publicProjects.length, 'runtime renders one booking conversion action per project');
 const ids = () => [...renderedDocument.querySelectorAll('[data-project-id]')].map(card => card.dataset.projectId);
 const set = (key, value) => {
   const control = renderedDocument.querySelector(`[data-archive-${key}]`);
@@ -200,18 +198,18 @@ assert.deepStrictEqual(ids(), []);
 assert.strictEqual(renderedDocument.querySelector('[data-archive-empty]').hidden, false, 'empty search explains zero results');
 assert.match(renderedDocument.querySelector('[data-archive-result-count]').textContent, /^00/);
 reset();
-assert.strictEqual(ids().length, projects.length, 'reset restores whole catalog');
+assert.strictEqual(ids().length, publicProjects.length, 'reset restores public catalog');
 assert.strictEqual(renderedDocument.querySelector('[data-archive-empty]').hidden, true);
 for (const key of ['search', 'category', 'technology', 'year', 'status']) assert.equal(renderedDocument.querySelector(`[data-archive-${key}]`).value, '', 'reset clears ' + key);
 for (const button of renderedDocument.querySelectorAll('[data-archive-collection]')) {
   button.click();
   assert.equal(button.getAttribute('aria-pressed'), 'true');
   const collection = button.dataset.archiveCollection;
-  const expected = projects.filter(project => collection === 'Everything' || (collection === 'Creative' ? project.collections.some(c => ['Music', 'Events'].includes(c)) : project.collections.includes(collection)));
+  const expected = publicProjects.filter(project => collection === 'Everything' || (collection === 'Creative' ? project.collections.some(c => ['Music', 'Events'].includes(c)) : project.collections.includes(collection)));
   assert.deepStrictEqual(ids().sort(), expected.map(project => project.id).sort(), collection + ' shows correct projects');
 }
 reset();
-for (const project of projects) {
+for (const project of publicProjects) {
   const card = renderedDocument.querySelector(`[data-project-id="${project.id}"]`);
   assert.equal(card.querySelector('.archive-project-action-primary').getAttribute('href'), new URL(project.id === 'song-wars' ? '/songwars#winner' : project.caseStudyUrl, dom.window.location.origin).href);
   assert.equal(card.querySelector('.archive-project-action-conversion').getAttribute('href'), new URL(project.bookingUrl, dom.window.location.origin).href);
@@ -253,6 +251,6 @@ const unsafeProjects = projects.map(p => ({ ...p, title: '<img src=x onerror=ale
 hostile.window.OTP_PROJECT_LIBRARY = { ...library, getProjects: () => unsafeProjects };
 hostile.window.eval(archiveClient);
 assert.equal(hostile.window.document.querySelectorAll('[href^="javascript:"], [href^="data:"], [src^="javascript:"], [onerror]').length, 0, 'unsafe project URLs and markup cannot execute');
-assert.equal(hostile.window.document.querySelectorAll('.archive-project-action-primary[aria-disabled="true"]').length, projects.length);
+assert.equal(hostile.window.document.querySelectorAll('.archive-project-action-primary[aria-disabled="true"]').length, publicProjects.length);
 hostile.window.close();
 console.log('Archive filtering, safe rendering and eight project detail contracts passed.');

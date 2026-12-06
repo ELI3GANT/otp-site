@@ -308,7 +308,7 @@
     if (launchProof && launchMedia) {
       els.proofGrid.className = 'launch-proof-reel-wrap';
       launchProof.renderPortfolioReel(els.proofGrid, {
-        assetIds: ['floivation-desktop', 'floorops-platform', 'evehalo-ios', 'vault-ios', 'otp-studio-ios', 'weatheros-suite']
+        assetIds: ['floivation-desktop', 'otp-os-control', 'evehalo-ios', 'vault-ios', 'otp-studio-ios', 'weatheros-suite']
       });
       return;
     }

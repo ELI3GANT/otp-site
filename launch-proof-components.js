@@ -376,7 +376,7 @@
 
     const presets = options.presets || [
       { id: 'websites', label: 'Websites', desktopId: 'floivation-desktop', mobileId: 'floivation-mobile' },
-      { id: 'apps', label: 'Apps & Tools', desktopId: 'floorops-platform', mobileId: 'evehalo-ios' },
+      { id: 'apps', label: 'Apps & Tools', desktopId: 'otp-os-control', mobileId: 'evehalo-ios' },
       { id: 'systems', label: 'Music & Hubs', desktopId: 'otp-os-control', mobileId: 'vault-ios' },
       { id: 'studio', label: 'OTP Studio', desktopId: 'otp-site-experience', mobileId: 'otp-studio-ios' }
     ];

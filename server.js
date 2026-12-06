@@ -2625,6 +2625,16 @@ app.use(['/_next', '/_next/*'], async (req, res) => {
 
 app.use(['/fixline', '/fixline/*'], proxyFixlineApp);
 
+// Keep pre-hydration links in the existing FloorOps integration functional.
+app.get(/^\/(?:demo(?:\/showcase)?|solutions|pricing|request-demo|contact)\/?$/, (req, res) => {
+    const incoming = new URL(req.originalUrl, 'https://www.onlytrueperspective.tech');
+    const allowed = new Set(['/demo', '/demo/showcase', '/solutions', '/pricing', '/request-demo', '/contact']);
+    const route = incoming.pathname.replace(/\/$/, '');
+    if (!allowed.has(route)) return res.sendStatus(404);
+    res.set('Cache-Control', 'no-store');
+    return res.redirect(302, '/floorops' + route + incoming.search);
+});
+
 app.get(['/floorops', '/floorops/'], (req, res) => {
     noStoreHtml(res);
     res.sendFile(path.join(staticPath, 'floorops.html'));
