@@ -29,7 +29,7 @@
     <link rel="stylesheet" href="/bookings.css?v=20261205-three-paths-v1" />
     <link rel="stylesheet" href="/launch-proof.css?v=20261125-otp-controls-v4" />
   <script src="/otp-motion-controller.js?v=20261125-otp-motion-v1" defer></script>
-  <script src="/public-motion.js?v=20261109-visual-intake-v1" defer></script></head>
+  <script src="/public-motion.js?v=20261109-visual-intake-v1" defer></script><link rel="stylesheet" href="/booking-intake-compact.css?v=3" /></head>
   <body class="public-page booking-site">
     <a class="skip-link" href="#quick-inquiry">Skip to quote inquiry</a>
     <main class="booking-page">
@@ -78,7 +78,7 @@
             <p class="hero-label">Project intake</p>
           </div>
           <h1 id="booking-title">Your next project starts here.</h1>
-          <p class="hero-copy">Choose the next step that fits your project.</p>
+          <p class="hero-copy">Buy a Starter site, get a custom quote, or request an online meeting.</p>
         </div>
         <nav class="booking-entry-paths" aria-label="Ways to start a project">
           <a class="booking-entry-path entry-starter" href="/launch?source=start-project&amp;service=starter-website#starter-order">
@@ -96,13 +96,13 @@
         </nav>
         <div class="booking-hero-meta-row">
           <p class="booking-reassurance">Quote and meeting requests are free and reviewed by OTP.</p>
-          <a class="booking-explore-anchor" href="#service-selector">Explore Services <span aria-hidden="true">↓</span></a>
+          <a class="booking-explore-anchor" href="#booking-package-heading">See packages &amp; videos <span aria-hidden="true">↓</span></a>
         </div>
         <div class="booking-hero-visual-stack">
           <div id="booking-hero-media-slot" class="booking-hero-media-card" aria-label="Digital workspace showcase">
             <img src="/assets/flow/booking/booking-hero.webp" width="1280" height="800" loading="eager" decoding="async" alt="Floating browser interfaces, smartphone, and modular design cards assembling into an OTP project" />
           </div>
-          <aside class="oracle-card" aria-label="OTP Oracle summary">
+          <details class="oracle-card" aria-label="OTP Oracle summary"><summary>Project guidance <span aria-hidden="true">+</span></summary>
             <div class="oracle-card-head">
               <span class="portal-sigil otp-oracle-sigil oracle-emblem" aria-hidden="true">
                 <span class="sigil-aura"></span>
@@ -134,7 +134,7 @@
               <span>Timeline check</span>
               <span>Clear next step</span>
             </div>
-          </aside>
+          </details>
         </div>
       </section>
 
@@ -148,7 +148,7 @@
             <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7.5"/></svg>No payment collected</span>
             <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7.5"/></svg>Not a confirmed booking</span>
           </div>
-          <aside class="quick-budget-preview" aria-labelledby="quick-fit-title" data-quick-fit-preview>
+          <details class="compact-budget-details"><summary>Optional budget guide</summary><aside class="quick-budget-preview" aria-labelledby="quick-fit-title" data-quick-fit-preview>
             <div class="quick-fit-heading">
               <span class="quick-fit-icon" id="quick-fit-icon" aria-hidden="true"></span>
               <div class="quick-fit-heading-copy">
@@ -172,7 +172,7 @@
               </ul>
             </div>
             <p class="quick-fit-footnote">Planning guide only. OTP confirms the deliverables and final quote after reviewing your idea.</p>
-          </aside>
+          </aside></details>
           <button class="quick-detailed-link" type="button" data-open-detailed>Have the details ready? Send a full brief <span aria-hidden="true">↗</span></button>
         </div>
 
@@ -182,11 +182,6 @@
             <input id="quick-otp-company-website" tabindex="-1" autocomplete="off" />
           </label>
           <div class="quick-fields-grid">
-            <label for="quick-service">
-              What do you need? <span>Required</span>
-              <select id="quick-service" required aria-describedby="quick-service-help"></select>
-              <small id="quick-service-help">Choose the closest fit. “Not sure yet” is fine.</small>
-            </label>
             <label for="quick-name">
               Your name <span>Required</span>
               <input id="quick-name" autocomplete="name" required maxlength="160" />
@@ -194,10 +189,6 @@
             <label for="quick-email">
               Email <span id="quick-email-required-copy">Email or phone required</span>
               <input id="quick-email" type="email" inputmode="email" autocomplete="email" maxlength="200" />
-            </label>
-            <label for="quick-phone">
-              Phone <span>Email or phone required</span>
-              <input id="quick-phone" type="tel" autocomplete="tel" maxlength="80" />
             </label>
             <fieldset id="planning-preference" class="planning-preference" hidden>
               <legend>Preferred meeting time <span>Required</span></legend>
@@ -208,8 +199,20 @@
               </div>
             </fieldset>
             <label for="quick-description" class="quick-description-field">
-              A little about the project <span>Required</span>
+              A little about the project <span id="quick-description-required-copy">Required</span>
               <textarea id="quick-description" required minlength="12" maxlength="2400" placeholder="What are you trying to make or improve? A sentence or two is enough."></textarea>
+            </label>
+            <details class="compact-intake-extras">
+              <summary>Add details <span>Optional</span></summary>
+              <div class="quick-fields-grid">
+            <label for="quick-service">
+              Service <span>Optional</span>
+              <select id="quick-service" aria-describedby="quick-service-help"></select>
+              <small id="quick-service-help">Choose the closest fit. “Not sure yet” is fine.</small>
+            </label>
+            <label for="quick-phone">
+              Phone <span>Email or phone required</span>
+              <input id="quick-phone" type="tel" autocomplete="tel" maxlength="80" />
             </label>
             <label for="quick-link">
               Website or social link <small>Optional</small>
@@ -220,6 +223,23 @@
               <select id="quick-budget"></select>
             </label>
             <p id="quick-budget-fit" class="budget-fit-note quick-budget-fit" aria-live="polite">Share a range if you know it. It helps OTP match the idea to a realistic next step.</p>
+              </div>
+            </details>
+          </div>
+          <div class="quick-package-choices" id="quick-package-choices">
+            <label for="quick-package-choice">Package <small>Optional</small>
+              <select id="quick-package-choice"><option value="">Not sure yet</option><option>The Signal</option><option>The Engine</option><option>The System</option></select>
+            </label>
+            <a href="#booking-package-heading">Compare packages &amp; videos ↗</a>
+            <details id="quick-fast-details"><summary><span>⚡ Need it fast?</span><small>Fast Lane</small></summary>
+              <label for="quick-fast-offer">What’s time-sensitive?
+                <select id="quick-fast-offer"><option value="">No Fast Lane selected</option></select>
+              </label>
+              <label id="quick-deadline-field" for="quick-deadline" hidden>Ideal deadline <small>Optional</small>
+                <input id="quick-deadline" type="date" disabled />
+              </label>
+              <p>OTP confirms scope, price, and availability. No turnaround is guaranteed.</p>
+            </details>
           </div>
           <label class="checkbox-label quick-consent-label" for="quick-consent">
             <input id="quick-consent" type="checkbox" required />
@@ -556,6 +576,6 @@
     <script src="/launch-media-manifest.js?v=20261125-otp-controls-v4" defer></script>
     <script src="/launch-proof-components.js?v=20261125-otp-controls-v4" defer></script>
     <script src="/launch-context.js?v=20261125-otp-controls-v4" defer></script>
-    <script src="/bookings.js?v=20261205-three-paths-v1" defer></script>
+    <script src="/bookings.js?v=20261206-compact-intake-v1" defer></script>
   </body>
 </html>
