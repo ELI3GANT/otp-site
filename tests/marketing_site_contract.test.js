@@ -50,7 +50,11 @@ assert.ok(index.includes('"@type": "ProfessionalService"'), 'index includes Prof
 assert.ok(index.includes('ELI3GANT is the creative artist identity of Elijah Huertas'), 'index includes official ELI3GANT schema description');
 assert.ok(!index.includes('https://onlytrueperspective.tech/'), 'index avoids apex-only https homepage URLs in head/schema');
 assert.ok(index.includes('"name": "ELI3GANT"'), 'homepage schema identifies ELI3GANT as founder');
-assert.ok(index.includes('OnlyTruePerspective is the creative technology and media company founded by ELI3GANT'), 'homepage copy connects ELI3GANT to OTP naturally');
+assert.ok(index.includes('ELI3GANT’s Rhode Island studio.'), 'homepage keeps the studio and founder credit in the concise intro');
+assert.match(index, /href="\/vault" data-work="app"[\s\S]{0,350}vault-studio\.webp/, 'Apps exhibit links to VAULT and uses the actual VAULT Studio capture');
+assert.ok(fs.existsSync(path.join(__dirname, '..', 'assets', 'perspective', 'vault-studio.webp')), 'optimized VAULT artwork is bundled');
+assert.match(index, /href="\/projects\/floivation#film-title" data-work="film"/, 'Film exhibit opens the actual case-study film');
+assert.match(fs.readFileSync(path.join(__dirname, '..', 'perspective.js'), 'utf8'), /prefers-reduced-motion: reduce/, 'Perspective animation respects reduced motion');
 const officialSocialImage = 'https://www.onlytrueperspective.tech/assets/seo/otp-og-image.webp';
 for (const [label, html] of [
     ['index', index],

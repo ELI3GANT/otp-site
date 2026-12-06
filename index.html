@@ -129,7 +129,8 @@
   </script>
 <script src="/otp-motion-controller.js?v=20261125-otp-motion-v1" defer></script>
 <script src="/public-motion.js?v=20261109-visual-intake-v1" defer></script>
-<script src="/home-universe.js?v=20261205" defer></script></head>
+<script src="/home-universe.js?v=20261205" defer></script><link rel="stylesheet" href="/perspective.css?v=3"><script src="/perspective.js?v=2" defer></script>
+</head>
 <body class="public-page home-page" data-disable-service-worker="true" data-genesis-enabled="true">
 <a class="public-skip" href="#home-hero">Skip to content</a>
 <!-- PUBLIC HEADER START --><header class="public-header" id="top"><a class="public-brand" href="/" aria-label="OnlyTrue Perspective home"><img src="/assets/otp-logo-transparent.png" width="44" height="44" alt="" /><span>OnlyTrue<br>Perspective</span></a><nav class="public-desktop-nav" aria-label="Primary"><a href="/" aria-current="page">Home</a><a href="/launch">OTP Launch</a><a href="/archive">Archive</a><a href="/studio#digital">Services</a><a href="/studio">Studio</a><a href="/portal">Client Portal</a></nav><a class="public-header-cta" href="/start-project?source=public-nav">Start a project <span aria-hidden="true">↗</span></a><button class="public-theme-toggle" type="button" data-public-theme-toggle aria-label="Switch to day mode" aria-pressed="false"><svg class="public-theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="public-theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/></svg></button><details class="public-menu"><summary aria-label="Navigation menu">Menu <span aria-hidden="true">+</span></summary><nav aria-label="Mobile"><a href="/" aria-current="page">Home</a><a href="/launch">OTP Launch</a><a href="/archive">Archive</a><a href="/studio#digital">Services</a><a href="/studio">Studio</a><a href="/portal">Client Portal</a><a href="/start-project?source=public-mobile">Start a project ↗</a></nav></details></header><!-- PUBLIC HEADER END -->
@@ -152,9 +153,37 @@
     </div>
     <div class="home-hero-index public-label"><a href="/website-design.html">Explore websites &amp; booking systems <span aria-hidden="true">↗</span></a><a href="#home-examples">Try the website demos <span aria-hidden="true">↓</span></a><a href="#otp-universe" data-open-universe>Enter the OTP Universe <span aria-hidden="true">↓</span></a></div>
   </section>
-  <section class="public-paper public-section" id="about" aria-labelledby="intro-title">
-    <div class="public-wrap home-intro"><div class="home-perspective-mark"><svg class="otp-line-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16s5-9 13-9 13 9 13 9-5 9-13 9S3 16 3 16z M21 16a5 5 0 1 1-10 0 5 5 0 0 1 10 0"/></svg><p class="public-label">01 / The perspective</p></div><div><h2 class="public-heading" id="intro-title">Good ideas deserve<br>a world of their own.</h2><p class="public-lead" data-editable="company-intro">Websites, products, and moving image.<br>One perspective from idea to experience.</p><p class="home-founder-note public-muted">OnlyTruePerspective is the creative technology and media company founded by ELI3GANT.</p><a href="/studio" class="public-text-link">Meet the studio <span aria-hidden="true">↗</span></a></div></div>
-  </section>
+<section class="otp-perspective" id="about" aria-labelledby="intro-title">
+ <div class="otp-perspective-inner">
+  <header class="perspective-copy">
+   <p class="perspective-kicker"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16s5-9 13-9 13 9 13 9-5 9-13 9S3 16 3 16z M21 16a5 5 0 1 1-10 0 5 5 0 0 1 10 0"/></svg><span>01 / The Perspective</span></p>
+   <h2 id="intro-title">Good ideas deserve a world of <em>their own.</em></h2>
+   <p class="perspective-deck">Websites, apps, and film by ELI3GANT’s Rhode Island studio.</p>
+   <a class="perspective-studio" href="/studio">Meet the studio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </header>
+  <div class="perspective-gallery" data-perspective-gallery>
+   <div class="perspective-select" aria-label="Explore selected work">
+    <button type="button" aria-pressed="true" data-select="web"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 9h18m-15-2h1m2 0h1"/></svg>Web</button>
+    <button type="button" aria-pressed="false" data-select="app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg>Apps</button>
+    <button type="button" aria-pressed="false" data-select="film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v11H4zM4 9l-1-4 16-3 1 4-16 3m5-5 3 4m2-5 3 4"/></svg>Film</button>
+   </div>
+   <div class="perspective-stage">
+   <a class="perspective-frame perspective-web" href="/projects/hyh-architecture-design" data-work="web">
+    <div class="perspective-image"><span aria-hidden="true" class="perspective-window"><i></i><i></i><i></i></span><img src="/assets/perspective/hyh.jpg" width="1600" height="869" alt="The HYH Architecture and Design website built by OTP" loading="lazy" decoding="async"></div>
+    <div class="perspective-caption"><span><small>01 / Client website</small><strong>HYH Architecture &amp; Design</strong></span><span class="perspective-arrow" aria-hidden="true">↗︎</span></div>
+   </a>
+   <a class="perspective-frame perspective-app" href="/vault" data-work="app" hidden>
+    <div class="perspective-image"><img src="/assets/perspective/vault-studio.webp" width="540" height="1174" alt="Actual VAULT Studio app, showing a sample track and its audio waveform" loading="lazy" decoding="async"><span class="perspective-stage-label" aria-hidden="true"><small>Private music workspace</small><b>VAULT</b><span>Turn your track into a teaser.</span></span></div>
+    <div class="perspective-caption"><span><small>02 / iPhone &amp; iPad app</small><strong>VAULT</strong></span><span class="perspective-arrow" aria-hidden="true">↗︎</span></div>
+   </a>
+   <a class="perspective-frame perspective-film" href="/projects/floivation#film-title" data-work="film" hidden>
+    <div class="perspective-image"><img src="/assets/perspective/floivation.webp" width="1280" height="720" alt="Still from OTP’s FLOIVATION redesign showcase" loading="lazy" decoding="async"><span class="perspective-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>
+    <div class="perspective-caption"><span><small>03 / Redesign film</small><strong>FLOIVATION</strong></span><span class="perspective-arrow" aria-hidden="true">↗︎</span></div>
+   </a>
+   </div>
+  </div>
+ </div>
+</section>
   <section class="home-work public-paper" id="work" aria-labelledby="home-work-title">
     <div class="public-wrap"><div class="home-section-head"><p class="public-label">02 / A glimpse inside</p><h2 id="home-work-title">The work<br>goes deeper.</h2><a href="/archive" class="public-text-link">Full Archive <span aria-hidden="true">↗</span></a></div>
       <a href="/projects/floivation" class="home-feature"><div class="home-feature-art"><img src="/assets/case-studies/floivation/after-home.jpg" width="1600" height="1000" loading="lazy" alt="FLOIVATION website redesign, with dedicated brand storytelling and collection destinations"/><video class="home-feature-video" data-otp-viewport-video autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="/assets/demos/floivation-desktop-poster.webp" aria-hidden="true"><source src="/assets/demos/floivation-desktop-loop.mp4" type="video/mp4" /></video><div class="home-feature-badge"><svg class="otp-line-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 5h24v22H4z M4 11h24 M9 8h.1 M13 8h.1 M10 17l-4 3 4 3 M22 17l4 3-4 3 M18 15l-4 10"/></svg><span>Live website · Brand &amp; store showcase</span></div></div><div class="home-feature-info"><span class="public-label">Recent client launch</span><h3>FLOIVATION<span aria-hidden="true">↗</span></h3><p>A complete online home built for a growing community.</p><div class="home-feature-tags"><span><svg class="otp-line-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16s5-9 13-9 13 9 13 9-5 9-13 9S3 16 3 16z M21 16a5 5 0 1 1-10 0 5 5 0 0 1 10 0"/></svg>Brand visual identity</span><span><svg class="otp-line-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 7h24v20H4z M4 13h24 M8 7l4 6 M17 7l4 6 M14 17l7 4-7 4z"/></svg>Video showcase</span><span><svg class="otp-line-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 5h24v22H4z M4 11h24 M9 8h.1 M13 8h.1 M10 17l-4 3 4 3 M22 17l4 3-4 3 M18 15l-4 10"/></svg>Responsive website</span></div><span class="public-text-link">See before &amp; after ↗</span></div></a><div class="home-work-pair"><a href="/projects/hyh-architecture-design" class="home-project home-project-main"><div class="home-project-image"><img src="/assets/hyh-otp-rebuild.jpg" alt="HYH architecture website rebuilt by OTP, with architectural imagery and clear project navigation" width="1600" height="869" loading="lazy" /></div><div class="home-project-caption"><span>HYH Architecture &amp; Design</span><span class="public-label">Web / Identity ↗</span></div></a><a href="/projects/weatheros" class="home-project home-project-phone"><div class="home-project-image"><img src="/assets/weatheros/screenshots/today-public.webp" alt="WeatherOS Today interface with temperature and hourly weather" width="1080" height="1920" loading="lazy" /></div><div class="home-project-caption"><span>WeatherOS</span><span class="public-label">Digital product ↗</span></div></a></div>
