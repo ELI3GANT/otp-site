@@ -55,3 +55,5 @@ jobs:
           if(!pass) console.log('Signed-in release QA did not pass; no deployment was attempted.');
           process.exit(pass?0:1);
           JS
+
+# Keep the checked-in Speed Insights asset unchanged for this run.

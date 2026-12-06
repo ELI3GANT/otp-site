@@ -40,3 +40,5 @@ jobs:
           test "$status" -eq 0
           ! grep -q "browser launch skipped" "$report"
           grep -q "Starter flow has no uncaught browser errors" "$report"
+
+# Keep the checked-in Speed Insights asset unchanged for this run.

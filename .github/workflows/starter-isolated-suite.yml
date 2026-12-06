@@ -32,3 +32,5 @@ jobs:
             printf "%s\n" "Network check passed: private loopback only."
             exec sudo -u "$1" /usr/bin/env -i HOME="$2" PATH="$3" CI=1 LIVE_API_URL= npm test
           ' _ "$(id -un)" "$(mktemp -d)" "$PATH"
+
+# Keep the checked-in Speed Insights asset unchanged for this run.
