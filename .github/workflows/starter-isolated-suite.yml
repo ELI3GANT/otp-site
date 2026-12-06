@@ -25,7 +25,8 @@ jobs:
           set -eu
           sudo unshare --net --fork /bin/bash -eu -c '
             ip link set lo up
-            test "$(ls -1 /sys/class/net)" = lo
+            test "$(ip -o link show | wc -l)" -eq 1
+            ip link show dev lo >/dev/null
             test -z "$(ip route show default)"
             test -z "$(ip -6 route show default)"
             printf "%s\n" "Network check passed: private loopback only."
