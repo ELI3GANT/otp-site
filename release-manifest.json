@@ -12,6 +12,7 @@
     "starter-first-light.html",
     "starter-tide-and-torque.html",
     "systems-fieldflow.html",
+    "tests/homepage_visual_contract.test.js",
     "tests/launch_storefront_contract.test.js",
     "tide-motion.css",
     "tide-motion.js"
@@ -30,11 +31,35 @@
     {
       "command": "node --check launch.js; node --check tide-motion.js; git diff --check production..candidate",
       "status": "passed"
+    },
+    {
+      "command": "npm run contracts:verify",
+      "status": "passed (4 pinned contracts, offline)"
+    },
+    {
+      "command": "node tests/launch_storefront_contract.test.js",
+      "status": "passed"
+    },
+    {
+      "command": "node tests/homepage_visual_contract.test.js",
+      "status": "passed (asserts reviewed CTA copy and exact direct Starter target)"
+    },
+    {
+      "command": "node tests/bookings_contract.test.js; node tests/portal_route_contract.test.js; node tests/theme.test.js; node tests/release_scope_validation.test.js",
+      "status": "passed"
+    },
+    {
+      "command": "npm run security:scan",
+      "status": "passed (481 tracked files, then rerun on final scope)"
+    },
+    {
+      "command": "npm run build:speed-insights",
+      "status": "passed (tracked bundle unchanged)"
     }
   ],
   "browserQa": {
     "status": "pending",
-    "summary": "Exact protected preview passed previous desktop and mobile browser checks; physical iPhone and full release browser QA pending. Stripe hosted sandbox passed on the protected QA storefront, not on production."
+    "summary": "Physical iPhone Safari screenshot confirms the $199 review, one-time terms, email field and Stripe button are readable. No payment submitted on phone. Earlier desktop and mobile browser checks covered the exact protected preview; checkout return, receipt and Client HQ passed the separate Stripe sandbox hosted run. Full release browser evidence remains pending."
   },
   "authenticatedSweep": {
     "status": "pending",

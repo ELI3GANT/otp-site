@@ -35,7 +35,9 @@ for (const [file, active] of [['index.html', 'Home'], ['archive.html', 'Archive'
 const home = new JSDOM(read('index.html')).window.document;
 assert.equal(home.querySelector('main > section').id, 'home-hero');
 assert.ok(home.querySelector('.home-hero-proof[href="/projects/floivation"]'));
-assert.match(home.querySelector('.home-hero-actions .public-button').textContent, /\$199 Starter Website/);
+const starterAction = home.querySelector('.home-hero-actions .public-button');
+assert.equal(starterAction.textContent.trim(), 'Start my $199 website');
+assert.equal(starterAction.getAttribute('href'), '/launch?source=homepage-hero&service=starter-website#starter-order');
 assert.equal(home.querySelector('#otp-universe').open, false);
 assert.ok(home.querySelector('#otp-universe #otp-genesis [data-genesis-skip]'));
 assert.ok(home.querySelector('[data-open-universe][href="#otp-universe"]'));
