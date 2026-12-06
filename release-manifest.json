@@ -32,6 +32,7 @@
     "terms.html",
     "tests/archive_case_study_contract.test.js",
     "tests/archive_url_sync_and_fallback.test.js",
+    "tests/e2e/adversarial_qa.js",
     "tests/floorops_integration_contract.test.js",
     "tests/seo_indexing_contract.test.js",
     "vault/index.html",
@@ -85,7 +86,7 @@
   ],
   "browserQa": {
     "status": "passed",
-    "summary": "Local exact candidate tested at 393px WebKit and 1440px Chromium across homepage, Archive, Launch, Start a Project, Portal, Studio, and OTP OS case study. No overflow, no script exceptions, FieldFlow preserved, Archive search works, and all six legacy public FloorOps redirects preserve query strings. Follow-up restores previously approved homepage motion, checks all four clipped paths on mobile WebKit and desktop Chromium, and confirms reduced-motion behavior. Four public Journal pages have article metadata before scripts run."
+    "summary": "Local exact candidate tested at 393px WebKit and 1440px Chromium across homepage, Archive, Launch, Start a Project, Portal, Studio, and OTP OS case study. No overflow, no script exceptions, FieldFlow preserved, Archive search works, and all six legacy public FloorOps redirects preserve query strings. Follow-up restores previously approved homepage motion, checks all four clipped paths on mobile WebKit and desktop Chromium, and confirms reduced-motion behavior. Four public Journal pages have article metadata before scripts run. Follow-up restores previously approved homepage motion, checks all four clipped paths on mobile WebKit and desktop Chromium, and confirms reduced-motion behavior. Four public Journal pages have article metadata before scripts run."
   },
   "authenticatedSweep": {
     "status": "passed",
@@ -107,6 +108,11 @@
       "/floorops",
       "/request-demo?package=core",
       "/api/launch/checkout-availability",
+      "/vault",
+      "/vault/privacy",
+      "/vault/support",
+      "/insight.html?slug=spooky-luh-ooky",
+      "/insight.html?slug=whats-elegant-about-eli3gant",
       "/vault",
       "/vault/privacy",
       "/vault/support",
