@@ -1,16 +1,12 @@
 {
-  "releaseName": "otp-homepage-perspective-vault-2026-12-06",
-  "baseProductionCommit": "6c8c713eae021f2dbc4bc80abba2dc36e436b816",
+  "releaseName": "otp-launch-starter-showcase-motion-2026-12-06",
+  "baseProductionCommit": "3efebb055d8b4fd50847be6571d462ea87d8fb42",
   "includedFiles": [
-    "index.html",
-    "perspective.css",
-    "perspective.js",
-    "assets/perspective/hyh.jpg",
-    "assets/perspective/floivation.webp",
-    "assets/perspective/vault-studio.webp",
-    "tests/marketing_site_contract.test.js",
-    "release-manifest.json",
-    "tests/launch_storefront_contract.test.js"
+    "launch.html",
+    "starter-polish.css",
+    "starter-polish.js",
+    "tests/launch_storefront_contract.test.js",
+    "release-manifest.json"
   ],
   "excludedDirtyFiles": [],
   "generatedArtifactsExcluded": [
@@ -25,40 +21,40 @@
   "testsRun": [
     {
       "command": "npm test",
-      "status": "passed (scoped candidate source; local only, no live mutations)"
+      "status": "passed (isolated candidate; no external mutation)"
     },
     {
       "command": "npm run security:scan",
-      "status": "passed (scoped candidate source; local only, no live mutations)"
+      "status": "passed (isolated candidate; no external mutation)"
     },
     {
       "command": "npm run build:speed-insights",
-      "status": "passed (scoped candidate source; local only, no live mutations)"
+      "status": "passed (isolated candidate; no external mutation)"
     },
     {
       "command": "npm run master_test:ci",
-      "status": "passed on exact unchanged production integration base in 47597791508; production guard must rerun before deployment"
+      "status": "passed on unchanged signed-in integration in predecessor run 47614175714 attempt 2; must rerun with protected production workflow"
     },
     {
       "command": "npm run qa:preview:sweep",
-      "status": "passed on exact unchanged production integration base in 47597791508; production guard must rerun before deployment"
+      "status": "passed on unchanged signed-in integration in predecessor run 47614175714 attempt 2; must rerun with protected production workflow"
     },
     {
-      "command": "git diff --check; node --check perspective.js",
+      "command": "git diff --check; node --check starter-polish.js",
       "status": "passed"
     }
   ],
   "browserQa": {
     "status": "passed",
-    "summary": "Browser checked 390 px and desktop rendered layout, Web/Apps/Film, keyboard controls, reduced motion, and actual VAULT Studio art copied from the live product page. No payment or preview fixture code in the release."
+    "summary": "390 and 1440 px full Launch dry browser checks passed. Three fictional examples switch and link to their original demos. Visual preview verified border motion, keyboard, 320 px fit and reduced-motion behavior. No checkout submit."
   },
   "authenticatedSweep": {
     "status": "passed",
-    "summary": "Passed for unchanged checkout, portal and QA integration on exact production base 6c8c713 in 47597791508. The protected production workflow reruns authentication checks before this static homepage-only release."
+    "summary": "Verified on the unchanged authenticated QA integration in predecessor run 47614175714 attempt 2. This release does not change checkout, authentication, API, or integration flags. Production gate reruns checks."
   },
   "deploymentTarget": {
     "project": "otp-site",
-    "previewUrl": "https://otp-preview-apex-feu5u3k0v-only-true-perspective.vercel.app",
+    "previewUrl": "https://otp-preview-apex-nj2domsku-only-true-perspective.vercel.app",
     "aliases": [
       "https://www.onlytrueperspective.tech",
       "https://onlytrueperspective.tech"
@@ -76,5 +72,5 @@
       "/systems-fieldflow.html"
     ]
   },
-  "releaseIsolation": "Exact live base with homepage markup, styles, visuals, animation, and marketing test only. No checkout, OTP OS, authenticated route, environment, database or product-page changes. Existing demo checks normalize Windows line endings in test code only."
+  "releaseIsolation": "Exact approved homepage predecessor; only Launch proof markup, demo border motion, and tests. Do not promote until predecessor is verified live and all release guards pass. No change to checkout implementation, external routing, customer data or pricing."
 }
