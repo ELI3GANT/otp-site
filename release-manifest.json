@@ -7,6 +7,7 @@
     "bookings.js",
     "release-manifest.json",
     "scripts/prod_full_sweep.js",
+    "starter-polish.css",
     "tests/booking_conversion_flow.test.js",
     "tests/booking_os_route.integration.test.js",
     "tests/bookings_contract.test.js"
@@ -75,5 +76,5 @@
       "/assets/flow/booking/the-system.mp4"
     ]
   },
-  "releaseIsolation": "Owner-approved compact booking intake and media controls. No changes to routes, booking writer, hosting, checkout, secrets, Stripe, or pricing. Preserve shared reports and private records."
+  "releaseIsolation": "Owner-approved compact booking intake and media controls. No changes to routes, booking writer, hosting, checkout, secrets, Stripe, or pricing. Preserve shared reports and private records. Remove one pre-existing trailing whitespace in starter-polish.css for the protected whitespace check; no visual change."
 }
