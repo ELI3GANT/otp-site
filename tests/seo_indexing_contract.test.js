@@ -124,7 +124,8 @@ const requiredUrls = [
   'https://www.onlytrueperspective.tech/website-design.html',
   'https://www.onlytrueperspective.tech/weatheros',
   'https://www.onlytrueperspective.tech/',
-  'https://www.onlytrueperspective.tech/bookings',
+  'https://www.onlytrueperspective.tech/start-project',
+  'https://www.onlytrueperspective.tech/launch',
   'https://www.onlytrueperspective.tech/songwars',
   'https://www.onlytrueperspective.tech/protocol',
   'https://www.onlytrueperspective.tech/archive',
@@ -144,3 +145,27 @@ assert.ok(hasNoindex(portal), 'client portal remains noindex');
 
 console.log('   OK: SEO indexing contract');
 console.log('SEO INDEXING CONTRACT COMPLETE');
+
+const { renderJournalMetadata } = require('../journal-metadata');
+const journalTemplate = read('insight.html');
+const metaOrigin = 'https://www.onlytrueperspective.tech';
+const shareCases = {
+  'spooky-luh-ooky': ['Deconstruction: Spooky (Luh Ooky)', '/assets/otp-social-preview.png'],
+  'whats-elegant-about-eli3gant': ['The Architecture of ELI3GANT', '/assets/seo/eli3gant-founder.webp'],
+  '24h-tech-repair-fixline-playbook': ['24h FIXLINE: Emergency Tech Diagnostics & Repair Playbook', '/assets/fixline-product-preview.png'],
+  'next-gen-web-portals-for-creators': ['High-Converting Client Portals: Elevating Creator Commerce', '/assets/demos/otp-os-desktop.webp']
+};
+for (const [slug,[title,image]] of Object.entries(shareCases)) {
+  const html = renderJournalMetadata(journalTemplate, slug);
+  const canonical = metaOrigin + '/insight.html?slug=' + slug;
+  assert.ok(html.includes('<link rel="canonical" href="' + canonical + '" />'));
+  assert.ok(html.includes('<meta property="og:url" content="' + canonical + '" />'));
+  assert.ok(html.includes('<meta property="og:title" content="' + title.replace('&', '&amp;') + ' | OnlyTruePerspective" />'));
+  assert.ok(html.includes('<meta property="og:image" content="' + metaOrigin + image + '" />'));
+  assert.ok(fs.existsSync(path.join(root, image)), 'share artwork exists');
+}
+assert.equal(renderJournalMetadata(journalTemplate, 'unknown'), journalTemplate);
+assert.equal(renderJournalMetadata(journalTemplate, ['spooky-luh-ooky']), journalTemplate);
+for (const [file,page] of [['vault/index.html','vault'],['vault/privacy.html','vault/privacy'],['vault/support.html','vault/support']]) {
+  assert.ok(read(file).includes('<link rel="canonical" href="' + metaOrigin + '/' + page + '" />'), file + ' uses the final www URL');
+}

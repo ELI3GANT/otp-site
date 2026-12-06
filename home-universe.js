@@ -6,7 +6,7 @@
   function loadWorld() {
     if (bundle) return;
     bundle = document.createElement('script');
-    bundle.src = '/genesis-experience.js?v=20261201-ascension-v2';
+    bundle.src = '/genesis-experience.js?v=20261206-public-focus-v1';
     bundle.addEventListener('error', () => { bundle.remove(); bundle = null; }, { once: true });
     document.head.append(bundle);
   }

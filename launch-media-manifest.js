@@ -248,25 +248,6 @@
       approvedForProposals: true
     }),
     Object.freeze({
-      id: 'floorops-platform',
-      slug: 'floorops',
-      title: 'OTP FloorOps',
-      subtitle: 'Warehouse Exception SaaS',
-      category: 'Apps & Custom Systems',
-      visualGroup: 'apps',
-      deviceType: 'macbook',
-      originLabel: 'Verified Production Platform',
-      mp4: '',
-      webm: '',
-      poster: '/assets/demos/floorops-dockguard.webp',
-      secondaryStill: '/assets/demos/floorops-desktop.webp',
-      alt: 'OTP FloorOps DockGuard live warehouse exception dashboard',
-      href: '/floorops',
-      outcome: 'Custom web dashboard for reporting issues, photo documentation, and team sign-offs.',
-      serviceIds: Object.freeze(['custom-web-app', 'business-website', 'maintenance-enhancements']),
-      approvedForProposals: true
-    }),
-    Object.freeze({
       id: 'evehalo-ios',
       slug: 'evehalo',
       title: 'EVEHALO',
@@ -535,7 +516,7 @@
     const clean = String(group || 'all').trim().toLowerCase();
     if (clean === 'apps') {
       return {
-        desktop: getAssetById('floorops-platform'),
+        desktop: getAssetById('otp-os-control'),
         mobile: getAssetById('evehalo-ios'),
         compareId: 'floivation'
       };

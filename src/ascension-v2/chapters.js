@@ -59,6 +59,6 @@ export const SHOWCASE_MEDIA = {
   ],
   grow: [
     { src: '/assets/demos/otp-os-desktop.webp', label: 'OTP OS · NEXUS' },
-    { src: '/assets/demos/floorops-desktop.webp', label: 'OTP FloorOps' }
+    { src: '/assets/demos/otp-site-desktop-poster.webp', label: 'OnlyTruePerspective' }
   ]
 };

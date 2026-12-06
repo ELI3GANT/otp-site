@@ -62,7 +62,7 @@ function imageMarkup(image, extra = '') {
 
 function renderProjectPage(project, allProjects) {
   const story = stories[project.slug] || { title: project.title, introduction: project.shortDescription, built: project.shortDescription, note: project.status, caption: project.title, role: project.type };
-  const related = allProjects.filter((item) => item.slug !== project.slug).sort((a, b) => Number(b.category === project.category) - Number(a.category === project.category)).slice(0, 2);
+  const related = allProjects.filter((item) => item.slug !== project.slug && item.slug !== 'floorops').sort((a, b) => Number(b.category === project.category) - Number(a.category === project.category)).slice(0, 2);
   const liveLink = project.projectUrl && !/^\/book(?:ings?|ing|-otp)?(?:[/?#]|$)/.test(project.projectUrl) ? `<a class="project-action project-action-secondary" href="${safeHref(project.projectUrl)}">${escapeHtml(project.projectCtaLabel || 'Explore the project')} <span aria-hidden="true">↗</span></a>` : '';
   const bookingHref = project.bookingUrl || `/start-project?source=project-${project.slug}`;
   const comparison = project.beforeAfter ? `<section class="project-section" aria-labelledby="comparison-title"><div class="project-section-heading"><span class="project-label">02 / Transformation</span><h2 id="comparison-title">Before. After.</h2></div><div class="project-comparison">${['before', 'after'].map((key) => { const item = project.beforeAfter[key]; return `<figure><div class="project-media-label">${escapeHtml(item.label)}</div>${imageMarkup(item, 'loading="lazy"')}<figcaption>${escapeHtml(item.caption)}</figcaption></figure>`; }).join('')}</div></section>` : '';

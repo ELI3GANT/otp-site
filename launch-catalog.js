@@ -259,7 +259,7 @@
       previewDevice: 'studio',
       visualStyle: 'studio-concept',
       visualRole: 'conceptual_service_illustration',
-      proofAssetId: 'floorops-platform',
+      proofAssetId: 'otp-os-control',
       previewAlt: 'Connected obsidian glass nodes and precision orbital rings for Custom Web Applications',
       previewLabel: 'Portals & Custom Tools',
       catalogKind: 'service',
@@ -290,7 +290,7 @@
       ]),
       scopeBoundary: 'Scoped around user workflows, data storage, and third-party tools.',
       defaultFeatures: Object.freeze(['client-portal', 'ai-automation', 'stripe-payments']),
-      portfolioSlug: 'floorops'
+      portfolioSlug: 'otp-os'
     }),
     Object.freeze({
       id: 'native-app',
@@ -472,14 +472,6 @@
       outcome: 'Portfolio clarity, modern structure, and direct consultation conversion path.',
       image: '/assets/hyh-otp-rebuild.jpg',
       href: '/projects/hyh-architecture-design'
-    }),
-    Object.freeze({
-      slug: 'floorops',
-      title: 'OTP FloorOps',
-      category: 'Custom Web Application',
-      outcome: 'Operational SaaS platform with interactive demo, auth, and live telemetry.',
-      image: '/assets/fixline-product-preview.png',
-      href: '/floorops'
     }),
     Object.freeze({
       slug: 'weatheros',

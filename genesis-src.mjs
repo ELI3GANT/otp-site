@@ -945,7 +945,7 @@ import {
     const matWebMain = loadScreenMat('/assets/case-studies/floivation/after-home.jpg');
     const matEcom = loadScreenMat('/assets/services/ecommerce-experience.webp');
     const matArtist = loadScreenMat('/assets/services/artist-epk.webp');
-    const matFloorOps = loadScreenMat('/assets/demos/floorops-dockguard.webp');
+    const matFloorOps = loadScreenMat('/assets/demos/otp-os-desktop.webp');
     const matMobile = loadScreenMat('/assets/weatheros/screenshots/today-public.webp');
     const matOtpOs = loadScreenMat('/assets/demos/otp-os-desktop.webp');
     const matRedesign = loadScreenMat('/assets/hyh-otp-rebuild.jpg');

@@ -17,8 +17,8 @@ const upstream = 'https://otp-floorops.vercel.app';
 const route = src => routes.find(r => r.src === src);
 const index = src => routes.findIndex(r => r.src === src);
 
-assert.ok(homepage.includes('href="/floorops"'), 'homepage links to FloorOps');
-assert.ok(homepage.includes('home-systems-preview') && homepage.includes('OTP FloorOps'), 'homepage previews FloorOps');
+assert.doesNotMatch(homepage, /floorops/i, 'homepage does not promote FloorOps');
+assert.ok(homepage.includes('FieldFlow'), 'homepage preserves the separately quoted FieldFlow demo');
 assert.ok(landing.includes('https://www.onlytrueperspective.tech/floorops'), 'landing specifies canonical production URL');
 assert.ok(landing.includes('/public-system.css?v='), 'landing loads common header and footer styling');
 assert.ok(landing.includes('@media(max-width:600px)'), 'landing uses mobile responsive layouts');
@@ -68,12 +68,15 @@ for (const [source, dest] of [
 assert.ok(index('^/floorops/api/(.*)$') < index('^/floorops/(.*)$'), 'API route precedes catch-all');
 
 for (const suffix of ['', '/demo', '/pricing', '/request-demo']) {
-  assert.ok(sitemap.includes('<loc>https://www.onlytrueperspective.tech/floorops' + suffix + '</loc>'), 'sitemap includes FloorOps ' + suffix);
+  assert.ok(!sitemap.includes('<loc>https://www.onlytrueperspective.tech/floorops' + suffix + '</loc>'), 'sitemap does not promote FloorOps ' + suffix);
 }
 assert.ok(!robots.includes('/sales/demo-script'), 'robots does not publicize private sales tools');
 assert.ok(routes.every(r => !/demo-script|storyboard|founding-offer/i.test(r.src)), 'private sales tools are not explicitly exposed');
-assert.ok(archiveHtml.includes('data-project-id="floorops"'), 'Archive includes FloorOps card');
-assert.ok(archiveHtml.includes('/images/warehouse/handheld-barcode-scanning.jpg'), 'Archive static card uses warehouse image');
-assert.ok(archiveJs.includes('archive-floorops-mini-panel') && archiveHtml.includes('archive-floorops-mini-panel'), 'Archive JS and static HTML preserve FloorOps product preview');
-assert.ok(studio.includes('href="/floorops"'), 'Studio navigation includes FloorOps');
+assert.doesNotMatch(archiveHtml, /floorops/i, 'Archive no longer promotes FloorOps');
+assert.ok(archiveJs.includes("project.id !== 'floorops'"), 'Archive runtime hides FloorOps');
+assert.doesNotMatch(studio, /floorops/i, 'Studio navigation does not promote FloorOps');
+assert.doesNotMatch(read('public-shell.js'), /floorops/i, 'shared footer does not promote FloorOps');
+for (const k of ['/start-project', '/launch']) assert.ok(sitemap.includes('<loc>https://www.onlytrueperspective.tech' + k + '</loc>'));
+assert.equal((sitemap.match(/tech\/weatheros<\/loc>/g)||[]).length,1,'WeatherOS appears only once');
+assert.ok(server.includes("res.redirect(302, '/floorops' + route + incoming.search)"), 'legacy FloorOps URLs preserve query parameters on redirect');
 console.log('FloorOps live integration contract passed.');
