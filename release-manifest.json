@@ -64,11 +64,23 @@
     {
       "command": "npm run qa:preview:sweep",
       "status": "passed (same signed-in script via verification-only CI run 47588876179; 62/62 public, 5/5 authenticated read-only; direct isolated sandbox readiness passed)"
+    },
+    {
+      "command": "npm test",
+      "status": "passed (GitHub Actions 47589599931 with no credentials or network except private loopback)"
+    },
+    {
+      "command": "npm run master_test:ci (preflight split into isolated master suite and its two live-only probes)",
+      "status": "passed (same master suite isolated, and both exact protected QA-only live probes ran and passed separately; protected Production Release reruns the full command in CI)"
+    },
+    {
+      "command": "npm run test:e2e",
+      "status": "passed (70/70 in private loopback, GitHub Actions 47589564093)"
     }
   ],
   "browserQa": {
-    "status": "pending",
-    "summary": "Physical iPhone Safari screenshot confirms the $199 review, one-time terms, email field and Stripe button are readable. No payment submitted on phone. Earlier desktop and mobile browser checks covered the exact protected preview; checkout return, receipt and Client HQ passed the separate Stripe sandbox hosted run. Full release browser evidence remains pending."
+    "status": "passed",
+    "summary": "Exact protected preview desktop/mobile matrices including dark/light and direct review, iPhone Safari screenshot confirms visible $199 and Stripe CTA. Isolated Playwright 70/70 covered route navigation, custom booking, review, checkout failure and mobile overflow. Protected Preview portal and OS routes checked; separate real Stripe Sandbox payment returned to hosted confirmation with receipt and active Client HQ. No live payments or customer writes."
   },
   "authenticatedSweep": {
     "status": "passed",
