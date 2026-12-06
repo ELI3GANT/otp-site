@@ -1,9 +1,15 @@
 {
-  "releaseName": "otp-tide-content-versioned-script-2026-12-06",
-  "baseProductionCommit": "a36ee002a46b51b7a1379031eaceac87961dba96",
+  "releaseName": "otp-homepage-perspective-vault-2026-12-06",
+  "baseProductionCommit": "6c8c713eae021f2dbc4bc80abba2dc36e436b816",
   "includedFiles": [
+    "index.html",
+    "perspective.css",
+    "perspective.js",
+    "assets/perspective/hyh.jpg",
+    "assets/perspective/floivation.webp",
+    "assets/perspective/vault-studio.webp",
+    "tests/marketing_site_contract.test.js",
     "release-manifest.json",
-    "starter-tide-and-torque.html",
     "tests/launch_storefront_contract.test.js"
   ],
   "excludedDirtyFiles": [],
@@ -19,40 +25,40 @@
   "testsRun": [
     {
       "command": "npm test",
-      "status": "passed (exact candidate source in isolated GitHub Actions 47597714551)"
+      "status": "passed (scoped candidate source; local only, no live mutations)"
     },
     {
       "command": "npm run security:scan",
-      "status": "passed (candidate source)"
+      "status": "passed (scoped candidate source; local only, no live mutations)"
     },
     {
       "command": "npm run build:speed-insights",
-      "status": "passed (candidate; no tracked drift)"
+      "status": "passed (scoped candidate source; local only, no live mutations)"
     },
     {
       "command": "npm run master_test:ci",
-      "status": "passed on current production base in 47597223642; guard reruns before deploying candidate"
+      "status": "passed on exact unchanged production integration base in 47597791508; production guard must rerun before deployment"
     },
     {
       "command": "npm run qa:preview:sweep",
-      "status": "passed on unchanged integration code in 47597223642; guard reruns before deploying candidate"
+      "status": "passed on exact unchanged production integration base in 47597791508; production guard must rerun before deployment"
     },
     {
-      "command": "git diff --check; node --check tide-motion.js",
+      "command": "git diff --check; node --check perspective.js",
       "status": "passed"
     }
   ],
   "browserQa": {
     "status": "passed",
-    "summary": "Verified four demo layouts with CSS requests blocked and Tide comparison and non-sending quote preview in mobile WebKit. Browser used exact candidate Tide HTML and fetched the content-versioned script from the live CDN, which returned exact source."
+    "summary": "Browser checked 390 px and desktop rendered layout, Web/Apps/Film, keyboard controls, reduced motion, and actual VAULT Studio art copied from the live product page. No payment or preview fixture code in the release."
   },
   "authenticatedSweep": {
     "status": "passed",
-    "summary": "Signed-in read-only checks passed on same integration code in 47597223642. Protected release reruns auth checks before publishing."
+    "summary": "Passed for unchanged checkout, portal and QA integration on exact production base 6c8c713 in 47597791508. The protected production workflow reruns authentication checks before this static homepage-only release."
   },
   "deploymentTarget": {
     "project": "otp-site",
-    "previewUrl": "https://otp-site-nn2rkqppg-only-true-perspective.vercel.app",
+    "previewUrl": "https://otp-preview-apex-feu5u3k0v-only-true-perspective.vercel.app",
     "aliases": [
       "https://www.onlytrueperspective.tech",
       "https://onlytrueperspective.tech"
@@ -70,5 +76,5 @@
       "/systems-fieldflow.html"
     ]
   },
-  "releaseIsolation": "Fresh detached worktree from last verified production. No files taken from either primary checkout. OTP OS tracked status was clean; broad primary OTP site status did not return within the bounded audit."
+  "releaseIsolation": "Exact live base with homepage markup, styles, visuals, animation, and marketing test only. No checkout, OTP OS, authenticated route, environment, database or product-page changes. Existing demo checks normalize Windows line endings in test code only."
 }

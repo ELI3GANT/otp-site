@@ -1,0 +1,58 @@
+.otp-perspective{--p-bg:#191b20;--p-text:#f3f1eb;--p-muted:#bfc1c7;--p-border:#444650;--p-card:#24262d;--p-accent:#e0d6fe;background:var(--p-bg);color:var(--p-text);padding:clamp(48px,8vw,108px) max(5vw,22px);font-family:inherit}
+html[data-theme="light"] .otp-perspective{--p-bg:#eeeee7;--p-text:#151617;--p-muted:#4f5056;--p-border:#b6b6ba;--p-card:#f8f7f3;--p-accent:#3d2c6e}
+.otp-perspective *{box-sizing:border-box}
+.otp-perspective-inner{max-width:1240px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);align-items:center;gap:clamp(32px,7vw,92px)}
+.perspective-kicker{display:flex;align-items:center;gap:12px;margin:0 0 22px;font:600 .71rem/1.3 ui-monospace,SFMono-Regular,monospace;letter-spacing:.15em;text-transform:uppercase;color:var(--p-muted)}
+.perspective-kicker svg,.perspective-select svg,.perspective-studio svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.otp-perspective h2{margin:0;font-size:clamp(2.4rem,5vw,4.85rem);line-height:.99;letter-spacing:-.065em;text-wrap:balance;font-weight:690}
+.otp-perspective h2 em{font-style:normal;color:var(--p-accent)}
+.perspective-deck{margin:18px 0 20px;max-width:27ch;color:var(--p-muted);font-size:clamp(.98rem,1.55vw,1.16rem);line-height:1.55}
+.perspective-studio{display:inline-flex;min-height:44px;align-items:center;gap:10px;font-weight:650;font-size:.97rem;color:var(--p-text);text-decoration:none;border-bottom:1px solid var(--p-border)}
+.perspective-studio svg{width:13px;height:13px}
+.perspective-gallery{min-width:0}
+.perspective-select{display:flex;gap:8px;margin:0 0 10px}
+.perspective-select button{display:flex;min-height:44px;gap:6px;padding:7px 13px;align-items:center;border:1px solid var(--p-border);border-radius:40px;background:transparent;color:var(--p-muted);font:600 .88rem system-ui;cursor:pointer}
+.perspective-select svg{width:16px;height:16px}
+.perspective-select button[aria-pressed="true"]{background:var(--p-text);border-color:var(--p-text);color:var(--p-bg)}
+.perspective-frame{display:block;border-radius:17px;overflow:hidden;border:1px solid var(--p-border);background:var(--p-card);color:var(--p-text);text-decoration:none}
+.perspective-frame[hidden]{display:none}
+.perspective-image{position:relative;display:grid;place-items:center;overflow:hidden;aspect-ratio:16/9;background:#121318}
+.perspective-image img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center 23%;transition:transform 280ms ease}
+.perspective-window{position:absolute;z-index:1;top:12px;left:12px;display:flex;gap:4px;padding:7px 8px;border:1px solid #ffffff3d;border-radius:20px;background:#18191ce8}
+.perspective-window i{width:4px;height:4px;background:#eae9eb;border-radius:50%}
+.perspective-app .perspective-image{background:radial-gradient(ellipse at 76% 51%,#483753,#191723 73%)}
+.perspective-app .perspective-image img{inset:auto 8% -31% auto;width:51%;height:126%;object-fit:contain;object-position:bottom;transform:rotate(-9deg);z-index:1}
+.perspective-stage-label{justify-self:start;margin-left:10%;color:#e5d9f0;font-size:clamp(2rem,5vw,4rem);font-weight:750;letter-spacing:-.06em}
+.perspective-film .perspective-image img{object-position:center}
+.perspective-play{z-index:1;display:grid;place-items:center;width:48px;height:48px;background:#171820e8;border:1px solid #ffffff5c;border-radius:50%;color:white}
+.perspective-play svg{width:21px;fill:currentColor}
+.perspective-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px 13px}
+.perspective-caption small,.perspective-caption strong{display:block}
+.perspective-caption small{font:600 .66rem/1.2 ui-monospace,SFMono-Regular,monospace;letter-spacing:.11em;text-transform:uppercase;color:var(--p-muted);margin-bottom:4px}
+.perspective-caption strong{font-size:clamp(1rem,2vw,1.18rem);line-height:1.24}
+.perspective-arrow{display:grid;place-items:center;flex:none;width:34px;height:34px;border:1px solid var(--p-border);border-radius:50%;font-size:1.15rem}
+.otp-perspective :is(a,button):focus-visible{outline:2px solid var(--p-accent);outline-offset:3px}
+@media(hover:hover){.perspective-frame:hover .perspective-image img{transform:scale(1.035)}.perspective-app:hover .perspective-image img{transform:rotate(-9deg) scale(1.035)}.perspective-frame:hover .perspective-arrow{background:var(--p-text);color:var(--p-bg)}}
+@media(max-width:740px){.otp-perspective{padding-block:40px}.otp-perspective-inner{grid-template-columns:1fr;gap:23px}.otp-perspective h2{max-width:15ch}.perspective-kicker{margin-bottom:14px}.perspective-deck{margin-block:13px 7px}.perspective-studio{min-height:44px}.perspective-select{gap:6px}.perspective-select button{padding-inline:10px}}
+@media(prefers-reduced-motion:reduce){.perspective-image img{transition:none}.perspective-frame:hover .perspective-image img{transform:none}.perspective-app:hover .perspective-image img{transform:rotate(-9deg)}}
+/* Match the existing OTP palette and use motion only on entry or input. */
+.otp-perspective{--p-accent:color-mix(in srgb,var(--accent-otp,#dcff5f) 36%,var(--p-text));font-family:var(--font-public,'Helvetica Neue',Helvetica,Arial,sans-serif);padding-inline:max(var(--public-gutter,4vw),22px)}
+html[data-theme="light"] .otp-perspective{--p-accent:color-mix(in srgb,var(--accent-otp,#dcff5f) 19%,var(--p-text))}
+.perspective-stage{position:relative;isolation:isolate}
+.perspective-select button{font-family:inherit;transition:background-color var(--public-motion,180ms ease),border-color var(--public-motion,180ms ease),color var(--public-motion,180ms ease)}
+.perspective-select button[aria-pressed="true"]{box-shadow:inset 0 -2px 0 var(--accent-otp,#dcff5f)}
+.perspective-caption{min-height:69px}
+.perspective-ghost{position:absolute;inset:0;z-index:2;pointer-events:none;margin:0}
+.perspective-frame:focus-visible{outline-offset:3px}
+@media(max-width:740px){.otp-perspective{padding-block:32px}.otp-perspective-inner{gap:15px}.perspective-kicker{margin-bottom:11px}.perspective-deck{margin-block:11px 2px}}
+@media(prefers-reduced-motion:reduce){.perspective-select button{transition:none}}
+@media(max-width:470px){.otp-perspective h2{font-size:clamp(2.02rem,9.25vw,2.4rem);max-width:none;text-wrap:normal}}
+/* VAULT art direction mirrors the live product page and uses its real Studio capture. */
+.perspective-app .perspective-image{background:radial-gradient(ellipse at 76% 45%,#56451d70,transparent 60%),radial-gradient(ellipse at 18% 110%,#162d26a0,transparent 65%),#08090a}
+.perspective-app .perspective-stage-label{display:grid;gap:7px;margin-left:9%;max-width:41%;color:#f3f3f1;font-size:inherit;letter-spacing:normal}
+.perspective-stage-label small{font:550 clamp(.5rem,1.17vw,.73rem)/1.2 var(--font-mono,monospace);text-transform:uppercase;letter-spacing:.11em;color:#c5ab73}
+.perspective-stage-label b{font-size:clamp(1.9rem,5vw,4.15rem);line-height:.91;letter-spacing:-.05em}
+.perspective-stage-label>span{font-size:clamp(.67rem,1.28vw,1rem);line-height:1.28;max-width:14ch;color:#c8c6c1}
+.perspective-app .perspective-image img{inset:11% 8% auto auto;width:39%;height:auto;aspect-ratio:1206/2622;object-fit:unset;transform:rotate(5deg);border-radius:clamp(13px,2.25vw,24px);border:1px solid #c5ab7352;box-shadow:0 13px 36px #000b}
+@media(hover:hover){.perspective-app:hover .perspective-image img{transform:rotate(5deg) scale(1.035)}}
+@media(prefers-reduced-motion:reduce){.perspective-app:hover .perspective-image img{transform:rotate(5deg)}}

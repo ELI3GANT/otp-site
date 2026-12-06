@@ -65,7 +65,7 @@ const exampleHtml = read('starter-tide-and-torque.html');
 const exampleDom = new JSDOM(exampleHtml);
 assert.equal(exampleDom.window.document.querySelectorAll('main article').length, 1);
 assert.equal(exampleDom.window.document.querySelectorAll('form, iframe').length, 0);
-const tideVersion = require('node:crypto').createHash('sha256').update(read('tide-motion.js')).digest('hex').slice(0,12);
+const tideVersion = require('node:crypto').createHash('sha256').update(read('tide-motion.js').replace(/\r\n/g, '\n')).digest('hex').slice(0,12);
 assert.deepEqual([...exampleDom.window.document.querySelectorAll('script')].map(x=>x.getAttribute('src')), ['/tide-motion.js?v=' + tideVersion], 'The only demo script uses a content-versioned cache key');
 assert.match(read('index.html'), /\/launch\?source=homepage-hero&amp;service=starter-website#starter-order/);
 assert.match(launchHtml, /'starter-black-card','start-project','homepage-hero','homepage-cta'/);
@@ -84,7 +84,7 @@ for (const [demo, css] of [
   const doc = new JSDOM(read(demo));
   const sheet = doc.window.document.querySelector('style[data-demo-css]');
   assert.equal(sheet?.getAttribute('data-demo-css'), css, demo + ' embeds its primary stylesheet');
-  assert.equal(sheet.textContent.trim(), read(css).trim(), demo + ' uses the exact canonical stylesheet');
+  assert.equal(sheet.textContent.trim(), read(css).replace(/\r\n/g, '\n').trim(), demo + ' uses the exact canonical stylesheet');
   assert.equal(doc.window.document.querySelectorAll('link[rel="stylesheet"]').length, 0, demo + ' does not require a separate stylesheet fetch');
   doc.window.close();
 }
