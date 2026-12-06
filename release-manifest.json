@@ -1,13 +1,9 @@
 {
-  "releaseName": "otp-business-day-reply-window-2026-12-06",
-  "baseProductionCommit": "6cea6ff1fdd9d06802d8d158793fd5f8945414e2",
+  "releaseName": "otp-client-portal-mobile-header-2026-12-06",
+  "baseProductionCommit": "2cd13307c6610cb3baf2942315b475dfbfe16bbc",
   "includedFiles": [
-    "bookings.html",
-    "bookings.js",
-    "booking-intake-compact.css",
-    "scripts/prod_full_sweep.js",
-    "tests/bookings_contract.test.js",
-    "tests/booking_conversion_flow.test.js",
+    "portal.html",
+    "portal-entry.css",
     "release-manifest.json"
   ],
   "excludedDirtyFiles": [],
@@ -23,51 +19,52 @@
   "testsRun": [
     {
       "command": "npm test",
-      "status": "passed on the exact candidate: 60 tests, no failures"
+      "status": "passed on unchanged integrations at exact base in protected CI run 47632154357; this CSS-only candidate repeats all guarded checks"
     },
     {
       "command": "npm run security:scan",
-      "status": "passed at exact production base (guarded run 47630526200); unchanged integration, rerun by protected CI and guarded production gates"
+      "status": "passed on unchanged integrations at exact base in protected CI run 47632154357; this CSS-only candidate repeats all guarded checks"
     },
     {
       "command": "npm run build:speed-insights",
-      "status": "passed at exact production base (guarded run 47630526200); unchanged integration, rerun by protected CI and guarded production gates"
+      "status": "passed on unchanged integrations at exact base in protected CI run 47632154357; this CSS-only candidate repeats all guarded checks"
     },
     {
       "command": "npm run master_test:ci",
-      "status": "passed at exact production base (guarded run 47630526200); unchanged integration, rerun by protected CI and guarded production gates"
+      "status": "passed on unchanged integrations at exact base in protected CI run 47632154357; this CSS-only candidate repeats all guarded checks"
     },
     {
       "command": "npm run qa:preview:sweep",
-      "status": "passed at exact production base (guarded run 47630526200); unchanged integration, rerun by protected CI and guarded production gates"
+      "status": "passed on unchanged integrations at exact base in protected CI run 47632154357; this CSS-only candidate repeats all guarded checks"
     },
     {
-      "command": "git diff --check; node --check bookings.js",
-      "status": "passed source checks: no whitespace errors and syntax checks"
+      "command": "git diff --check; node --check portal.js",
+      "status": "passed: clean scoped CSS and unchanged successfully parsed portal script"
     }
   ],
   "browserQa": {
     "status": "passed",
-    "summary": "Exact production source rendered in iPhone-size WebKit with an isolated response. Quote displays two business days and the next step; consultation confirms a requested Eastern time, not a reservation. Nothing sent to production."
+    "summary": "Screen widths 320, 375, 393, 430, 520, 768 and 1440 on WebKit. Both themes toggle and header stays inside viewport. Preview cannot open an invite; live token, route and entry code unchanged."
   },
   "authenticatedSweep": {
     "status": "passed",
-    "summary": "passed at exact production base (guarded run 47630526200); unchanged integration, rerun by protected CI and guarded production gates"
+    "summary": "passed on unchanged integrations at exact base in protected CI run 47632154357; this CSS-only candidate repeats all guarded checks"
   },
   "deploymentTarget": {
     "project": "otp-site",
+    "previewUrl": "https://otp-preview-apex-dykui8v68-only-true-perspective.vercel.app/portal",
     "aliases": [
       "https://www.onlytrueperspective.tech",
       "https://onlytrueperspective.tech"
     ],
     "verificationRoutes": [
+      "/portal",
+      "/portal-entry.css?v=20261206-mobile-header-v1",
+      "/portal.js",
       "/start-project",
-      "/start-project?mode=consultation",
-      "/bookings",
       "/launch",
-      "/",
       "/api/launch/checkout-availability"
     ]
   },
-  "releaseIsolation": "Owner-approved two-business-day response guidance and verified receipt UI. No backend, request destination, analytics, checkout, Stripe, or data changes. Preview-only simulation code excluded."
+  "releaseIsolation": "Owner-approved public portal header CSS only. Do not change private invite authentication, customer access, tracking, billing, intake, workspace or pricing."
 }
