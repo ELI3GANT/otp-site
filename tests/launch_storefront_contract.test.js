@@ -206,7 +206,7 @@ assert.equal(reviewDialog.querySelector('.launch-review-scope').open, false);
 assert.equal(reviewDialog.querySelectorAll('.launch-review-amount').length, 1);
 dom.window.close();
 
-// Expired checkout recovery rotates only the payment attempt idempotency token.
+// A return URL alone does not prove an earlier session is expired or unpaid.
 const retryDom = new JSDOM(launchHtml, { url: 'https://www.onlytrueperspective.tech/launch?checkout=expired', runScripts: 'outside-only' });
 retryDom.window.HTMLElement.prototype.scrollIntoView = function () {};
 retryDom.window.OTP_LAUNCH_CATALOG = catalog;
@@ -219,9 +219,36 @@ const retryButton = [...retryDom.window.document.querySelectorAll('button')].fin
 assert.ok(retryButton, 'Expired checkout offers a retry action');
 retryButton.click();
 const retryAttempt = retryDom.window.OTP_LAUNCH_CONTEXT.load().checkout_attempt_id;
-assert.notEqual(retryAttempt, initialAttempt, 'Retry creates a fresh checkout idempotency key');
+assert.equal(retryAttempt, initialAttempt, 'An unverified checkout=expired URL cannot rotate the payment idempotency key');
 assert.equal(retryDom.window.OTP_LAUNCH_CONTEXT.load().booking_token, initialAttempt, 'Retry preserves the original booking identity');
-retryDom.window.close();
+(async () => {
+const retryPayloads = [];
+retryDom.window.fetch = async (path, options) => {
+  assert.equal(path, '/api/launch/checkout');
+  retryPayloads.push(JSON.parse(options.body));
+  return { status: 409, json: async () => retryPayloads.length === 1
+    ? ({ok: false, code: 'checkout_session_expired'})
+    : ({ok: false, code: 'checkout_payment_pending', message: 'Your earlier payment is still being confirmed.'}) };
+};
+retryDom.window.document.getElementById('lc-checkout-btn').click();
+const retriedEmail = retryDom.window.document.getElementById('lc-review-email');
+retriedEmail.value = 'synthetic@example.test';
+const confirm = retryDom.window.document.getElementById('lc-review-proceed-btn');
+assert.ok(confirm);
+confirm.click();
+await new Promise(resolve => setTimeout(resolve, 0));
+assert.equal(retryPayloads.length, 1, 'Verified expiry does not automatically create a new payment attempt');
+assert.equal(retryPayloads[0].idempotency_key, 'LAUNCH-CHK-'+initialAttempt);
+const replacementAttempt = retryDom.window.OTP_LAUNCH_CONTEXT.load().checkout_attempt_id;
+assert.notEqual(replacementAttempt, initialAttempt);
+assert.equal(retryDom.window.OTP_LAUNCH_CONTEXT.load().booking_token, initialAttempt);
+assert.match(retryDom.window.document.getElementById('lc-order-review-modal').textContent, /previous Stripe checkout expired/i);
+confirm.click();
+await new Promise(resolve => setTimeout(resolve, 0));
+assert.equal(retryPayloads.length, 2);
+assert.equal(retryPayloads[1].idempotency_key, 'LAUNCH-CHK-'+replacementAttempt);
+assert.equal(retryDom.window.OTP_LAUNCH_CONTEXT.load().checkout_attempt_id, replacementAttempt, 'An uncertain or pending payment never rotates the key');
+})().catch(err => { console.error(err); process.exitCode = 1; }).finally(() => retryDom.window.close());
 
 // 3. Private proposal page enforces noindex + no-referrer
 assert.ok(proposalHtml.includes('noindex, nofollow'), 'proposal.html stays private from search indexing');
