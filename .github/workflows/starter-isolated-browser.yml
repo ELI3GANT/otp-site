@@ -1,0 +1,42 @@
+name: Afterglow isolated browser verification
+on:
+  push:
+    branches: [qa/afterglow-demo-css-20261206]
+    paths: [.github/workflows/starter-isolated-browser.yml]
+permissions:
+  contents: read
+jobs:
+  isolated:
+    if: github.repository == 'ELI3GANT/otp-site' && github.ref == 'refs/heads/qa/afterglow-demo-css-20261206'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Install locked dependencies, without lifecycle scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install Chromium before disconnecting network
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Run browser suite in disconnected network namespace
+        shell: bash
+        run: |
+          set -eu
+          report=$(mktemp)
+          status=0
+          sudo unshare --net --fork /bin/bash -eu -c '
+            ip link set lo up
+            test "$(ip -o link show | wc -l)" -eq 1
+            ip link show dev lo >/dev/null
+            test -z "$(ip route show default)"
+            test -z "$(ip -6 route show default)"
+            printf "%s\n" "Network check passed: private loopback only."
+            exec sudo -u "$1" /usr/bin/env -i HOME="$2" PATH="$3" CI=1 LIVE_API_URL= PLAYWRIGHT_BROWSERS_PATH="$4" npm run test:e2e
+          ' _ "$(id -un)" "$(mktemp -d)" "$PATH" "$HOME/.cache/ms-playwright" >"$report" 2>&1 || status=$?
+          cat "$report"
+          test "$status" -eq 0
+          ! grep -q "browser launch skipped" "$report"
+          grep -q "Starter flow has no uncaught browser errors" "$report"

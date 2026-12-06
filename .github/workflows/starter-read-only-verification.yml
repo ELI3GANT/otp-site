@@ -1,0 +1,57 @@
+name: Afterglow release read-only verification
+on:
+  push:
+    branches: [qa/afterglow-demo-css-20261206]
+    paths: [.github/workflows/starter-read-only-verification.yml, scripts/prod_full_sweep.js]
+permissions:
+  contents: read
+concurrency:
+  group: starter-read-only-verification
+  cancel-in-progress: false
+jobs:
+  signed-in-preview:
+    if: github.repository == 'ELI3GANT/otp-site' && github.ref == 'refs/heads/qa/afterglow-demo-css-20261206'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Verify protected Sandbox and read-only admin endpoints
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          OTP_SWEEP_ADMIN_PASSCODE: ${{ secrets.OTP_QA_SWEEP_ADMIN_PASSCODE }}
+        shell: bash
+        run: |
+          set -eu
+          umask 077
+          report=$(mktemp)
+          trap 'rm -f "$report"' EXIT
+          status=0
+          node scripts/qa_preview_full_sweep.js >"$report" 2>&1 || status=$?
+          unset VERCEL_TOKEN VERCEL_ORG_ID VERCEL_PROJECT_ID OTP_SWEEP_ADMIN_PASSCODE
+          node - "$report" "$status" <<'JS'
+          const fs = require('node:fs');
+          const output = fs.readFileSync(process.argv[2], 'utf8');
+          const code = Number(process.argv[3]);
+          const ready = output.includes('Protected QA readiness passed;');
+          const start = output.indexOf('\n{');
+          let summary;
+          try { summary = start >= 0 ? JSON.parse(output.slice(start + 1)) : null; } catch {}
+          const pub = summary?.publicChecks || [], admin = summary?.adminChecks || [];
+          const checks = [...pub, ...admin];
+          const counts = xs => xs.filter(x => x.ok).length + '/' + xs.length;
+          console.log('Isolated readiness: ' + (ready ? 'passed' : 'not verified'));
+          console.log('Public checks: ' + counts(pub));
+          console.log('Authenticated reads: ' + counts(admin));
+          const failures = checks.filter(x=>!x.ok).map(x=>String(x.name).replace(/[^a-z0-9_-]/gi,'').slice(0,55));
+          if(failures.length) console.log('Failed check names: '+failures.join(', '));
+          const pass=code===0&&ready&&summary?.ok===true&&summary?.adminAuth?.configured===true&&admin.length>0;
+          if(!pass) console.log('Signed-in release QA did not pass; no deployment was attempted.');
+          process.exit(pass?0:1);
+          JS
