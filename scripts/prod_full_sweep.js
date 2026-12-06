@@ -107,6 +107,15 @@ const qaDirectDbDisabled = process.env.OTP_SWEEP_QA_DIRECT_DB_DISABLED === '1'
 const legacyBookingsKey = '20261112-budget-fit-preview-v2';
 const effectivePublicTargets = qaDirectDbDisabled
   ? publicTargets.map((target) => {
+    // The permanent QA site intentionally keeps its older VAULT copy.
+    if (target.name === 'vault-product') {
+      return {
+        ...target,
+        markers: target.markers.map((marker) => marker === 'Requires iOS 18 or iPadOS 18 or later.'
+          ? 'Ready for iOS 26.'
+          : marker)
+      };
+    }
     if (target.name === 'bookings') {
       return {
         ...target,
