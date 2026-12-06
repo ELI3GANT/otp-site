@@ -63,14 +63,14 @@
     if (!proofOnly) media.setAttribute('aria-label', 'Explore ' + project.title);
     const img = document.createElement('img');
     const artwork = {
-      'otp-os': { src: '/assets/archive/os-gallery-v3.jpg', alt: 'OTP OS cover with the public sample client workspace' },
+      'otp-os': { src: '/assets/otp-os-case/cover-v2.jpg', alt: 'OTP OS cover with a close-up of the real sample client workspace', width: 1440, height: 840 },
       'otp-fixline': { src: '/assets/archive/fixline-gallery-v3.jpg', alt: 'FIXLINE cover showing the real public review intake' },
       protocol: { src: '/assets/archive/protocol-website.jpg', alt: 'PROTOCOL’s public music release page' }
     }[project.id] || project.heroImage;
     img.src = safeHref(artwork.src, root.location.origin);
     img.alt = artwork.alt;
-    img.width = project.heroImage.width;
-    img.height = project.heroImage.height;
+    img.width = artwork.width || project.heroImage.width;
+    img.height = artwork.height || project.heroImage.height;
     img.loading = order.indexOf(project.id) < 2 ? 'eager' : 'lazy';
     img.decoding = 'async';
     img.addEventListener('error', () => { img.hidden = true; media.append(node('span', 'archive-image-unavailable', `${project.title} · Image unavailable`)); }, { once: true });

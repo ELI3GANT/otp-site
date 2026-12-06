@@ -60,9 +60,9 @@ const publicTargets = [
   { name: 'insight', path: '/insight?slug=spooky-luh-ooky', kind: 'html', markers: ['post-content', 'back-to-vault'] },
   { name: 'privacy', path: '/privacy', kind: 'html' },
   { name: 'terms', path: '/terms', kind: 'html' },
-  { name: 'archive', path: '/archive', kind: 'html', markers: ['/archive.css?v=20261112-floivation-newest-v1', '/archive.js?v=archive-gallery-v3', '/archive-gallery.css?v=archive-gallery-v3', '/archive-gallery.js?v=archive-gallery-v3', 'data-project-id="floivation"', 'archive-project-newest', 'FLOIVATION'] },
+  { name: 'archive', path: '/archive', kind: 'html', markers: ['/archive.css?v=20261112-floivation-newest-v1', '/archive.js?v=archive-gallery-v3-os-v2', '/archive-gallery.css?v=archive-gallery-v3', '/archive-gallery.js?v=archive-gallery-v3', 'data-project-id="floivation"', 'archive-project-newest', 'FLOIVATION'] },
   { name: 'archive-css', path: '/archive.css?v=20261112-floivation-newest-v1', kind: 'css', markers: ['.archive-project-newest', '.archive-case-study-card.is-featured'] },
-  { name: 'archive-js', path: '/archive.js?v=archive-gallery-v3', kind: 'js', markers: ["const order = ['floivation', 'hyh-architecture-design'", 'archive-project-newest'] },
+  { name: 'archive-js', path: '/archive.js?v=archive-gallery-v3-os-v2', kind: 'js', markers: ["const order = ['floivation', 'hyh-architecture-design'", 'archive-project-newest'] },
   { name: 'public-navigation-js', path: '/public-shell.js?v=20261112-client-navigation-v1', kind: 'js', markers: ['Client Portal', 'Services', '/portal'] },
   { name: 'public-system-css', path: '/public-system.css?v=20261112-client-navigation-v1', kind: 'css', markers: ['public-light-drift 46s', 'public-light-drift 58s'] },
   { name: 'payment-success', path: '/payment-success', kind: 'html' },
@@ -109,10 +109,10 @@ const effectivePublicTargets = qaDirectDbDisabled
   ? publicTargets.map((target) => {
     // Protected QA deliberately retains its original Archive bundle.
     if (target.name === 'archive') {
-      return { ...target, markers: target.markers.filter(marker => !marker.startsWith('/archive-gallery.')).map(marker => marker.replace('archive.js?v=archive-gallery-v3', 'archive.js?v=20261112-floivation-newest-v1')) };
+      return { ...target, markers: target.markers.filter(marker => !marker.startsWith('/archive-gallery.')).map(marker => marker.replace('archive.js?v=archive-gallery-v3-os-v2', 'archive.js?v=20261112-floivation-newest-v1')) };
     }
     if (target.name === 'archive-js') {
-      return { ...target, path: target.path.replace('archive.js?v=archive-gallery-v3', 'archive.js?v=20261112-floivation-newest-v1') };
+      return { ...target, path: target.path.replace('archive.js?v=archive-gallery-v3-os-v2', 'archive.js?v=20261112-floivation-newest-v1') };
     }
     if (target.name === 'home') {
       return { ...target, markers: target.markers.map(marker => marker === 'Websites, Booking Systems &amp; Apps | OnlyTruePerspective' ? 'OnlyTruePerspective | Rhode Island Creative Technology &amp; Media Studio' : marker) };

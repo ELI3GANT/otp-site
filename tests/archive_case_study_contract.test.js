@@ -173,7 +173,7 @@ const flooropsCard = renderedDocument.querySelector('[data-project-id="floorops"
 const floivationCard = renderedDocument.querySelector('[data-project-id="floivation"]');
 assert.equal(flooropsCard, null, 'runtime Archive does not reintroduce unlisted FloorOps');
 assert.strictEqual(floivationCard.querySelector('.archive-project-action-primary').textContent, 'Read Case Study', 'FLOIVATION keeps its custom case-study action in the rendered Archive card');
-assert.ok(archive.includes('archive.css?v=20261112-floivation-newest-v1') && archive.includes('archive.js?v=archive-gallery-v3'), 'Archive refreshes its newest-first project layout assets');
+assert.ok(archive.includes('archive.css?v=20261112-floivation-newest-v1') && archive.includes('archive.js?v=archive-gallery-v3-os-v2'), 'Archive refreshes its newest-first project layout assets');
 
 const proofCard = renderedDocument.querySelector('[data-project-id="protocol"]');
 assert.ok(proofCard.textContent.includes('Past release'), 'PROTOCOL stays visible as past work');
@@ -247,6 +247,15 @@ for (const project of projects) {
     const imagePath = img.getAttribute('src');
     const proxiedWarehouseImage = project.id === 'floorops' && imagePath.startsWith('/images/warehouse/');
     assert.ok(proxiedWarehouseImage || fs.existsSync(path.join(root, imagePath)), project.id + ' local or explicitly proxied evidence asset exists');
+  }
+  if (project.id === 'otp-os') {
+    assert.equal(page.querySelector('.os-hero h1').textContent, 'From the first inquiry to final delivery.');
+    assert.equal(page.querySelector('.os-cover img').getAttribute('src'), '/assets/otp-os-case/cover-v2.jpg');
+    assert.ok(page.querySelector('.os-sample-note').textContent.includes('fictional records'));
+    assert.equal(page.querySelectorAll('.os-steps details').length, 4);
+    assert.equal(page.querySelector('.os-screenshot a').getAttribute('href'), '/assets/otp-os-case/client-workspace.jpg');
+    assert.ok(!page.querySelector('a[href="/archive-card.html"]'), 'preview-only link never ships');
+    assert.ok(archive.includes('/assets/otp-os-case/cover-v2.jpg') && archiveClient.includes('/assets/otp-os-case/cover-v2.jpg'), 'static and enhanced Archive use the approved cover');
   }
   if (project.id === hyh.id) {
     assert.equal(page.querySelectorAll('.project-comparison figure').length, 2);
