@@ -74,7 +74,7 @@ for (const sweep of [terminalSweep, fullSweep]) {
   assert.ok(sweep.includes('portal-shell') && sweep.includes('portal-root'), 'production sweep pins the current private portal CSS shell');
   assert.ok(!sweep.includes("'Insights'") && !sweep.includes('client-shell') && !sweep.includes('documents-list'), 'production sweep contains no retired source markers');
 }
-assert.ok(/<title>OnlyTruePerspective[^<]+<\/title>/.test(homepage), 'canonical homepage title identifies the brand');
+assert.ok(/<title>[^<]*OnlyTruePerspective[^<]*<\/title>/.test(homepage), 'canonical homepage title identifies the brand');
 assert.ok(clientCss.includes('.portal-shell') && clientCss.includes('.portal-root'), 'canonical private portal CSS markers exist in source');
 assert.ok(schemaMigration.includes('OTP SYSTEM MIGRATION V1.3.0'), 'schema endpoint migration marker exists in source');
 assert.ok(terminalSweep.includes('OTP SYSTEM MIGRATION V1.3.0') && !terminalSweep.includes('SECURE_HARDENING_PRO'), 'terminal sweep validates the migration actually served by the endpoint');

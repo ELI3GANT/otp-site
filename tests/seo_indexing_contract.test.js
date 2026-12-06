@@ -28,9 +28,9 @@ const pages = {
     indexable: true
   },
   'index.html': {
-    title: 'OnlyTruePerspective | Rhode Island Creative Technology & Media Studio',
+    title: 'Websites, Booking Systems & Apps | OnlyTruePerspective',
     canonical: 'https://www.onlytrueperspective.tech/',
-    descriptionSnippet: 'helps artists, creators, and businesses',
+    descriptionSnippet: 'builds websites, booking systems, and custom apps',
     indexable: true
   },
   'bookings.html': {
