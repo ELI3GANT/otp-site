@@ -258,9 +258,11 @@ for (const project of projects) {
     assert.ok(archive.includes('/assets/otp-os-case/cover-v2.jpg') && archiveClient.includes('/assets/otp-os-case/cover-v2.jpg'), 'static and enhanced Archive use the approved cover');
   }
   if (project.id === hyh.id) {
-    assert.equal(page.querySelectorAll('.project-comparison figure').length, 2);
+    assert.equal(page.querySelectorAll('.project-comparison img').length, 2);
+    assert.equal(page.querySelectorAll('.hyh-presets button').length, 3);
+    assert.equal(page.querySelector('.hyh-range input').value, '48');
     for (const state of ['before', 'after']) {
-      assert.ok(page.querySelector('.project-comparison').textContent.includes(hyh.beforeAfter[state].label));
+      assert.ok([...page.querySelectorAll('.hyh-open a')].some(a => a.getAttribute('href') === '/' + hyh.beforeAfter[state].src), 'full-size proof link uses the original evidence');
       assert.ok([...page.querySelectorAll('.project-comparison img')].some(img => img.getAttribute('src').endsWith(hyh.beforeAfter[state].src)), 'comparison uses original evidence');
     }
   }

@@ -1,18 +1,13 @@
 {
-  "releaseName": "otp-os-case-v2-2026-12-06",
-  "baseProductionCommit": "3e3e674664f9751e5e3ca0d7efccce6fa7c00a9d",
+  "releaseName": "otp-hyh-case-study-2026-12-06",
+  "baseProductionCommit": "b1a4d917b3d29fc2516456729ee6f93fdc62f324",
   "includedFiles": [
-    "archive.html",
-    "archive.js",
-    "assets/otp-os-case/client-workspace.jpg",
-    "assets/otp-os-case/cover-v2.jpg",
-    "otp-os-case.css",
-    "otp-os-case.js",
+    "hyh-case-story.js",
+    "hyh-case.css",
+    "hyh-case.js",
     "project-stories.js",
     "release-manifest.json",
-    "scripts/prod_full_sweep.js",
-    "tests/archive_case_study_contract.test.js",
-    "tests/homepage_visual_contract.test.js"
+    "tests/archive_case_study_contract.test.js"
   ],
   "excludedDirtyFiles": [],
   "generatedArtifactsExcluded": [
@@ -27,7 +22,7 @@
   "testsRun": [
     {
       "command": "npm test",
-      "status": "passed: full local test suite including Archive and OTP OS rendered case study contracts."
+      "status": "passed: full local suite including original HYH comparison evidence and exact CTA path."
     },
     {
       "command": "npm run security:scan",
@@ -39,24 +34,24 @@
     },
     {
       "command": "npm run master_test:ci",
-      "status": "passed on the protected baseline in run 47685129427; guarded production release reruns this check."
+      "status": "passed on the protected Archive baseline in run 47685129427; guarded release reruns this check."
     },
     {
       "command": "npm run qa:preview:sweep",
-      "status": "passed on the protected baseline in run 47685129427; guarded production release reruns this check."
+      "status": "passed on the protected Archive baseline in run 47685129427; guarded release reruns this check."
     },
     {
-      "command": "git diff --check; node --check project-stories.js; node --check otp-os-case.js",
+      "command": "git diff --check; node --check project-stories.js; node --check hyh-case.js; node --check hyh-case-story.js",
       "status": "passed: scoped syntax and clean whitespace."
     }
   ],
   "browserQa": {
     "status": "passed",
-    "summary": "Hosted cover V2 plus integrated local routes verified in WebKit at 320 and 390 and Chromium at 1440: Archive opens case study, both themes, four workflow steps, fictional sample workspace, and existing custom quote CTAs."
+    "summary": "Hosted review and real local production renderer passed 320/390 WebKit and 1440 Chromium tests for original captures, Before/Split/After, native keyboard range, themes and preserved quote link."
   },
   "authenticatedSweep": {
     "status": "passed",
-    "summary": "Protected Archive baseline passed authenticated reads on isolated Preview and Production in 47685129427. This public presentation-only change has no auth or application logic changes; release gate reruns these sweeps."
+    "summary": "Protected Archive baseline passed authenticated reads on isolated Preview and Production in 47685129427. HYH is a public case-study-only presentation change; release gate reruns the protected sweeps."
   },
   "deploymentTarget": {
     "project": "otp-site",
@@ -65,14 +60,12 @@
       "https://onlytrueperspective.tech"
     ],
     "verificationRoutes": [
+      "/projects/hyh-architecture-design",
       "/archive",
       "/projects/otp-os",
-      "/assets/otp-os-case/cover-v2.jpg",
-      "/assets/otp-os-case/client-workspace.jpg",
-      "/projects/hyh-architecture-design",
       "/bookings",
       "/api/launch/checkout-availability"
     ]
   },
-  "releaseIsolation": "OTP OS public case study and Archive card only. Screenshot contains fictional records from the public read-only sample. No checkout, pricing, app, authorization or customer-data changes."
+  "releaseIsolation": "HYH public case study only, using the same original before-and-after assets. No changes to homepage, client project hosting, checkout, pricing or private data."
 }
