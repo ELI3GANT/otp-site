@@ -75,3 +75,14 @@
 @media (prefers-reduced-motion: reduce) {
   .portal-entry-submit { transition: none; }
 }
+
+/* Scope the client entry header; shared workspace mobile buttons remain untouched. */
+.portal-entry-header .portal-entry-header-actions{min-inline-size:0}
+.portal-entry-header-actions .status-pill{white-space:nowrap;margin-inline-start:0}
+.portal-entry-header-actions .portal-theme-toggle{width:auto;inline-size:auto;min-inline-size:60px;min-block-size:44px;margin:0;flex:0 0 auto}
+@media(max-width:520px){
+  .portal-entry-header .portal-entry-header-actions{width:100%;inline-size:100%;margin:0;justify-content:space-between;gap:8px}
+  .portal-entry-header .portal-entry-brand{min-inline-size:0;max-inline-size:100%}
+  .portal-entry-header{gap:10px}
+  .portal-entry-header .portal-entry-brand p{overflow-wrap:anywhere}
+}
