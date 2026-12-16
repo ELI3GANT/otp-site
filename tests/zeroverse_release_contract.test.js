@@ -140,3 +140,16 @@ test('new archive returns to the canonical homepage after film selection', () =>
     scope.window.close();
   }
 });
+
+test('ZEROVERSE links directly to every existing homepage destination', () => {
+  const { JSDOM } = require('jsdom');
+  const rendered = new JSDOM(home).window.document;
+  const legacy = new JSDOM(load('index.html')).window.document;
+  const pathname = (a) => new URL(a.getAttribute('href'), 'https://www.onlytrueperspective.tech').pathname;
+  const paths = [...new Set([...legacy.querySelectorAll('a[href^="/"]')].map(pathname))].filter(p => p !== '/');
+  const accessible = new Set([...rendered.querySelectorAll('#otp-directory a[href^="/"]')].map(pathname));
+  assert.deepEqual(paths.filter(path => !accessible.has(path)), []);
+  assert(rendered.querySelector('header nav a[href^="/launch?"]'));
+  assert(rendered.querySelector('#origin a[href^="/launch?"]'));
+  assert(rendered.querySelector('#origin a[href="/#otp-directory"]'));
+});
