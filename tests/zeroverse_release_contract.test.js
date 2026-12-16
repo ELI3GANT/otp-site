@@ -54,6 +54,8 @@ test('homepage keeps OTP sales routes and return navigation', () => {
   assert.match(home, /href="\/start-project\?source=zeroverse-home"/);
   assert.match(home, /film-archive\.html\?entry=studio-return&amp;from=home/);
   assert.equal((home.match(/from=studio&amp;return=home/g) || []).length, 3);
+  assert.match(home, /#reality-switch button\[aria-pressed=true\]\{color:#fff1e9\}/);
+  assert.match(home, /@media\(max-width:760px\)\{body\[data-build="world-builder"\]\.cosmos-on \.origin \.signal-hud\{display:none\}\}/);
   assert.match(load('zeroverse/universe/supernova/screening.js'), /\/\?from=archive&entry=studio-return#studio/);
   assert.match(load('zeroverse/universe/world/supernova/journey.js'), /\/\?from=world&entry=studio-return#studio/);
 });
