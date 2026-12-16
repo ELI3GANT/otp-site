@@ -258,8 +258,8 @@ async function init(){
  document.addEventListener('otp:warp',e=>{if(launchJump(e.detail.id))e.preventDefault();});
  q('#hyper-skip')?.addEventListener('click',()=>finishTravel(true));
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&jump){e.preventDefault();finishTravel(false)}});
- addEventListener('wheel',()=>{if(jump)finishTravel(false)},{passive:true});
- addEventListener('touchmove',()=>{if(jump)finishTravel(false)},{passive:true});
+ addEventListener('wheel',()=>{if(jump&&!body.classList.contains('realm-open'))finishTravel(false)},{passive:true});
+ addEventListener('touchmove',()=>{if(jump&&!body.classList.contains('realm-open'))finishTravel(false)},{passive:true});
  q('#fury').hidden=false;q('#fury').addEventListener('click',()=>{if(!enabled||reduced.matches)return;q('#nav-map')?.close();if(Math.abs(path)>.13&&launchJump('origin'))solarRequest=true;else lastStorm=performance.now();hyperStatus.textContent='Solar observation.';document.dispatchEvent(new CustomEvent('otp:sonic',{detail:'flare'}));queue();});
  document.addEventListener('otp:realm-approach',e=>{
   if(!enabled||reduced.matches||jump||flight||realm)return;
@@ -330,9 +330,10 @@ async function init(){
   }
   lastDrawAt=t;
   if(realm?.state==='open'){
+   if(!proof&&!body.classList.contains('realm-forming'))return;
    matter??=makeMatter();const a=matter.frame(t,w,h);renderer.render(a.scene,a.camera);runtimeFrame(performance.now());host.dataset.realm='open';if(proof)proof.frame(renderer.domElement,'GOD PARTICLE',q('#realm-phase')?.textContent,null);
    if(a.done&&!realmFormed){realmFormed=true;document.dispatchEvent(new Event('otp:matter-ready'))}
-   if(q('#creation-beacon[open]')){idleTimer=setTimeout(()=>{idleTimer=0;queue()},250);}else if(body.classList.contains('realm-forming')&&!a.done)queue();else idleTimer=setTimeout(()=>{idleTimer=0;queue()},mobile?62:33);return;
+   if(proof&&q('#creation-beacon[open]')){idleTimer=setTimeout(()=>{idleTimer=0;queue()},250);}else if(body.classList.contains('realm-forming')&&!a.done)queue();else if(proof)idleTimer=setTimeout(()=>{idleTimer=0;queue()},mobile?62:33);return;
   }
   const d=check?1:prev?1-Math.exp(-(t-prev)/70):1;check=false;prev=t;
   let streak=0,warpElapsed=0,warpDir=1,warpIndex=0,charge=0;

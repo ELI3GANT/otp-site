@@ -11,10 +11,13 @@ const names={origin:'Origin',services:'Services Constellation',studio:'Studio Ne
 let locationId='origin'; const visited=new Set(['origin']);
 function element(tag,text,cls){const el=document.createElement(tag);if(text)el.textContent=text;if(cls)el.className=cls;return el}
 const obscured=()=>all('body>.nav,body>main,body>footer,body>.rail,body>.galaxy-targets');
-let realmTrigger=null, entryTimer=0;
+let realmTrigger=null, entryTimer=0, journeyScroll=0;
+const chamberScroll=q('#chamber-scroll');
+function chamberTop(){chamberScroll.scrollTo({top:0,behavior:'instant'});}
+
 function enterRealm(){
- clearTimeout(entryTimer);dlg.hidden=false;dlg.open=true;dlg.dataset.workspace=current?'result':'intake';document.body.classList.add('realm-open');
- obscured().forEach(x=>{x.inert=true});
+ clearTimeout(entryTimer);journeyScroll=window.scrollY;dlg.hidden=false;dlg.open=true;dlg.dataset.workspace=current?'result':'intake';document.body.classList.add('realm-open');
+ obscured().forEach(x=>{x.inert=true});chamberTop();
  q('#realm-phase').textContent=current?'MANIFESTATION':'THOUGHT';
  q('#creation-title').setAttribute('tabindex','-1');q('#creation-title').focus({preventScroll:true});
 }
@@ -22,6 +25,7 @@ function leaveRealm(){
  if(!dlg.open)return;
  dlg.hidden=true;dlg.open=false;run++;q('#skip-genesis').hidden=true;clearTimeout(entryTimer);document.body.classList.remove('realm-open','realm-forming','realm-manifested');
  obscured().forEach(x=>{x.inert=false});
+ if(Math.abs(window.scrollY-journeyScroll)>1)window.scrollTo({top:journeyScroll,behavior:'instant'});
  document.dispatchEvent(new Event('otp:realm-exit'));
  if(current)renderResult(false);realmTrigger?.focus({preventScroll:true});
 }
@@ -165,10 +169,10 @@ function renderResult(announce=true,animate=false){
  preview.classList.toggle('genesis-first-frame',animate&&!reduced.matches&&!navigator.connection?.saveData);
  if(animate){const art=preview.querySelector('.reality-art');art?.addEventListener('animationend',()=>{if(preview.contains(art))preview.classList.remove('genesis-first-frame')},{once:true});}
  document.body.classList.remove('realm-forming');if(dlg.open)document.body.classList.add('realm-manifested');q('#realm-phase').textContent='MANIFESTATION';
- if(announce){status.textContent='Direction ready: '+current.match.label+'.';if(innerWidth<=760&&dlg.open)stage.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'});}
+ if(announce){status.textContent='Direction ready: '+current.match.label+'.';}
 }
 function awaken(b){
- const seq=++run;dlg.dataset.workspace='forming';document.body.classList.remove('realm-manifested');stage.classList.remove('revealed');preview.hidden=true;q('#result-actions').hidden=true;
+ const seq=++run;chamberTop();dlg.dataset.workspace='forming';document.body.classList.remove('realm-manifested');stage.classList.remove('revealed');preview.hidden=true;q('#result-actions').hidden=true;
  const still=q('#no-result');still.hidden=true;status.textContent='Assembling your direction.';
  if(reduced.matches||navigator.connection?.saveData){renderResult();return}
  const variants=makeRealities(b);const detail={direction:b.direction,realities:variants.map(x=>({name:x.name,color:x.palette[1],mode:x.layout})),palette:variants[variant]?.palette||samplePalette(b,tone),material:b.material,typography:b.typography,variant,art:registerArt(b.direction,b)};

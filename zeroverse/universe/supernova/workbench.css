@@ -72,3 +72,64 @@
 @media(prefers-reduced-motion:reduce){
  #particle-dialog #concept.genesis-first-frame .reality-art,#particle-dialog #concept.genesis-first-frame .reality-copy{animation:none!important}
 }
+
+/* One independently scrolling surface; the stage and controls do not scroll. */
+html:has(body.realm-open),body.realm-open{overflow:hidden;overscroll-behavior:none}
+body.realm-open #particle-dialog.creation-realm:not([hidden]){
+ display:grid;grid-template-rows:auto minmax(0,1fr);height:100dvh;max-height:none;overflow:hidden;padding:0;
+ isolation:isolate;background:#0b0913;
+}
+body.realm-open.realm-forming #particle-dialog.creation-realm:not([hidden]){background:#0b09134d}
+#particle-dialog .chamber-sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse at 71% 36%,#241a36 0%,#150f22 35%,#0b0913 78%)}
+#particle-dialog[data-workspace=forming] .chamber-sky{visibility:hidden}
+#particle-dialog .chamber-cloud{position:absolute;inset:-12%;opacity:.72;
+ background:radial-gradient(ellipse at 67% 49%,#51314b50,transparent 30%),radial-gradient(ellipse at 78% 34%,#3b41675c,transparent 33%),radial-gradient(ellipse at 52% 74%,#62382540,transparent 30%)}
+#particle-dialog:not([hidden]) .chamber-cloud{will-change:transform;animation:otp-chamber-drift 18s ease-in-out infinite alternate}
+#particle-dialog .chamber-dust{position:absolute;inset:0;opacity:.65;background:
+ radial-gradient(circle at 68% 19%,#f5d7bf 0 1px,transparent 2px),
+ radial-gradient(circle at 79% 58%,#ffddce 0 1px,transparent 2px),
+ radial-gradient(circle at 88% 34%,#c7c7ff 0 1px,transparent 2px),
+ radial-gradient(circle at 57% 40%,#e7c6d7 0 1px,transparent 2px),
+ radial-gradient(circle at 94% 66%,#ecc0b2 0 1px,transparent 2px),
+ radial-gradient(circle at 77% 77%,#c4bcf8 0 1px,transparent 2px),
+ radial-gradient(circle at 39% 34%,#d6b2cf 0 1px,transparent 2px)}
+#particle-dialog .dialog-bar.chamber-bar{z-index:2;position:relative;top:auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:nowrap;gap:clamp(6px,2vw,24px);min-width:0;margin:0;
+ padding:calc(env(safe-area-inset-top) + 12px) clamp(12px,4vw,48px) 12px;background:#0b0915f7;border-bottom:1px solid #a68ba03d}
+#particle-dialog .chamber-brand{display:flex;align-items:center;gap:12px;min-width:0}
+#particle-dialog .chamber-brand small{font-size:.63rem;line-height:1.25;letter-spacing:.11em}
+#particle-dialog .chamber-bar h2{font-size:clamp(1.15rem,3.25vw,2rem);line-height:1.07;letter-spacing:-.032em;color:#fff1e7;margin:3px 0 0;text-wrap:balance}
+#particle-dialog .chamber-sigil{width:23px;height:23px;border:1px solid #e3b18d;border-radius:50%;flex:none;display:grid;place-items:center}
+#particle-dialog .chamber-sigil:after{content:'';width:6px;height:6px;border-radius:50%;background:#ffe1bb;box-shadow:0 0 9px #e9a074}
+#particle-dialog .chamber-bar .realm-meter{margin:0 0 0 auto;color:#f2c9bd;white-space:nowrap;font-size:.62rem;letter-spacing:.11em}
+#particle-dialog .chamber-bar .realm-actions{display:flex;align-items:center;gap:6px;flex:none}
+#particle-dialog .chamber-bar button{min-height:44px;height:auto;line-height:1.1;border-color:#c79ca266;padding:7px 11px;font-size:.74rem}
+#particle-dialog .chamber-scroll{overflow-y:auto;overflow-x:hidden;min-height:0;overscroll-behavior-y:contain;scrollbar-gutter:stable;padding-bottom:calc(env(safe-area-inset-bottom) + 24px);-webkit-overflow-scrolling:touch}
+#particle-dialog[data-workspace=intake] #creation-content{align-items:center;min-height:min(580px,calc(100svh - 115px));gap:clamp(12px,5vw,70px);padding-block:clamp(26px,5vw,66px)}
+#particle-dialog[data-workspace=intake] .creation-left{position:relative;z-index:1;max-width:560px}
+#particle-dialog .chamber-kicker{font:650 .73rem/1.35 system-ui;letter-spacing:.13em;text-transform:uppercase;color:#f0ba99;margin:0 0 15px}
+#particle-dialog[data-workspace=intake] .prep{font-weight:500;line-height:.99;font-family:Georgia,serif;letter-spacing:-.045em;max-width:13ch}
+#particle-dialog #idea{background:#100e1be6;border-color:#be9d9a5c;border-radius:12px;box-shadow:none}
+#particle-dialog #idea:focus-visible,#particle-dialog button:focus-visible{outline:2px solid #ffca95;outline-offset:3px}
+#particle-dialog[data-workspace=intake] .creation-stage{min-height:0}
+#particle-dialog[data-workspace=intake] .particle-idol{display:block!important;width:min(100%,465px);filter:none;animation:otp-chamber-orbit 9s ease-in-out infinite alternate}
+#particle-dialog[data-workspace=intake] #no-result{display:block!important;position:static;text-transform:none;letter-spacing:.025em;font:500 .87rem/1.4 system-ui;color:#e2ccd8;margin:-8px 0 0;padding:0}
+#particle-dialog .chamber-back-short{display:none}
+@keyframes otp-chamber-drift{from{transform:translate3d(-1.9%,.9%,0) scale(1.02)}to{transform:translate3d(2.4%,-1.3%,0) scale(1.08)}}
+@keyframes otp-chamber-orbit{from{transform:translate3d(0,3px,0) rotate(-3deg)}to{transform:translate3d(0,-7px,0) rotate(4deg)}}
+@media(max-width:760px){
+ #particle-dialog .dialog-bar.chamber-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;row-gap:5px}
+ #particle-dialog .chamber-bar .realm-meter{grid-area:2/1/3/3;margin:0;padding-top:1px}
+ #particle-dialog .chamber-bar .realm-actions{grid-area:1/2/2/3;justify-self:end}
+ #particle-dialog .chamber-back-full{display:none}
+ #particle-dialog .chamber-back-short{display:inline}
+ #particle-dialog[data-workspace=forming] .chamber-bar .realm-actions{margin-left:auto}
+ #particle-dialog .chamber-sigil{display:none}
+ #particle-dialog .chamber-brand small{font-size:.53rem}
+ #particle-dialog .chamber-bar button{font-size:.68rem;padding-inline:7px}
+ #particle-dialog[data-workspace=intake] #creation-content{min-height:0}
+ #particle-dialog[data-workspace=intake] .creation-right:has(#concept[hidden]){display:block}
+ #particle-dialog[data-workspace=intake] .particle-idol{width:min(61vw,232px)}
+ #particle-dialog .chamber-sky{background:radial-gradient(ellipse at 52% 61%,#281b3d 0%,#130e20 45%,#0b0913 92%)}
+}
+@media(prefers-reduced-motion:reduce){#particle-dialog:not([hidden]) .chamber-cloud,#particle-dialog[data-workspace=intake] .particle-idol{animation:none;will-change:auto}}

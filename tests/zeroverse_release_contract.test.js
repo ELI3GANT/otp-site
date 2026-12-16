@@ -164,3 +164,16 @@ test('the GOD PARTICLE reveal retains a truthful study label and motion fallback
   assert.match(css, /prefers-reduced-motion:reduce/);
   assert.equal(workbenchPages({capabilityMatches:[{title:'GRAINWORK'}]}, {reference:{title:'An illustrative alternate'}})[1][0], 'Finishes');
 });
+
+test('GOD PARTICLE uses a pinned top bar and an isolated scroll surface', () => {
+  const { JSDOM } = require('jsdom');
+  const document = new JSDOM(home).window.document;
+  assert(document.querySelector('#particle-dialog > .chamber-bar #creation-title'));
+  assert(document.querySelector('#particle-dialog > #chamber-scroll #idea-form'));
+  assert(document.querySelector('#particle-dialog > #chamber-scroll #result-actions'));
+  const css = load('zeroverse/universe/supernova/workbench.css');
+  assert.match(css, /\.chamber-scroll\{overflow-y:auto;overflow-x:hidden/);
+  assert.match(css, /overscroll-behavior-y:contain/);
+  const universe = load('zeroverse/universe/supernova/universe.mjs');
+  assert.match(universe, /if\(!proof&&!body\.classList\.contains\('realm-forming'\)\)return;/);
+});

@@ -50,7 +50,7 @@
  @media(max-width:759px){.om-top-actions .navcta{min-height:44px;align-content:center}}
  #particle-dialog #reality-switch button[aria-pressed=true]{color:#fff1e9}
  @media(max-width:760px){body[data-build="world-builder"].cosmos-on .origin .signal-hud{display:none}}
- </style><link rel="icon" href="../assets/logo-original.png"><link rel="stylesheet" href="universe.css"><script src="identities.js" defer></script><script src="supernova/catalog.js?v=gallery-art-1" defer></script><script src="supernova/site.js?v=iphone-card-flow-1" defer></script><link rel="stylesheet" href="infinite/infinite.css"><script type="module" src="supernova/universe.mjs?v=iphone-card-flow-1"></script><link rel="stylesheet" href="omnipotence/creation.css"><script type="module" src="supernova/chamber.mjs?v=manifest-2"></script><link rel="stylesheet" href="hyperdrive/hyperdrive.css"><link rel="stylesheet" href="big-bang/big-bang.css"><link rel="stylesheet" href="genesis/genesis.css"><link rel="stylesheet" href="creation/creation.css"><link rel="stylesheet" href="realization/review.css"><link rel="stylesheet" href="builder/beacon.css"><script type="module" src="supernova/beacon.mjs?v=staged-handoff-1"></script><link rel="stylesheet" href="supernova/studio.css?v=direct-studio-1"><link rel="stylesheet" href="supernova/screening-transit.css?v=return-1"><link rel="stylesheet" href="supernova/galaxy.css"><link rel="stylesheet" href="supernova/arrival.css"><link rel="stylesheet" href="supernova/refinement.css"><link rel="stylesheet" href="supernova/workbench.css?v=manifest-2"><link rel="stylesheet" href="supernova/phone-layout.css?v=2"></head>
+ </style><link rel="icon" href="../assets/logo-original.png"><link rel="stylesheet" href="universe.css"><script src="identities.js" defer></script><script src="supernova/catalog.js?v=gallery-art-1" defer></script><script src="supernova/site.js?v=iphone-card-flow-1" defer></script><link rel="stylesheet" href="infinite/infinite.css"><script type="module" src="supernova/universe.mjs?v=chamber-flow-1"></script><link rel="stylesheet" href="omnipotence/creation.css"><script type="module" src="supernova/chamber.mjs?v=chamber-flow-1"></script><link rel="stylesheet" href="hyperdrive/hyperdrive.css"><link rel="stylesheet" href="big-bang/big-bang.css"><link rel="stylesheet" href="genesis/genesis.css"><link rel="stylesheet" href="creation/creation.css"><link rel="stylesheet" href="realization/review.css"><link rel="stylesheet" href="builder/beacon.css"><script type="module" src="supernova/beacon.mjs?v=staged-handoff-1"></script><link rel="stylesheet" href="supernova/studio.css?v=direct-studio-1"><link rel="stylesheet" href="supernova/screening-transit.css?v=return-1"><link rel="stylesheet" href="supernova/galaxy.css"><link rel="stylesheet" href="supernova/arrival.css"><link rel="stylesheet" href="supernova/refinement.css"><link rel="stylesheet" href="supernova/workbench.css?v=chamber-flow-1"><link rel="stylesheet" href="supernova/phone-layout.css?v=2"></head>
 <body data-build="world-builder">
 <div class="resume-veil" aria-hidden="true">Resuming the journey</div>
 <a class="skip" href="/#main">Skip to content</a>
@@ -144,11 +144,16 @@
  <details class="map-experience"><summary>Sound and visual settings</summary><div class="map-options"><button type="button" id="ambience" aria-pressed="false">Ambience off</button><label class="cosmic-volume" for="cosmic-volume">Ambience volume <input id="cosmic-volume" type="range" min="0" max="100" value="65"></label></div><div class="map-extra"><button type="button" id="freeze" aria-pressed="false">Pause effects</button><button type="button" id="solar-mode" aria-label="Cycle the solar identity" hidden>Amber corona</button><button type="button" id="fury" hidden>Witness a solar flare</button><button type="button" id="choose-id">Change identity</button><a href="/?view=static#origin">Use the static site</a><a href="../living-identity.html">Open the 20-identity archive</a><a href="https://www.onlytrueperspective.tech/portal">Client portal</a></div></details>
 </dialog>
 <section id="particle-dialog" class="creation creation-realm" aria-labelledby="creation-title" hidden>
-  <div class="realm-meter" aria-hidden="true"><i></i><b id="realm-phase">THOUGHT</b><span>OTP / GENESIS</span></div>
- <div class="dialog-bar"><div><small>ZEROVERSE · CREATION DIMENSION</small><h2 id="creation-title">The GOD PARTICLE</h2></div><div class="realm-actions"><button type="button" id="skip-genesis" hidden>Skip animation</button><button type="button" data-close>Return to ZEROVERSE</button></div></div>
+ <div class="chamber-sky" aria-hidden="true"><div class="chamber-cloud"></div><div class="chamber-dust"></div></div>
+ <header class="dialog-bar chamber-bar">
+  <div class="chamber-brand"><span class="chamber-sigil" aria-hidden="true"></span><div><small>ZEROVERSE / CREATION CHAMBER</small><h2 id="creation-title">The GOD PARTICLE</h2></div></div>
+  <div class="realm-meter"><i aria-hidden="true"></i><b id="realm-phase">THOUGHT</b></div>
+  <div class="realm-actions"><button type="button" id="skip-genesis" hidden>Skip animation</button><button type="button" data-close aria-label="Return to ZEROVERSE"><span class="chamber-back-full">Back to ZEROVERSE</span><span class="chamber-back-short" aria-hidden="true">Back</span></button></div>
+ </header>
+ <div id="chamber-scroll" class="chamber-scroll">
  <div id="creation-content">
   <div class="creation-left">
-   <h3 class="prep" id="creation-question">What do you want to create?</h3>
+   <p class="chamber-kicker">A studio for your next idea</p><h3 class="prep" id="creation-question">What do you want to create?</h3>
    <form id="idea-form">
     <label for="idea" class="sro">Describe your project idea</label>
     <textarea required id="idea" name="idea" minlength="3" maxlength="500" rows="4" placeholder="Example: A furniture site where shoppers can compare finishes and see how a stool fits together…"></textarea>
@@ -165,7 +170,7 @@
    <div class="creation-stage" id="creation-stage">
     <svg class="particle-idol" viewBox="0 0 400 260" aria-hidden="true"><defs><radialGradient id="create-light"><stop stop-color="#fff6d5"/><stop offset=".14" stop-color="#e5b577" stop-opacity=".9"/><stop offset=".38" stop-color="#9c576a" stop-opacity=".45"/><stop offset="1" stop-color="#241b34" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="130" r="110" fill="url(#create-light)"/><g fill="none" stroke="#ffe6ba" stroke-opacity=".52"><ellipse cx="200" cy="130" rx="150" ry="24" transform="rotate(-33 200 130)"/><ellipse cx="200" cy="130" rx="116" ry="22" transform="rotate(42 200 130)"/></g><path fill="#fff0c0" d="M200 104l10 20 20 6-20 7-10 20-10-20-20-7 20-6z"/></svg>
     <canvas id="particle-canvas" hidden aria-hidden="true"></canvas>
-    <p class="no-result" id="no-result">The particle responds as you shape your brief.</p>
+    <p class="no-result" id="no-result">The chamber takes shape around your idea.</p>
     <div id="reality-switch" role="group" aria-label="Compare creative directions"></div><article id="concept" hidden></article>
    </div>
    <div id="result-actions" hidden>
@@ -176,6 +181,7 @@
    </div>
    <p class="sro" id="creation-status" role="status"></p>
   </div>
+ </div>
  </div>
 </section>
 <noscript><p class="no-js">Turn on JavaScript to try the camera journey or use the links above to visit the live OTP site.</p></noscript>
