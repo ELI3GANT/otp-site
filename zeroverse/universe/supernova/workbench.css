@@ -44,3 +44,31 @@
  #particle-dialog #reality-switch button{padding:8px 5px}
 }
 @media(prefers-reduced-motion:reduce){#particle-dialog .particle-idol{animation:none!important}}
+
+/* The first frame reads like a design study, not a second loading screen. */
+#particle-dialog #concept{border-radius:14px;isolation:isolate;box-shadow:0 22px 70px #05020954}
+#particle-dialog .genesis-specimen{display:flex;gap:.72rem;align-items:center;flex-wrap:wrap;padding:10px clamp(12px,2vw,22px);border-bottom:1px solid #f4dac131;background:#100f19;color:#ffe9d3;font-size:.68rem;font-weight:650;letter-spacing:.085em}
+#particle-dialog .genesis-specimen b{color:#ffcc99;border-left:1px solid #f3d1bd50;padding-left:.72rem;font-variant-numeric:tabular-nums}
+#particle-dialog .genesis-specimen span:last-child{margin-left:auto;letter-spacing:.025em;font-weight:500}
+#particle-dialog .reality-composition .reality-copy h3{line-height:1.08;letter-spacing:-.028em;word-spacing:.075em;text-wrap:balance}
+#particle-dialog .reality-tag{font-size:.69rem;letter-spacing:.11em}
+#particle-dialog .genesis-intent{width:fit-content;max-width:100%;margin:1.1rem 0 0;padding:.42rem .64rem;border:1px solid currentColor;border-radius:999px;font-size:.72rem;font-weight:650;overflow-wrap:anywhere}
+#particle-dialog #concept[data-reality=immersive]:not([data-device=phone]) .reality-art{height:clamp(328px,44vw,485px);filter:brightness(.82) saturate(.91)}
+#particle-dialog #concept[data-reality=immersive]:not([data-device=phone]) .reality-copy{background:linear-gradient(0deg,#0a0910f5 0%,#0a0910e8 24%,#0a09108c 68%,#0a091000 100%);padding-top:52px}
+#particle-dialog #concept[data-reality=immersive]:not([data-device=phone]) .reality-composition[data-study="0"] .reality-art{filter:brightness(.77) saturate(.62)}
+#particle-dialog #concept[data-reality=immersive]:not([data-device=phone]) .reality-composition[data-study="1"] .reality-art{filter:brightness(1.03) saturate(1.3)}
+#particle-dialog #concept[data-reality=immersive]:not([data-device=phone]) .reality-composition[data-study="2"] .reality-art{filter:brightness(.67) contrast(1.22) sepia(.30)}
+#particle-dialog #concept[data-reality=editorial] .reality-art{min-height:285px}
+#particle-dialog #concept[data-reality=conversion] .reality-copy{border-top:1px solid color-mix(in srgb,currentColor 24%,transparent)}
+#particle-dialog #concept.genesis-first-frame .reality-art{animation:otp-manifest-aperture 690ms cubic-bezier(.18,.69,.2,1) both}
+#particle-dialog #concept.genesis-first-frame .reality-copy{animation:otp-manifest-title 460ms 125ms cubic-bezier(.2,.72,.26,1) both}
+@keyframes otp-manifest-aperture{from{clip-path:inset(22% 0 18% 0);transform:scale(1.045);opacity:.62}to{clip-path:inset(0);transform:scale(1);opacity:1}}
+@keyframes otp-manifest-title{from{transform:translateY(10px);opacity:.53}to{transform:translateY(0);opacity:1}}
+@media(max-width:760px){
+ #particle-dialog #concept[data-reality=immersive]:not([data-device=phone]) .reality-art{height:310px}
+ #particle-dialog #concept[data-reality=immersive]:not([data-device=phone]) .reality-copy{padding-top:35px}
+ #particle-dialog #concept[data-reality=editorial] .reality-art{min-height:175px}
+}
+@media(prefers-reduced-motion:reduce){
+ #particle-dialog #concept.genesis-first-frame .reality-art,#particle-dialog #concept.genesis-first-frame .reality-copy{animation:none!important}
+}

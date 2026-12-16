@@ -114,9 +114,19 @@ function repaintPreview(b){
  const linkedWorld=window.OTP_WORLDS?.find(w=>w.title.toLowerCase()===dir.reference.title.toLowerCase());
  const samplePages=workbenchPages(b,dir);
  const view=element('div',null,'reality-composition'),art=element('img',null,'reality-art');art.src=dir.id==='immersive'&&dir.reference.url.includes('/infinite/')?('./'+dir.reference.url.replace(/\.html$/,'.svg')):registerArt(b.direction,b);art.alt=dir.id==='immersive'?'Original concept-study artwork':'Illustrative direction artwork';
- const linkedArt=workbenchArtwork(linkedWorld);if(linkedArt&&dir.id!=='conversion'){art.src=linkedArt;art.alt='Artwork from the existing '+linkedWorld.title+' reference';art.onerror=()=>{art.onerror=null;art.src=registerArt(b.direction,b);art.alt='Illustrative direction artwork';};}
+ const leadTitle=b.capabilityMatches?.[0]?.title;
+ const leadWorld=window.OTP_WORLDS?.find(w=>w.title.toLowerCase()===leadTitle?.toLowerCase());
+ const artWorld=linkedWorld||leadWorld;
+ const linkedArt=workbenchArtwork(artWorld);
+ if(linkedArt){art.src=linkedArt;art.alt='Illustrative artwork from the existing '+artWorld.title+' demo';art.onerror=()=>{art.onerror=null;art.src=registerArt(b.direction,b);art.alt='Illustrative direction artwork';};}
+ art.decoding='async';
+ const specimen=element('div',null,'genesis-specimen');
+ specimen.append(element('span','CREATIVE STUDY'),element('b',String(variant+1).padStart(2,'0')+' / 03'),element('span',b.industry));
+ specimen.setAttribute('aria-label','Creative study '+String(variant+1)+' of 3 for '+b.industry);
  const copy=element('div',null,'reality-copy'),tag=element('p',dir.id==='immersive'?'THE INTERACTIVE EDITION':dir.id==='conversion'?'PROJECT INTAKE · DEMO':'THE EDITORIAL EDITION','reality-tag');
- const title=element('h3',dir.headline), desc=element('p',dir.description);copy.append(tag,title,desc);
+ const title=element('h3',dir.headline), desc=element('p',dir.description);
+ const intent=element('p',b.goal,'genesis-intent');
+ copy.append(tag,title,desc,intent);
  const task=element('div',null,'reality-task'), label=element('p',dir.highlight,'reality-feature');
  const panel=element('div',null,'reality-task-body'), live=element('p',null,'reality-live');live.setAttribute('role','status');
  function showFeature(text){live.textContent=text}
@@ -137,7 +147,7 @@ function repaintPreview(b){
  }
  const previewLabel=element('p','ILLUSTRATIVE PREVIEW','workbench-preview-label');top.append(previewLabel);
  task.append(label,panel,live);
- view.append(art,copy,task);preview.append(top,view);
+ view.append(art,copy,task);preview.append(specimen,top,view);
  const chooser=q('#reality-switch');chooser.replaceChildren();for(const [i,item] of previews.entries()){const bt=element('button');bt.type='button';bt.append(element('b',item.name),element('small',item.recommended?'Suggested for your brief':item.layout==='editorial'?'Story first':item.layout==='immersive'?'Experience first':'Action first'));bt.setAttribute('aria-pressed',String(i===variant));bt.dataset.pick=item.id;
   bt.addEventListener('click',()=>{noteStep('direction_selected');variant=i;tone=0;typographyOverride=false;renderResult(false);q('#reality-switch [data-pick="'+item.id+'"]')?.focus({preventScroll:true});});chooser.append(bt);}
  const meta=q('#concept-meta');meta.replaceChildren(element('p','Illustrative direction · '+b.match.label,'result-label'));
@@ -146,12 +156,14 @@ function repaintPreview(b){
  const n=element('p',b.material+' · '+dir.type+' · '+b.serviceCategory,'genesis-profile');meta.append(n);
 }
 q("#skip-genesis").addEventListener("click",()=>{if(!dlg.open||!current)return;run++;document.dispatchEvent(new Event('otp:genesis-skip'));renderResult();q("#concept h3")?.setAttribute("tabindex","-1");q("#concept h3")?.focus({preventScroll:true});});
-function renderResult(announce=true){
+function renderResult(announce=true,animate=false){
  q("#skip-genesis").hidden=true;
  if(!current)return;
  dlg.dataset.workspace='result';
  canvas.hidden=true; q('#no-result').hidden=true;stage.classList.add('revealed');
  repaintPreview(current);preview.hidden=false;q('#result-actions').hidden=false;
+ preview.classList.toggle('genesis-first-frame',animate&&!reduced.matches&&!navigator.connection?.saveData);
+ if(animate){const art=preview.querySelector('.reality-art');art?.addEventListener('animationend',()=>{if(preview.contains(art))preview.classList.remove('genesis-first-frame')},{once:true});}
  document.body.classList.remove('realm-forming');if(dlg.open)document.body.classList.add('realm-manifested');q('#realm-phase').textContent='MANIFESTATION';
  if(announce){status.textContent='Direction ready: '+current.match.label+'.';if(innerWidth<=760&&dlg.open)stage.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'});}
 }
@@ -160,9 +172,9 @@ function awaken(b){
  const still=q('#no-result');still.hidden=true;status.textContent='Assembling your direction.';
  if(reduced.matches||navigator.connection?.saveData){renderResult();return}
  const variants=makeRealities(b);const detail={direction:b.direction,realities:variants.map(x=>({name:x.name,color:x.palette[1],mode:x.layout})),palette:variants[variant]?.palette||samplePalette(b,tone),material:b.material,typography:b.typography,variant,art:registerArt(b.direction,b)};
- if(document.dispatchEvent(new CustomEvent('otp:matter',{cancelable:true,detail}))){renderResult();return;}
+ if(document.dispatchEvent(new CustomEvent('otp:matter',{cancelable:true,detail}))){renderResult(true,true);return;}
  document.body.classList.add('realm-forming');q('#skip-genesis').hidden=false;q('#realm-phase').textContent='AWAKENING'; [[.23,'BIG BANG'],[.49,'MATTER'],[.70,'STRUCTURE']].forEach(([p,name])=>setTimeout(()=>{if(seq===run&&dlg.open&&document.body.classList.contains('realm-forming'))q('#realm-phase').textContent=name},2350*p));
- let delivered=false;const finish=()=>{if(delivered||seq!==run||!dlg.open)return;delivered=true;renderResult();};document.addEventListener('otp:matter-ready',finish,{once:true});
+ let delivered=false;const finish=()=>{if(delivered||seq!==run||!dlg.open)return;delivered=true;renderResult(true,true);};document.addEventListener('otp:matter-ready',finish,{once:true});
  setTimeout(finish,2750);
 }
 form.addEventListener('submit',e=>{e.preventDefault();const incoming=q("#idea").value;if(incoming===lastIdeaRequest&&lastAction&&performance.now()-lastAction<350)return;lastIdeaRequest=incoming;lastAction=performance.now();

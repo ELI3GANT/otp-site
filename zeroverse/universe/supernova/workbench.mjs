@@ -7,7 +7,7 @@ const profiles={
  'Contour House':[['Studio','Give the site a point of view.','Introduce the practice with one deliberate arrival and a project of its own.'],['Plans','Let people understand the space.','Show how different floor plans solve different priorities.'],['Project brief','Start with the conditions.','Ask about the site, desired spaces and the decisions that shape the project.']]
 };
 export function workbenchPages(brief, direction){
- const matched=profiles[direction.reference.title];
+ const matched=profiles[direction.reference.title]||profiles[brief.capabilityMatches?.[0]?.title];
  if(matched)return matched;
  const names=brief.pages?.length?brief.pages:['Overview','Work','Contact'];
  return names.map((name,i)=>[name,i===0?direction.headline:i===1?'Show what visitors can actually do.':'Give them a clear next step.',i===0?direction.description:i===1?'Show the most relevant interactions, materials or proof for this brief.':'Suggested visitor action: '+brief.goal+'.']);

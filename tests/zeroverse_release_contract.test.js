@@ -153,3 +153,14 @@ test('ZEROVERSE links directly to every existing homepage destination', () => {
   assert(rendered.querySelector('#origin a[href^="/launch?"]'));
   assert(rendered.querySelector('#origin a[href="/#otp-directory"]'));
 });
+
+test('the GOD PARTICLE reveal retains a truthful study label and motion fallback', async () => {
+  const module = load('zeroverse/universe/supernova/chamber.mjs');
+  const css = load('zeroverse/universe/supernova/workbench.css');
+  const { workbenchPages } = await import('../zeroverse/universe/supernova/workbench.mjs');
+  assert.match(module, /'ILLUSTRATIVE PREVIEW'/);
+  assert.match(module, /'genesis-first-frame',animate&&!reduced\.matches/);
+  assert.match(module, /otp:beacon-request-selection/);
+  assert.match(css, /prefers-reduced-motion:reduce/);
+  assert.equal(workbenchPages({capabilityMatches:[{title:'GRAINWORK'}]}, {reference:{title:'An illustrative alternate'}})[1][0], 'Finishes');
+});
