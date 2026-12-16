@@ -2644,6 +2644,12 @@ app.use(['/floorops/*', '/floorops/_next/*'], (req, res, next) => proxyFloorOpsA
 
 app.get('/', (req, res) => {
     noStoreHtml(res);
+    const useZeroverse = process.env.OTP_ZEROVERSE_ENABLED === '1' && process.env.OTP_ZEROVERSE_HOME === '1';
+    res.sendFile(path.join(staticPath, useZeroverse ? 'zeroverse/homepage.html' : 'index.html'));
+});
+app.get('/classic', (req, res) => {
+    noStoreHtml(res);
+    res.set('X-Robots-Tag', 'noindex, follow');
     res.sendFile(path.join(staticPath, 'index.html'));
 });
 
