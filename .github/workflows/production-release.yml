@@ -170,10 +170,15 @@ jobs:
       - name: Build production output
         run: npx --yes vercel@latest build --prod --token="$VERCEL_TOKEN"
 
+      - name: Verify packed ZEROVERSE routes and media
+        if: inputs.expected_homepage == 'zeroverse'
+        run: node scripts/verify_zeroverse_build.js
+
       - name: Deploy prebuilt production output
         run: npx --yes vercel@latest deploy --prebuilt --prod --token="$VERCEL_TOKEN"
 
       - name: Post-deploy public production sweep
         env:
           OTP_SWEEP_HTTP_ONLY: "1"
+          OTP_SWEEP_EXPECT_HOME: ${{ inputs.expected_homepage }}
         run: npm run prod:full-sweep

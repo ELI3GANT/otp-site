@@ -7,6 +7,11 @@
  };
  const $=s=>document.querySelector(s),video=$('#screen-film'),screen=$('#screen'),status=$('#film-status');
  const links=[...document.querySelectorAll('[data-film]')];
+ const fromHome=new URLSearchParams(location.search).get('from')==='home';
+ if(fromHome) {
+  for(const link of document.querySelectorAll('[data-studio-back]')) link.href='/?from=archive&entry=studio-return#studio';
+  for(const link of links) link.href='?film='+link.dataset.film+'&from=home';
+ }
  let current='noctiluca';
  function select(id,play=false){
   if(!Object.hasOwn(films,id))id='noctiluca';
@@ -21,7 +26,7 @@
  for(const link of links)link.addEventListener('click',e=>{
   if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
   e.preventDefault();
-  const id=link.dataset.film;history.replaceState(null,'','?film='+id);select(id,true);
+  const id=link.dataset.film;history.replaceState(null,'','?film='+id+(fromHome?'&from=home':''));select(id,true);
   if(matchMedia('(max-width:730px)').matches)screen.scrollIntoView({block:'start',behavior:'instant'});
  });
  video.addEventListener('error',()=>{status.textContent='This film couldn’t play here. Try the Open video link.';});

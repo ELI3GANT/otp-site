@@ -35,9 +35,20 @@
           "weatheros/**",
           "evehalo/**",
           "vault/**",
-          "zeroverse/**"
+          "zeroverse/**/*.{css,html,js,json,mjs,png,svg,txt,webp}",
+          "zeroverse/assets/*.mp4",
+          "zeroverse/universe/supernova/*.mp4",
+          "zeroverse/universe/world/builder/noctiluca/film.mp4"
         ]
       }
+    },
+    {
+      "src": "zeroverse/universe/world/builder/noctiluca/film-hd.mp4",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "zeroverse/universe/world/builder/noctiluca/tide-scrub.mp4",
+      "use": "@vercel/static"
     }
   ],
   "routes": [
@@ -347,7 +358,20 @@
       "dest": "/server.js"
     },
     {
-      "src": "^/zeroverse(?:/.*)?$",
+      "src": "^/(?:classic/?)?$",
+      "dest": "/server.js"
+    },
+    {
+      "src": "^/zeroverse/universe/world/builder/noctiluca/(?:film-hd|tide-scrub)\\.mp4$",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow",
+        "Cache-Control": "public, max-age=86400, must-revalidate",
+        "X-Content-Type-Options": "nosniff"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/zeroverse(?:/(?!universe/world/builder/noctiluca/(?:film-hd|tide-scrub)\\.mp4$).*)?$",
       "dest": "/server.js"
     },
     {

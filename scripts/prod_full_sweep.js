@@ -12,6 +12,9 @@ const { runSweep, short } = require('./prod_sweep_v2_runner');
 const BASE_URL = String(process.env.OTP_SWEEP_BASE_URL || 'https://www.onlytrueperspective.tech').replace(/\/+$/, '');
 const TOKEN = String(process.env.OTP_SWEEP_ADMIN_TOKEN || process.env.OTP_ADMIN_TOKEN || '').trim();
 
+const classicHomeMarkers = ['Websites, Booking Systems &amp; Apps | OnlyTruePerspective', 'rel="canonical" href="https://www.onlytrueperspective.tech/"', 'href="/archive"', 'href="/studio#digital"', 'href="/portal"'];
+const zeroverseHomeMarkers = ['OnlyTruePerspective | $199 Starter Sites & Custom Websites', 'rel="canonical" href="https://www.onlytrueperspective.tech/"', '<base href="/zeroverse/universe/">', 'href="/launch?source=zeroverse-home&amp;service=starter-website#starter-order"', 'href="/start-project?source=zeroverse-home"', 'href="/classic"'];
+const expectsZeroverse = process.env.OTP_SWEEP_EXPECT_HOME === 'zeroverse';
 const publicTargets = [
   { name: 'vault-product', path: '/vault', kind: 'html', markers: ['Keep the music.', 'Make the record.', 'Requires iOS 18 or iPadOS 18 or later.', 'https://apps.apple.com/app/id6814101540', '/vault/launch.css?v=20261121-launch'] },
   { name: 'vault-privacy', path: '/vault/privacy', kind: 'html', markers: ['VAULT Privacy Policy', 'Device or iCloud backups'] },
@@ -19,7 +22,13 @@ const publicTargets = [
   { name: 'vault-css', path: '/vault/launch.css?v=20261121-launch', kind: 'css', markers: ['prefers-reduced-motion', '.hero'] },
   { name: 'vault-js', path: '/vault/launch.js?v=20261121-preview-sync', kind: 'js', markers: ['transitionToken', 'artist-setup', 'aria-pressed', 'featureButtons'] },
   ...['app-icon', 'studio', 'player', 'library', 'signal', 'artist-setup', 'onboarding'].map((name) => ({ name: `vault-capture-${name}`, path: `/assets/vault/launch/${name}.png`, kind: 'png' })),
-  { name: 'home', path: '/', kind: 'html', markers: ['Websites, Booking Systems &amp; Apps | OnlyTruePerspective', 'rel="canonical" href="https://www.onlytrueperspective.tech/"', 'href="/archive"', 'href="/studio#digital"', 'href="/portal"'] },
+  { name: 'home', path: '/', kind: 'html', markers: expectsZeroverse ? zeroverseHomeMarkers : classicHomeMarkers },
+  ...(expectsZeroverse ? [
+    { name: 'classic-home-fallback', path: '/classic', kind: 'html', markers: classicHomeMarkers },
+    { name: 'zeroverse-screening', path: '/zeroverse/universe/film-archive.html', kind: 'html', markers: ['Back to Studio Nebula', 'id="screen-film"'] },
+    { name: 'zeroverse-starter', path: '/launch', kind: 'html', markers: ['$199'] },
+    { name: 'zeroverse-starter-availability', path: '/api/launch/checkout-availability', kind: 'json', shape: (data) => data?.checkout_enabled === true && data?.status_code === 'active' }
+  ] : []),
   { name: 'bookings', path: '/bookings', kind: 'html', markers: ['/bookings.css?v=20261205-three-paths-v1', '/bookings.js?v=20261206-reply-window-v1', 'canonical', 'Your next project starts here.', 'booking-entry-paths', 'planning-preference', 'service-selector', 'budget-guide-intro', 'booking-budget-options', 'data-quick-fit-preview', 'quick-fit-examples'] },
   { name: 'songwars', path: '/songwars', kind: 'html', markers: ['Song Wars Weekend', 'data-songwars-poster', 'discord.gg/Awk2b7RSW', 'rel="canonical" href="https://www.onlytrueperspective.tech/songwars"'] },
   { name: 'songwars-poster', path: '/assets/songwars/songwars-poster.jpg', kind: 'jpg' },

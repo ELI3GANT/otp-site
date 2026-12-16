@@ -20,7 +20,7 @@ const d=journeys[key], main=document.querySelector('main');if(!d||!main)return;
 const [k,title,copy,label,href,image,style,accent,focus]=d;
 if(window.self===window.top&&new URLSearchParams(location.search).get('from')==='studio'&&['apex','outsole','forma'].includes(key)){
  const trail=document.createElement('div');trail.className='tour-studio-trail';
- const back=document.createElement('a');back.textContent='← Back to Studio Nebula';back.href=new URL('../../supernova.html?from=world&entry=studio-return#studio',base).href;
+ const back=document.createElement('a');back.textContent='← Back to Studio Nebula';back.href=new URLSearchParams(location.search).get('return')==='home'?'/?from=world&entry=studio-return#studio':new URL('../../supernova.html?from=world&entry=studio-return#studio',base).href;
  trail.append(back); document.body.prepend(trail);
 }
 const target=document.querySelector(href);
