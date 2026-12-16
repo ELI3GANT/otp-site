@@ -133,3 +133,30 @@ body.realm-open.realm-forming #particle-dialog.creation-realm:not([hidden]){back
  #particle-dialog .chamber-sky{background:radial-gradient(ellipse at 52% 61%,#281b3d 0%,#130e20 45%,#0b0913 92%)}
 }
 @media(prefers-reduced-motion:reduce){#particle-dialog:not([hidden]) .chamber-cloud,#particle-dialog[data-workspace=intake] .particle-idol{animation:none;will-change:auto}}
+
+/* Decorative depth on the intake: transform/opacity only for continuous motion. */
+#particle-dialog[data-workspace=intake] .particle-idol{animation:none}
+#particle-dialog .particle-accent-stop{stop-color:var(--genesis-input,#ecac8c);transition:stop-color 600ms ease}
+#particle-dialog .particle-breath,#particle-dialog .particle-far,#particle-dialog .particle-orbit-shell,#particle-dialog .particle-nucleus,#particle-dialog .particle-near{transform-origin:210px 154px}
+#particle-dialog .particle-breath{opacity:calc(.50 + var(--idea-charge,.22));animation:otp-core-breath 5.8s ease-in-out infinite alternate}
+#particle-dialog .particle-orbit-shell{animation:otp-orbit-sway 13s ease-in-out infinite alternate}
+#particle-dialog .particle-far{animation:otp-distant-drift 19s ease-in-out infinite alternate}
+#particle-dialog .particle-near{animation:otp-near-drift 8.4s ease-in-out infinite alternate}
+#particle-dialog .particle-nucleus{animation:otp-nucleus-breath 6.2s ease-in-out infinite alternate}
+#particle-dialog[data-workspace=intake] .chamber-cloud:after{content:'';position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(ellipse at 74% 42%,color-mix(in srgb,var(--genesis-input,#ddabcf) 28%,transparent),transparent 42%);
+ opacity:var(--idea-charge,.22);transition:opacity .65s ease}
+#particle-dialog[data-workspace=intake] #no-result{margin:-18px 0 0;min-height:1.4em}
+@keyframes otp-core-breath{from{transform:scale(.94)}to{transform:scale(1.075)}}
+@keyframes otp-nucleus-breath{from{transform:rotate(-4deg) scale(.97)}to{transform:rotate(5deg) scale(1.02)}}
+@keyframes otp-orbit-sway{from{transform:rotate(-7deg) scaleY(.93);opacity:.72}to{transform:rotate(6deg) scaleY(1.045);opacity:.97}}
+@keyframes otp-distant-drift{from{transform:translate3d(-4px,5px,0);opacity:.38}to{transform:translate3d(5px,-4px,0);opacity:.65}}
+@keyframes otp-near-drift{from{transform:rotate(-20deg) scale(.96);opacity:.42}to{transform:rotate(23deg) scale(1.04);opacity:.96}}
+@media(max-width:760px){
+ #particle-dialog[data-workspace=intake] .chamber-cloud:after{background:radial-gradient(ellipse at 55% 53%,color-mix(in srgb,var(--genesis-input,#ddabcf) 27%,transparent),transparent 43%)}
+ #particle-dialog[data-workspace=intake] #no-result{margin:-12px 0 0}
+}
+@media(prefers-reduced-motion:reduce){
+ #particle-dialog .particle-idol g,#particle-dialog .particle-breath{animation:none}
+ #particle-dialog .particle-accent-stop,#particle-dialog[data-workspace=intake] .chamber-cloud:after{transition:none}
+}

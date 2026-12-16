@@ -11,19 +11,19 @@ const names={origin:'Origin',services:'Services Constellation',studio:'Studio Ne
 let locationId='origin'; const visited=new Set(['origin']);
 function element(tag,text,cls){const el=document.createElement(tag);if(text)el.textContent=text;if(cls)el.className=cls;return el}
 const obscured=()=>all('body>.nav,body>main,body>footer,body>.rail,body>.galaxy-targets');
-let realmTrigger=null, entryTimer=0, journeyScroll=0;
+let realmTrigger=null, entryTimer=0, journeyScroll=0, signalTimer=0;
 const chamberScroll=q('#chamber-scroll');
 function chamberTop(){chamberScroll.scrollTo({top:0,behavior:'instant'});}
 
 function enterRealm(){
  clearTimeout(entryTimer);journeyScroll=window.scrollY;dlg.hidden=false;dlg.open=true;dlg.dataset.workspace=current?'result':'intake';document.body.classList.add('realm-open');
- obscured().forEach(x=>{x.inert=true});chamberTop();
+ obscured().forEach(x=>{x.inert=true});chamberTop();if(!current)signalIntent();
  q('#realm-phase').textContent=current?'MANIFESTATION':'THOUGHT';
  q('#creation-title').setAttribute('tabindex','-1');q('#creation-title').focus({preventScroll:true});
 }
 function leaveRealm(){
  if(!dlg.open)return;
- dlg.hidden=true;dlg.open=false;run++;q('#skip-genesis').hidden=true;clearTimeout(entryTimer);document.body.classList.remove('realm-open','realm-forming','realm-manifested');
+ clearTimeout(signalTimer);dlg.hidden=true;dlg.open=false;run++;q('#skip-genesis').hidden=true;clearTimeout(entryTimer);document.body.classList.remove('realm-open','realm-forming','realm-manifested');
  obscured().forEach(x=>{x.inert=false});
  if(Math.abs(window.scrollY-journeyScroll)>1)window.scrollTo({top:journeyScroll,behavior:'instant'});
  document.dispatchEvent(new Event('otp:realm-exit'));
@@ -93,16 +93,23 @@ document.addEventListener('otp:sonic',e=>{
  g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(.30,now+len*.35);g.gain.linearRampToValueAtTime(0,now+len);o.connect(g).connect(bus);o.start(now);o.stop(now+len+.03);o.onended=()=>{o.disconnect();g.disconnect();if(cueOsc===o)cueOsc=null};
 });
 document.addEventListener('visibilitychange',()=>hush(!document.hidden&&ambience.getAttribute('aria-pressed')==='true'));
-let signalTimer;
 function signalIntent(){
  clearTimeout(signalTimer);
  signalTimer=setTimeout(()=>{
   if(!dlg.open||document.body.classList.contains('realm-forming'))return;
   try{
    const b=createBrief({idea:q('#idea').value,audience:q('#audience').value,mood:q('#mood').value,goal:q('#goal').value,material:q('#material').value,type:q('#type').value});
-   const [,accent]=samplePalette(b,tone);dlg.style.setProperty('--genesis-input',accent);
+   const [,accent]=samplePalette(b,tone);
+   dlg.style.setProperty('--genesis-input',accent);
+   dlg.style.setProperty('--idea-charge',String(Math.min(.58,.18+b.idea.length*.0035)));
+   dlg.dataset.particleIntent=b.direction;
+   q('#no-result').textContent='Reading your idea · '+b.industry;
    document.dispatchEvent(new CustomEvent('otp:genesis-intent',{detail:{direction:b.direction,material:b.material,accent}}));
-  }catch{dlg.style.removeProperty('--genesis-input');}
+  }catch{
+   dlg.style.removeProperty('--genesis-input');dlg.style.removeProperty('--idea-charge');
+   delete dlg.dataset.particleIntent;
+   q('#no-result').textContent='The chamber takes shape around your idea.';
+  }
  },130);
 }
 form.addEventListener('input',signalIntent);

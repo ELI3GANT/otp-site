@@ -177,3 +177,15 @@ test('GOD PARTICLE uses a pinned top bar and an isolated scroll surface', () => 
   const universe = load('zeroverse/universe/supernova/universe.mjs');
   assert.match(universe, /if\(!proof&&!body\.classList\.contains\('realm-forming'\)\)return;/);
 });
+
+test('the chamber particle changes appearance without sending the brief', () => {
+  const { JSDOM } = require('jsdom');
+  const doc = new JSDOM(home).window.document;
+  assert(doc.querySelector('.particle-idol .particle-nucleus'));
+  assert(doc.querySelector('.particle-idol .particle-orbit-shell'));
+  const chamber = load('zeroverse/universe/supernova/chamber.mjs');
+  assert.match(chamber, /dlg\.dataset\.particleIntent=b\.direction/);
+  assert.match(chamber, /delete dlg\.dataset\.particleIntent/);
+  const css = load('zeroverse/universe/supernova/workbench.css');
+  assert.match(css, /prefers-reduced-motion:reduce[\s\S]*?\.particle-idol g[\s\S]*?animation:none/);
+});
