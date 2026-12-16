@@ -1,0 +1,8 @@
+#galaxy .gallery-shell{background:none;border:0;box-shadow:none}
+#galaxy .gallery-shell>h2,#galaxy .gallery-shell>.bodytext,#galaxy .gallery-shell>.eyebrow,#galaxy .gallery-shell>.filmlabel{text-shadow:0 2px 14px #05060a,0 1px 3px #05060a,0 0 34px #05060a}
+#galaxy .gallery-shell>.galaxy-browse{max-width:30rem}
+#galaxy .galaxy-browse summary{min-height:44px;display:list-item;align-content:center}
+#galaxy .world-buttons button{min-height:48px}
+#world[data-entry=particle] .dialog-bar small{color:#f2c69e}
+#world[data-entry=particle] .dialog-actions #world-quote,#world[data-entry=particle] .dialog-actions #world-project{display:none}
+.matched-reference:focus-visible{outline:2px solid currentColor;outline-offset:4px}

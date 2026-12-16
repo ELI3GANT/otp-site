@@ -1,0 +1,53 @@
+.phone-featured{display:none}
+@media(max-width:899px){
+ .phone-featured{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 14px}
+ .phone-featured button{min-width:0;padding:0;text-align:left;overflow:hidden;border:1px solid #c6b0e260;background:#141320e6;color:#fff3e8;cursor:pointer}
+ .phone-featured button img{display:block;width:100%;aspect-ratio:1.65;object-fit:cover}
+ .phone-featured button div{display:grid;min-height:45px;padding:7px 8px;align-content:center;line-height:1.18}
+ .phone-featured button strong,.phone-featured button small{overflow-wrap:anywhere}
+ .phone-featured button strong{font-size:.78rem}
+ .phone-featured button small{font-size:.67rem;color:#dfc8e9;margin-top:2px}
+}
+@media(max-width:759px){
+ .nav{height:calc(65px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+ body:not(.static) .chapter:not(.origin){min-height:100svh;padding-top:calc(96px + env(safe-area-inset-top));padding-bottom:calc(39px + env(safe-area-inset-bottom))}
+ body:not(.static) .studio,body:not(.static) .services{align-items:center}
+ body:not(.static) #start{align-items:center;min-height:100svh}
+ #start .beacon-doors{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:15px}
+ #start .beacon-doors button{width:100%;min-width:0;min-height:61px}
+ #start .beacon-end-links{gap:4px 16px}
+ #galaxy .gallery-shell{padding-inline:0}
+ #galaxy .bodytext{margin-block:12px}
+ #galaxy .filmlabel{margin-bottom:0}
+ #galaxy .world-buttons button[hidden]{display:none}
+ .nova-nav a,.nova-nav button,.om-top-actions button{min-height:44px}
+ footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+ #world,#nav-map,#creation-beacon{max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px)}
+}
+
+@media(max-width:759px){
+ /* One continuous sky; chapter-local gradients created straight black edges. */
+ body.cosmos-on main > .chapter,
+ body.cosmos-on .chapter:not(.origin){background:none}
+ body.cosmos-on .cosmic-stage:after{
+  background:radial-gradient(ellipse 115% 70% at 42% 94%,#0808119c 0%,#08081146 48%,transparent 82%),
+             linear-gradient(180deg,#08081269 0%,transparent 22%);
+ }
+ body.cosmos-on .chapter>.copy,body.cosmos-on .chapter>.gallery-shell{
+  text-shadow:0 2px 8px #07070de0,0 0 24px #07070dc4;
+ }
+ body.cosmos-on footer{background:linear-gradient(180deg,transparent,#0a091355);border-top-color:#b8a2cd23}
+ /* The travel readout is temporary, never a persistent bottom bar. */
+ body:not(.warp-on) #hyper-panel,#hyper-panel[hidden]{display:none!important}
+ body.warp-on #hyper-panel:not([hidden]){
+  width:min(440px,calc(100% - 28px));min-width:0;
+  bottom:calc(14px + env(safe-area-inset-bottom));
+  border-radius:10px;background:#21192de8;
+ }
+ #galaxy .phone-featured button{
+  border:0;background:transparent;overflow:visible;box-shadow:none;
+ }
+ #galaxy .phone-featured button img{border-radius:5px}
+ #galaxy .phone-featured button div{padding:6px 0 9px}
+ #galaxy .phone-featured button small{color:#ead9f0}
+}

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#09090b"><title>OnlyTruePerspective · ZEROVERSE / Supernova</title><meta name="otp-beacon-intake" content="official-handoff"><link rel="canonical" href="https://www.onlytrueperspective.tech/"><script>
+ (() => {
+   const root=document.documentElement, key='otp:supernova:reload-position:v1';
+   const reload=performance.getEntriesByType('navigation')[0]?.type==='reload'||performance.navigation?.type===1;
+   const deepLink=Boolean(location.hash&&location.hash!=='#origin'&&location.hash!=='#main');
+   let previous=null;
+   try {if(reload)previous=JSON.parse(sessionStorage.getItem(key));} catch {}
+   const saved=previous?.url===location.href&&Number.isFinite(previous.y)&&previous.y>=0?previous.y:null;
+   root.dataset.originBoot=(saved===null?(deepLink||reload):saved>24)?'away':'origin';
+   const staticMode=new URLSearchParams(location.search).get('view')==='static';
+   const archiveReturn=['archive','world'].includes(new URLSearchParams(location.search).get('from'))&&location.hash==='#studio'&&!reload;
+   if(archiveReturn)root.dataset.studioReturn='';
+   if(root.dataset.originBoot==='away'&&!staticMode&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!navigator.connection?.saveData){
+     root.dataset.resumeCover='';
+     setTimeout(()=>{delete root.dataset.resumeCover;},1650);
+   }
+
+   if(saved!==null){
+     history.scrollRestoration='manual';
+     root.dataset.resumeY=String(saved);
+   }
+   addEventListener('pagehide',()=>{
+     try {sessionStorage.setItem(key,JSON.stringify({url:location.href,y:Math.max(0,scrollY)}));} catch {}
+   });
+   addEventListener('scroll',()=>{
+     if(scrollY>24)root.dataset.originBoot='away';
+   },{passive:true});
+ })();
+ </script><style>
+ html,body {background:#080910}
+ body[data-build="world-builder"] .stage .backdrop {background:radial-gradient(ellipse at 72% 45%,#361e24 0%,#1a1325 24%,#080910 65%)}
+ body[data-build="world-builder"] .identity-visual img:not([data-identity-selected]) {visibility:hidden}
+ html[data-origin-boot="away"] .stage .viewport,
+ html[data-origin-boot="away"] .opening-mark {visibility:hidden}
+ html[data-studio-return] .opening-mark,html[data-studio-return] .stage .viewport {display:none!important}
+ .resume-veil {display:none;position:fixed;inset:0;z-index:1000;align-items:end;justify-items:center;padding:0 1rem max(7vh,env(safe-area-inset-bottom));box-sizing:border-box;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,#111323 0%,#080910 66%);color:#dbc9b3;font:500 10px/1.5 system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase}
+ html[data-resume-cover] .resume-veil{display:grid}
+ html[data-resume-cover] body.cosmos-on .resume-veil,html[data-resume-cover] body.static .resume-veil{display:none}
+ @media(prefers-reduced-motion:reduce){html[data-resume-cover] .resume-veil{display:none}}
+ /* Project the Origin camera's first-frame emblem bounds into CSS before WebGL starts. */
+ .opening-mark {position:absolute;left:calc(50% + 38.35vh);top:48.83vh;width:51.9vh;height:50.3vh;transform:translate(-50%,-50%);filter:drop-shadow(0 0 24px #dd985852);pointer-events:none}
+ @supports(height:1dvh){.opening-mark{left:calc(50% + 38.35dvh);top:48.83dvh;width:51.9dvh;height:50.3dvh}}
+ body[data-sector]:not([data-sector="origin"]):not(:has(#origin:target)) .opening-mark,body.cosmos-on .opening-mark,body.static .opening-mark,body.identity-selected .opening-mark {display:none}
+ @media(max-width:759px){
+  .opening-mark{left:calc(50% + 10.08vh);top:33.22vh;width:37.3vh;height:37.5vh}
+  @supports(height:1dvh){.opening-mark{left:calc(50% + 10.08dvh);top:33.22dvh;width:37.3dvh;height:37.5dvh}}
+ }
+ body[data-build="world-builder"].static:not(.identity-selected) #origin {background:radial-gradient(ellipse at 70% 25%,#382226 0%,#171223 36%,#080910 76%)}
+ </style><link rel="icon" href="../assets/logo-original.png"><link rel="stylesheet" href="universe.css"><script src="identities.js" defer></script><script src="supernova/catalog.js?v=gallery-art-1" defer></script><script src="supernova/site.js?v=iphone-card-flow-1" defer></script><link rel="stylesheet" href="infinite/infinite.css"><script type="module" src="supernova/universe.mjs?v=iphone-card-flow-1"></script><link rel="stylesheet" href="omnipotence/creation.css"><script type="module" src="supernova/chamber.mjs"></script><link rel="stylesheet" href="hyperdrive/hyperdrive.css"><link rel="stylesheet" href="big-bang/big-bang.css"><link rel="stylesheet" href="genesis/genesis.css"><link rel="stylesheet" href="creation/creation.css"><link rel="stylesheet" href="realization/review.css"><link rel="stylesheet" href="builder/beacon.css"><script type="module" src="supernova/beacon.mjs?v=staged-handoff-1"></script><link rel="stylesheet" href="supernova/studio.css?v=direct-studio-1"><link rel="stylesheet" href="supernova/screening-transit.css?v=return-1"><link rel="stylesheet" href="supernova/galaxy.css"><link rel="stylesheet" href="supernova/arrival.css"><link rel="stylesheet" href="supernova/refinement.css"><link rel="stylesheet" href="supernova/workbench.css"><link rel="stylesheet" href="supernova/phone-layout.css?v=2"></head>
+<body data-build="world-builder">
+<div class="resume-veil" aria-hidden="true">Resuming the journey</div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+ <a class="brand" href="#origin"><img width="35" height="35" src="../assets/logo-original.png" alt=""><span>OnlyTrue<br>Perspective</span></a>
+ <nav aria-label="Main navigation"><a href="#services">Services</a><a href="#studio">Studio</a><a href="#galaxy">Website Galaxy</a><a class="custom-nav" href="#custom">Custom</a><a class="client" href="https://www.onlytrueperspective.tech/portal">Client Portal</a></nav>
+ <div class="om-top-actions"><button id="map-open" type="button" aria-haspopup="dialog">Navigator</button><button type="button" class="navcta" data-beacon="choose">Start a Project</button></div>
+</header>
+<div class="stage" aria-hidden="true">
+ <div class="backdrop"></div><div class="viewport"><div class="rig">
+  <div class="plate sun"><div class="sun-fx"></div><div class="identity-visual"><img id="identity-img" width="1280" height="720" src="../assets/logo-original.png" alt=""><div class="flare"></div></div></div>
+  <div class="plate gate gate-a"><div class="geometry"></div><img src="art/sector.webp" alt="" decoding="async"><div class="strut"></div></div>
+  <div class="plate gate gate-b"><div class="geometry"></div><img src="../assets/work-hyh.webp" alt="" decoding="async"><video id="film" playsinline muted loop preload="none" poster="../assets/work-floivation.webp" tabindex="-1"></video><div class="strut"></div></div>
+  <div class="plate exhibit" id="exhibit"></div>
+  <div class="plate exit"><div class="geometry"></div><img src="../assets/mark.png" alt=""></div>
+ </div></div><img class="opening-mark" src="../assets/logo-original.png" width="1536" height="1536" alt="" fetchpriority="high"><div class="grade"></div>
+</div>
+<div class="cosmic-stage" aria-hidden="true"></div><main id="main">
+ <section id="origin" data-sector aria-labelledby="h-origin" class="chapter origin">
+  <div class="copy origin-copy">
+   <p class="eyebrow"><span></span>Rhode Island · Worldwide</p>
+   <h1 id="h-origin">OnlyTrue<br>Perspective<span>.</span></h1>
+   <p class="lead">Websites, booking systems,<br class="wide"> and custom apps.</p>
+   <p class="bodytext">Give customers a clear way to find you, book, or reach out.</p>
+   <div class="actions"><button type="button" class="primary" data-beacon="starter">Start my $199 website</button><button type="button" class="secondary" data-beacon="website">Get a custom quote</button></div>
+  </div>
+  <div class="signal-hud" aria-hidden="true"><i></i><b>ORIGIN</b><span>ZEROVERSE / HYPERDRIVE</span></div><div class="identity-dock" hidden>
+   <div><span class="mono eyebrow">MULTIVERSE</span><strong id="identity-name">ORIGINAL</strong></div>
+  </div>
+  <a class="origin-explore" href="#services"><span class="explore-stem" aria-hidden="true"></span>Explore ZEROVERSE</a>
+ </section>
+ <section id="services" data-sector aria-labelledby="h-services" class="chapter services">
+  <div class="copy">
+   <p class="eyebrow"><span></span>Services constellation</p><h2 id="h-services">Simple to start.<br>Built to last.</h2>
+   <p class="bodytext">Start with a one-page site or build around what your business actually needs.</p>
+   <div class="routes"><button type="button" data-beacon="starter"><b>Starter website</b><span>Starts at $199</span></button><button type="button" data-beacon="website"><b>Booking &amp; custom websites</b><span>Build around your customer journey</span></button><button type="button" data-beacon="digital"><b>Apps &amp; business tools</b><span>Get a custom quote</span></button></div>
+  </div>
+ </section>
+ <section id="studio" data-sector aria-labelledby="h-studio" class="chapter studio">
+ <div class="copy studio-nova">
+  <p class="eyebrow"><span></span>Studio Nebula · SUPERNOVA</p>
+  <h2 id="h-studio">Every world<br>has a story.</h2>
+  <p class="bodytext">Three fictional campaigns. Step directly into the interactive website behind each one.</p>
+  <div id="nova-shelf" aria-label="Featured interactive campaigns">
+   <a class="nova-card" data-campaign="velocity" href="world/builder/apex/index.html?from=studio" aria-label="VELOCITY: Open APEX showroom"><img src="supernova/velocity-thumb.webp" alt="" loading="lazy" decoding="async"><span>Automotive · Explore APEX</span><strong>VELOCITY</strong></a>
+   <a class="nova-card" data-campaign="metamorphosis" href="world/supernova/outsole/index.html?from=studio" aria-label="METAMORPHOSIS: Open OUTSOLE product experience"><img src="supernova/metamorphosis-thumb.webp" alt="" loading="lazy" decoding="async"><span>Footwear · Explore OUTSOLE</span><strong>METAMORPHOSIS</strong></a>
+   <a class="nova-card" data-campaign="utopia" href="world/builder/forma/index.html?from=studio" aria-label="UTOPIA: Open FORMA architecture studio"><img src="supernova/utopia-thumb.webp" alt="" loading="lazy" decoding="async"><span>Architecture · Explore FORMA</span><strong>UTOPIA</strong></a>
+  </div>
+  <div class="actions nova-nav"><a class="primary" id="nova-archive-open" href="film-archive.html?entry=studio-return">Enter the film archive ↗</a><a class="secondary" href="https://www.onlytrueperspective.tech/projects/hyh-architecture-design">Real client work ↗</a><a class="secondary" id="warp-origin" href="#origin">Return to Origin</a></div>
+  <div hidden><div id="film-select"></div><button id="play-film" type="button">Play film</button><button id="sound" type="button" hidden>Unmute</button><p id="film-label"></p></div>
+ </div>
+</section>
+<section id="galaxy" data-sector aria-labelledby="h-galaxy" class="chapter galaxy">
+  <div class="gallery-shell">
+   <p class="eyebrow"><span></span>Website Galaxy</p><h2 id="h-galaxy">Don’t just look.<br>Go inside.</h2>
+   <p class="bodytext">Five featured worlds in orbit. Explore a showroom, take a product apart, or step inside a design study. The full catalog is below.</p>
+   <div class="phone-featured" aria-label="Five featured websites" id="phone-featured"></div>
+   <details class="galaxy-browse"><summary>Browse all 13 websites</summary><label class="galaxy-filter">Search demos<input id="galaxy-search" type="search" maxlength="60" placeholder="Name or industry"></label><label class="galaxy-filter">Filter demos<select id="galaxy-filter"><option value="all">All categories</option><option value="automotive">Automotive</option><option value="fashion">Fashion</option><option value="art">Art exhibitions</option><option value="service">Local services</option><option value="food">Food &amp; drink</option><option value="tech">Business tools</option><option value="design">Architecture</option></select></label><div class="world-buttons" id="world-buttons"></div><p id="galaxy-empty" hidden>No demos match. Try a different search or category.</p></details>
+   <p class="filmlabel">Fictional examples. Custom features are quoted separately.</p>
+  </div>
+ </section>
+ <section id="custom" class="chapter custom" aria-labelledby="h-custom">
+<div class="copy"><p class="eyebrow"><span></span>The Unknown · Custom projects</p><h2 id="h-custom">Build what<br>doesn’t exist yet.</h2>
+<p class="bodytext">Need more than a website? Tell us where customers get stuck. We can build a booking flow, a custom app, or a tool that connects the systems you already use.</p>
+<div class="actions"><button class="primary" type="button" data-beacon="digital">Get a custom quote</button><a class="secondary" href="https://www.onlytrueperspective.tech/website-design.html">Explore the services</a></div>
+</div></section>
+<section id="particle" class="chapter particle" aria-labelledby="h-particle">
+ <div class="copy">
+  <p class="eyebrow"><span></span>Creation chamber · ZEROVERSE</p>
+  <h2 id="h-particle">Every universe<br>begins somewhere.</h2>
+  <p class="bodytext">Describe something you’d like to build. See a direction take shape, then take your brief with you.</p>
+  <div class="actions"><button class="primary" type="button" id="particle-open" aria-controls="particle-dialog">Initiate creation</button><button type="button" class="secondary" data-beacon="website">Start without a concept</button></div>
+  <p class="smallprint">No account needed to explore.</p>
+ </div>
+</section>
+ <section id="start" data-sector aria-labelledby="h-start" class="chapter start">
+  <svg class="beacon-still" viewBox="0 0 390 390" aria-hidden="true"><defs><radialGradient id="beacon-aura"><stop stop-color="#ffba72" stop-opacity=".45"/><stop offset="1" stop-color="#fba15b" stop-opacity="0"/></radialGradient></defs><circle cx="195" cy="195" r="192" fill="url(#beacon-aura)"/><g fill="none" stroke="#e7ad77" opacity=".66"><circle cx="195" cy="195" r="132" stroke-width="1" stroke-dasharray="246 31 129 89"/><circle cx="195" cy="195" r="107" stroke-width="3" stroke-dasharray="82 47"/><ellipse cx="195" cy="195" rx="170" ry="50" transform="rotate(-29 195 195)"/><path d="M195 105v180m-90-90h180" opacity=".43"/><path d="m195 149 38 46-38 46-38-46Z" stroke-width="2"/></g><circle cx="195" cy="195" r="10" fill="#ffe6af"/></svg>
+  <div class="copy beacon-arrival"><p class="eyebrow"><span></span>Project Beacon</p><h2 id="h-start">Bring your<br>idea to life.</h2><p class="bodytext">Start with a one-page website, or tell us what you want to build and we’ll scope it together.</p><div class="beacon-doors"><button type="button" class="primary" data-beacon="starter"><strong>$199 Starter Website</strong><small>One page, ready for mobile</small></button><button type="button" class="secondary" data-beacon="website"><strong>Get a custom quote</strong><small>Websites and digital projects</small></button></div><nav class="beacon-end-links" aria-label="Project Beacon links"><a href="#origin">Return to Origin</a><a href="https://www.onlytrueperspective.tech/portal">Client portal</a></nav></div>
+ </section>
+</main><p id="flight-status" class="sro" aria-live="polite"></p>
+<footer><strong>OnlyTruePerspective</strong><a href="https://www.onlytrueperspective.tech/archive">Archive</a><a href="https://www.onlytrueperspective.tech/privacy">Privacy</a><a href="https://www.onlytrueperspective.tech/terms">Terms</a><a href="https://www.onlytrueperspective.tech/">Live site (V1)</a><a href="?view=static#origin">Static view</a><a href="hyperdrive.html">HYPERDRIVE preview</a><a href="omnipotence.html">OMNIPOTENCE preview</a><a href="https://www.onlytrueperspective.tech/portal">Client Portal</a><span>Founder release candidate · Existing OTP project and checkout routes</span></footer>
+<div class="rail" aria-label="Journey shortcuts"><a href="#origin" aria-label="Origin" aria-current="location"></a><a href="#services" aria-label="Services"></a><a href="#studio" aria-label="Studio"></a><a href="#galaxy" aria-label="Website Galaxy"></a><a href="#start" aria-label="Start a project"></a></div>
+<dialog id="identities" aria-labelledby="id-title"><div class="dialog-bar"><h2 id="id-title">MULTIVERSE</h2><button class="close" type="button">Close</button></div><p>Twenty interpretations of the official OTP mark.</p><div id="identity-grid"></div></dialog>
+<dialog id="world" aria-labelledby="world-title"><div class="dialog-bar"><div><small>Fictional OTP website concept</small><h2 id="world-title">Website preview</h2></div><div class="dialog-actions"><button type="button" id="world-quote">Use this as a reference</button><a id="full-site" target="_blank" rel="noopener">Open in new tab</a><button type="button" id="world-project">Build a site like this</button><button class="close" type="button">Return to galaxy</button></div></div><div id="frame-host"></div></dialog>
+<div class="hyper-panel" id="hyper-panel" hidden><div class="hyper-readout"><span id="hyper-destination">Studio Nebula</span><strong id="hyper-phase">Aligning trajectory</strong><meter id="hyper-meter" min="0" max="1" value="0" aria-label="Journey progress"></meter></div><button type="button" id="hyper-skip">Skip travel</button></div>
+<p id="hyper-status" class="sro" role="status"></p>
+<dialog id="nav-map" aria-labelledby="map-title" class="om-dialog">
+ <div class="dialog-bar"><div><small>ZEROVERSE / MAP</small><h2 id="map-title">Where to?</h2></div><button type="button" data-close>Close</button></div>
+ <div class="map-toolbar"><p class="map-location" id="map-location">You’re at Origin.</p><label class="flight-switch"><input type="checkbox" id="instant" checked><span>Instant travel</span></label></div>
+ <ol id="nav-sectors" aria-label="Destinations"></ol>
+ <details class="map-experience"><summary>Sound and visual settings</summary><div class="map-options"><button type="button" id="ambience" aria-pressed="false">Ambience off</button><label class="cosmic-volume" for="cosmic-volume">Ambience volume <input id="cosmic-volume" type="range" min="0" max="100" value="65"></label></div><div class="map-extra"><button type="button" id="freeze" aria-pressed="false">Pause effects</button><button type="button" id="solar-mode" aria-label="Cycle the solar identity" hidden>Amber corona</button><button type="button" id="fury" hidden>Witness a solar flare</button><button type="button" id="choose-id">Change identity</button><a href="?view=static#origin">Use the static site</a><a href="../living-identity.html">Open the 20-identity archive</a><a href="https://www.onlytrueperspective.tech/portal">Client portal</a></div></details>
+</dialog>
+<section id="particle-dialog" class="creation creation-realm" aria-labelledby="creation-title" hidden>
+  <div class="realm-meter" aria-hidden="true"><i></i><b id="realm-phase">THOUGHT</b><span>OTP / GENESIS</span></div>
+ <div class="dialog-bar"><div><small>ZEROVERSE · CREATION DIMENSION</small><h2 id="creation-title">The GOD PARTICLE</h2></div><div class="realm-actions"><button type="button" id="skip-genesis" hidden>Skip animation</button><button type="button" data-close>Return to ZEROVERSE</button></div></div>
+ <div id="creation-content">
+  <div class="creation-left">
+   <h3 class="prep" id="creation-question">What do you want to create?</h3>
+   <form id="idea-form">
+    <label for="idea" class="sro">Describe your project idea</label>
+    <textarea required id="idea" name="idea" minlength="3" maxlength="500" rows="4" placeholder="Example: A furniture site where shoppers can compare finishes and see how a stool fits together…"></textarea>
+    <div class="examples" aria-label="Try an example" hidden>
+     <button type="button" data-example="fashion">Fashion</button><button type="button" data-example="food">Restaurant</button><button type="button" data-example="auto">Automotive</button><button type="button" data-example="architecture">Architecture</button><button type="button" data-example="tech">Custom app</button>
+    </div>
+    <details class="tune"><summary>Refine the brief</summary><div class="form-row"><label for="project-name">Business name <input id="project-name" maxlength="70" placeholder="Optional"></label><label for="audience">Audience <input id="audience" maxlength="90" placeholder="Who’s it for?"></label><label for="mood">Style <select id="mood"><option value="auto">Match my idea</option><option value="dark">Dark &amp; cinematic</option><option value="light">Light &amp; editorial</option><option value="bold">High contrast</option></select></label></div>
+    <label for="goal">What should visitors do? <select id="goal"><option value="auto">Suggest a goal</option><option value="shop">Shop a collection</option><option value="book">Make a booking</option><option value="quote">Request a quote</option><option value="demo">Request a demo</option><option value="learn">Explore my work</option></select></label>
+    <div class="form-row"><label for="material">Material <select id="material"><option value="auto">Match my idea</option><option value="glass">Glass</option><option value="chrome">Chrome</option><option value="stone">Stone</option><option value="organic">Organic</option></select></label><label for="type">Typography <select id="type"><option value="auto">Match my idea</option><option value="editorial">Editorial serif</option><option value="modern">Modern sans</option></select></label></div></details><button class="primary ignite" type="submit">Create a direction</button>
+    <p class="smallprint">Explore an illustrative direction matched to your idea. Nothing is submitted.</p>
+   </form>
+  </div>
+  <div class="creation-right" aria-live="off">
+   <div class="creation-stage" id="creation-stage">
+    <svg class="particle-idol" viewBox="0 0 400 260" aria-hidden="true"><defs><radialGradient id="create-light"><stop stop-color="#fff6d5"/><stop offset=".14" stop-color="#e5b577" stop-opacity=".9"/><stop offset=".38" stop-color="#9c576a" stop-opacity=".45"/><stop offset="1" stop-color="#241b34" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="130" r="110" fill="url(#create-light)"/><g fill="none" stroke="#ffe6ba" stroke-opacity=".52"><ellipse cx="200" cy="130" rx="150" ry="24" transform="rotate(-33 200 130)"/><ellipse cx="200" cy="130" rx="116" ry="22" transform="rotate(42 200 130)"/></g><path fill="#fff0c0" d="M200 104l10 20 20 6-20 7-10 20-10-20-20-7 20-6z"/></svg>
+    <canvas id="particle-canvas" hidden aria-hidden="true"></canvas>
+    <p class="no-result" id="no-result">The particle responds as you shape your brief.</p>
+    <div id="reality-switch" role="group" aria-label="Compare creative directions"></div><article id="concept" hidden></article>
+   </div>
+   <div id="result-actions" hidden>
+    <p class="workbench-result-title">Your project direction</p><div id="concept-meta"></div><div class="device-toggle" role="group" aria-label="Concept preview width"><button type="button" id="wide-preview" aria-pressed="true">Desktop</button><button type="button" id="phone-preview" aria-pressed="false">Mobile</button></div>
+    <button type="button" id="build-project" class="primary" data-beacon="selected">Bring my idea to life</button>
+    <details class="rebirth-tools"><summary>Compare or save this direction</summary><div class="result-buttons"><button id="alt" type="button">Next direction</button><button id="tone" type="button">Change palette</button><button id="change-reality-type" type="button">Change typography</button><button id="brief-copy" type="button">Copy brief</button><button id="brief-save" type="button">Download brief</button></div></details>
+    <p class="smallprint">Review your selected direction before sending an inquiry. No payment or commitment.</p>
+   </div>
+   <p class="sro" id="creation-status" role="status"></p>
+  </div>
+ </div>
+</section>
+<noscript><p class="no-js">Turn on JavaScript to try the camera journey or use the links above to visit the live OTP site.</p></noscript>
+<dialog id="creation-beacon" aria-labelledby="beacon-heading">
+<header class="beacon-top"><div><img src="../assets/logo-original.png" alt="" width="31" height="31"><span>ONLYTRUEPERSPECTIVE<b>CREATION BEACON</b></span></div><button type="button" id="beacon-close" aria-label="Close Creation Beacon">×</button></header>
+<div class="beacon-content">
+ <section id="beacon-choose">
+  <p class="beacon-label">01 / Choose your route</p><h2 id="beacon-heading" tabindex="-1">Let’s build<br>something.</h2>
+  <p class="beacon-muted">Start with a focused one-page site, or tell us what you want to make.</p>
+  <div class="beacon-options">
+   <button type="button" data-beacon-pick="starter"><span>01 / STARTER</span><strong>One-page website</strong><small>Fixed $199 for eligible projects.</small></button>
+   <button type="button" data-beacon-pick="website"><span>02 / WEBSITE</span><strong>Custom website</strong><small>Multi-page, bookings, commerce or interactivity.</small></button>
+   <button type="button" data-beacon-pick="digital"><span>03 / DIGITAL</span><strong>Custom digital project</strong><small>Apps, tools, and business systems.</small></button>
+  </div>
+ </section>
+ <section id="beacon-input" hidden aria-labelledby="beacon-route-title">
+  <button type="button" class="beacon-link" id="beacon-choose-back">‹ Change route</button>
+  <div class="beacon-grid">
+   <div><p class="beacon-label" id="beacon-lane"></p><h3 id="beacon-route-title" tabindex="-1"></h3><p id="beacon-route-note" class="beacon-muted"></p>
+   <figure id="beacon-reference" class="beacon-reference" hidden><img id="beacon-reference-art" alt="" loading="lazy"><figcaption id="beacon-reference-copy"></figcaption></figure>
+   <details id="beacon-preferences" hidden><summary>Selected direction &amp; preferences</summary><p id="beacon-direction"></p></details>
+   <details id="beacon-included"><summary>What the $199 offer includes</summary><ul><li>One mobile-ready page.</li><li>One in-scope revision round.</li><li>Hosting quoted separately if needed.</li><li>Additional pages, commerce, bookings, and custom functionality are quoted separately.</li></ul></details>
+   </div>
+   <form id="beacon-form"><p id="beacon-mode" class="beacon-muted"></p>
+    <label>Business name<input id="beacon-business" name="business" maxlength="70" autocomplete="organization" required></label>
+    <label>Your name<input id="beacon-name" name="name" maxlength="120" autocomplete="name"></label>
+    <label>Email<input id="beacon-email" name="email" type="email" maxlength="180" autocomplete="email" required></label>
+    <label>What would you like to create?<textarea id="beacon-idea" name="idea" maxlength="700" minlength="12" rows="3" required></textarea></label>
+    <details id="beacon-optional"><summary>Optional: features, budget or timing</summary><label>Requested features<input name="features" maxlength="300"></label><label>Budget or timing<input name="timing" maxlength="180"></label></details>
+    <label id="beacon-reference-field">Optional creative reference<select id="beacon-reference-select" name="example"></select></label>
+    <label class="beacon-check" id="beacon-starter-check"><input name="scope" type="checkbox"> One informational page. No store, booking system, or custom interactions.</label>
+    <button type="submit" id="beacon-review-button" class="beacon-action">Review project</button>
+   </form>
+  </div>
+ </section>
+ <section id="beacon-review" hidden>
+  <button type="button" class="beacon-link" id="beacon-edit">‹ Edit details</button>
+  <p class="beacon-label">03 / Make it real</p><h3 id="beacon-summary-title" tabindex="-1"></h3>
+  <dl id="beacon-summary"></dl>
+  <p id="beacon-review-note" class="beacon-muted"></p>
+  <form id="beacon-confirm-form">
+   <label id="beacon-consent-label" class="beacon-check"><input name="consent" type="checkbox"> OTP may contact me about this inquiry.</label>
+   <button type="submit" id="beacon-send" class="beacon-action"></button>
+  </form>
+  <a id="beacon-official" href="https://www.onlytrueperspective.tech/launch?source=homepage-cta&amp;service=starter-website#starter-order" target="_blank" rel="noopener noreferrer" hidden>Open OTP’s existing Starter offer ↗</a>
+  <button id="beacon-customize" type="button" class="beacon-link" hidden>Switch to a custom quote</button>
+  <p id="beacon-status" role="status" aria-live="polite"></p>
+ </section>
+</div>
+</dialog>
+<script>
+ if(document.documentElement.dataset.resumeY!==undefined){
+   scrollTo({top:Number(document.documentElement.dataset.resumeY),behavior:'instant'});
+   history.scrollRestoration='auto';
+ }else if(document.documentElement.hasAttribute('data-studio-return')){
+   document.getElementById('studio')?.scrollIntoView({block:'start',behavior:'instant'});
+ }
+ </script>
+</body></html>

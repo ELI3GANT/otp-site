@@ -1,0 +1,46 @@
+#particle-dialog{--chamber-line:#b6a0c949;--chamber-paper:#f6e7dc;--chamber-muted:#c5b8cc}
+#particle-dialog .dialog-bar{background:linear-gradient(90deg,#0c0916e8,#100e19c4);border-bottom:1px solid var(--chamber-line);padding:14px clamp(15px,4vw,49px)}
+#particle-dialog .dialog-bar h2{margin:2px 0 0}
+#particle-dialog #creation-content{width:min(100%,1480px);margin-inline:auto;padding:clamp(18px,3vw,40px) clamp(16px,4vw,55px)}
+#particle-dialog[data-workspace=intake] #creation-content{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center;min-height:min(680px,calc(100svh - 145px))}
+#particle-dialog[data-workspace=intake] .creation-left{grid-column:1;grid-row:1;width:100%}
+#particle-dialog[data-workspace=intake] .creation-right{grid-column:2;grid-row:1}
+#particle-dialog[data-workspace=intake] .creation-stage{min-height:0;display:grid;place-items:center;background:transparent;border:0;box-shadow:none}
+#particle-dialog[data-workspace=intake] .particle-idol{width:min(100%,390px);height:auto;position:relative;filter:drop-shadow(0 0 42px color-mix(in srgb,var(--genesis-input,#c392a7) 58%,transparent));animation:otp-idol 6s ease-in-out infinite alternate}
+#particle-dialog[data-workspace=intake] .no-result{color:var(--chamber-muted);text-align:center;margin:0;padding:12px}
+#particle-dialog[data-workspace=forming] #creation-content{display:block}
+#particle-dialog[data-workspace=forming] .creation-left{display:none}
+#particle-dialog[data-workspace=result] #creation-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(265px,.44fr);gap:clamp(18px,3vw,36px);align-items:start}
+#particle-dialog[data-workspace=result] .creation-right{grid-column:1;grid-row:1;min-width:0}
+#particle-dialog[data-workspace=result] .creation-left{grid-column:2;grid-row:1;border:1px solid var(--chamber-line);background:#100d19de;padding:clamp(12px,2vw,23px);min-width:0}
+#particle-dialog[data-workspace=result] .prep{font-size:clamp(1.5rem,2.55vw,2.5rem);margin:0 0 .6em}
+#particle-dialog[data-workspace=result] .tune{display:block}
+#particle-dialog[data-workspace=result] .creation-stage{padding:0;background:none;border:0;box-shadow:none}
+#particle-dialog #reality-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:14px}
+#particle-dialog #reality-switch:empty{display:none}
+#particle-dialog #reality-switch button{min-height:54px;text-align:left;overflow-wrap:anywhere;line-height:1.14}
+#particle-dialog #reality-switch button[aria-pressed=true]{border-color:#deb4a5;background:#2e2336}
+#particle-dialog #reality-switch button small{display:block;margin-top:4px}
+#particle-dialog #concept{border:1px solid var(--chamber-line);border-radius:5px;overflow:hidden;max-width:none}
+#particle-dialog #concept[data-device=phone]{max-width:min(350px,100%);margin-inline:auto}
+#particle-dialog .reality-navbar{display:flex;align-items:center;flex-wrap:wrap;gap:5px 14px}
+#particle-dialog .reality-navbar>.workbench-preview-label{width:100%;font-size:.67rem;letter-spacing:.12em;margin:0;opacity:.86}
+#particle-dialog .reality-links{display:flex;flex-wrap:wrap;gap:4px}
+#particle-dialog .reality-links button{min-height:44px;border:1px solid transparent}
+#particle-dialog .reality-links button[aria-pressed=true]{border-color:currentColor}
+#particle-dialog .reality-composition[data-sample-page="1"] .reality-art{filter:saturate(.78);object-position:42% 50%}
+#particle-dialog .reality-composition[data-sample-page="2"] .reality-art{filter:brightness(.72);object-position:62% 48%}
+#particle-dialog #result-actions{width:100%;max-width:none;border:1px solid var(--chamber-line);background:#100d19de;margin-top:15px;padding:clamp(11px,2vw,22px)}
+#particle-dialog .workbench-result-title{font-size:1.17rem;font-weight:700;margin:0;color:var(--chamber-paper)}
+#particle-dialog #build-project{padding-inline:18px}
+@keyframes otp-idol{from{transform:scale(.96) rotate(-2deg)}to{transform:scale(1.025) rotate(3deg)}}
+@media(max-width:760px){
+ #particle-dialog[data-workspace=intake] #creation-content,#particle-dialog[data-workspace=result] #creation-content{grid-template-columns:1fr;min-height:0}
+ #particle-dialog[data-workspace=intake] .creation-left{grid-column:1;grid-row:1}
+ #particle-dialog[data-workspace=intake] .creation-right{grid-column:1;grid-row:2}
+ #particle-dialog[data-workspace=intake] .particle-idol{width:min(100%,235px)}
+ #particle-dialog[data-workspace=result] .creation-right{grid-column:1;grid-row:1}
+ #particle-dialog[data-workspace=result] .creation-left{grid-column:1;grid-row:2}
+ #particle-dialog #reality-switch button{padding:8px 5px}
+}
+@media(prefers-reduced-motion:reduce){#particle-dialog .particle-idol{animation:none!important}}

@@ -1,0 +1,15 @@
+{
+ "library":"ARSENAL",
+ "status":"owner-preview modules, ready for private reuse review; no production registration",
+ "version":"world-builder.1",
+ "capabilities":[
+  {"id":"APEX-SHOWROOM","entry":"../world/builder/apex/index.html","type":"original procedural vehicle WebGL","inputs":["paint","trim","wheel","light","camera"],"fallback":"illustrated design study","limits":"stylized original model; not photoreal, scanned, or affiliated"},
+  {"id":"FORMA-COURTYARD","entry":"../world/builder/forma/index.html","type":"original architectural walkthrough WebGL","inputs":["preset viewpoint","facade tone","daylight"],"fallback":"existing floor plan and diagram","limits":"preset viewpoints, not free roam or architectural documentation"},
+  {"id":"GRAINWORK-STUDIO","entry":"../world/builder/grainwork/index.html","type":"responsive original procedural product WebGL","inputs":["height","wood finish","rotation","room light"],"fallback":"design drawing","limits":"illustrative textures and palette, no inventory or checkout"},
+  {"id":"AFTERFORM-RUNWAY","entry":"../world/builder/afterform/index.html","type":"motion editorial and demo cart","inputs":["garment","construction detail","sample size and bag"],"fallback":"original SVG garment drawings; reduced-motion CSS","limits":"fictional inventory; no actual purchase"},
+  {"id":"UMAMI-CHARCOAL","entry":"../world/builder/umami/index.html","type":"generated culinary editorial and local event validation","inputs":["course filter","sample date and seating"],"limits":"generated image is illustrative and fictional; no reservation or data is transmitted"},
+  {"id":"NOCTILUCA-ATELIER","entry":"../world/builder/noctiluca/index.html","type":"original fragrance film and sensory selector","inputs":["scent note","manual playback"],"media":"verified NOCTILUCA V3 15-second rendered campaign","limits":"fictional brand; no physical scent model or actual purchase"},
+  {"id":"CREATION-BEACON","entry":"../world-builder.html#start","type":"progressive review and same-origin handoff","inputs":["route","brief","optional inspiration"],"limits":"private preview cannot submit; commercial verification still incomplete"}
+ ],
+ "thirdParty":["Three.js bundled license lives with existing ascension/vendor assets."]
+}

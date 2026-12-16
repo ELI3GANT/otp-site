@@ -1,0 +1,16 @@
+header{position:sticky;top:0;z-index:5;background:#eee7d8f5}
+#studio,#plans,#brief,#ch-walk{scroll-margin-top:105px}
+#ch-walk{margin:50px auto 80px;border-top:1px solid #9d907d;padding-top:22px}
+#ch-walk h2{font:400 clamp(3.3rem,8vw,7.9rem)/.9 Georgia,serif;letter-spacing:-.065em;max-width:11ch;margin:.18em 0 .26em}
+.ch-label{font:750 .76rem/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.14em;color:#684d3c}
+.ch-story{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(14px,6vw,68px);align-items:start}
+.ch-stage{position:sticky;top:83px;margin:0;z-index:1;background:#31392f;color:#fff}
+.ch-stage svg{display:block;width:100%;aspect-ratio:4/3}
+.ch-stage figcaption{font:600 .73rem/1.4 ui-monospace,monospace;letter-spacing:.1em;padding:10px}
+.ch-scroll article{min-height:43svh;padding:30px 0;border-top:1px solid #9a8b76}
+.ch-scroll h3{font:400 clamp(2.2rem,5vw,4.2rem)/.96 Georgia,serif;letter-spacing:-.062em;margin:0 0 14px}
+.ch-actions{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.ch-actions button{min-height:44px;padding:8px 10px;border:1px solid #776755;background:transparent;color:#322b22}
+.ch-actions button[aria-pressed=true]{background:#70513d;color:#fff}
+#ch-plan{display:block;width:min(100%,600px);height:auto;margin-top:12px;border:1px solid #9a8b76;background:#f4ede1}
+@media(max-width:730px){.ch-story{grid-template-columns:1fr;gap:10px}.ch-stage svg{aspect-ratio:16/10;max-height:30svh}.ch-scroll article{min-height:38svh}}

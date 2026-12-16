@@ -1,0 +1,92 @@
+body[data-build=rebirth].cosmos-on .chapter .copy,body[data-build=rebirth].cosmos-on .chapter .gallery-shell{transition:opacity 160ms ease}
+body[data-build=rebirth].cosmos-on .chapter:not(.scene-focus) .copy,
+body[data-build=rebirth].cosmos-on .chapter:not(.scene-focus) .gallery-shell{opacity:0;pointer-events:none}
+body[data-build=rebirth].cosmos-on .chapter:not(.scene-focus):focus-within .copy,
+body[data-build=rebirth].cosmos-on .chapter:not(.scene-focus):focus-within .gallery-shell{opacity:1;pointer-events:auto}
+body[data-build=rebirth].warp-on .chapter .copy,body[data-build=rebirth].warp-on .chapter .gallery-shell{visibility:hidden}
+body[data-build=rebirth].warp-on .cosmic-stage:after{background:radial-gradient(ellipse at center,transparent 54%,#03041536 100%)}
+body[data-build=rebirth].warp-on .signal-hud{display:none}
+body[data-build=rebirth] #hyper-panel{border:1px solid #e5ebff56;background:#080b17db}
+body[data-build=rebirth].realm-forming .creation-realm{background:linear-gradient(0deg,transparent 78%,#0d0815ab)}
+body[data-build=rebirth] .creation-realm:has(#idea:focus) textarea{border-color:var(--genesis-input,#ad81a0);box-shadow:0 0 28px color-mix(in srgb,var(--genesis-input,#ad81a0) 22%,transparent)}
+body[data-build=rebirth] .acceptance-capture{position:fixed;top:72px;right:20px;z-index:110;display:flex;align-items:center;gap:8px;padding:7px;background:#080a14e8;border:1px solid #b2bbe566;border-radius:6px;color:white;font:13px system-ui}
+.acceptance-capture button{min-height:36px;padding:5px 12px;color:#11182a;background:#e4ebff;border:0;border-radius:4px}
+.acceptance-capture button:disabled{opacity:.5}
+@media(prefers-reduced-motion:reduce){body[data-build=rebirth].cosmos-on .chapter .copy,body[data-build=rebirth].cosmos-on .chapter .gallery-shell{transition:none}}
+body[data-build=rebirth].cosmos-on .chapter :is(.copy,.gallery-shell):not(.ui-active),
+body[data-build=rebirth].cosmos-on .chapter:not(.scene-focus):focus-within :is(.copy,.gallery-shell):not(.ui-active){
+ visibility:hidden;opacity:0;pointer-events:none;transition:none;
+}
+body[data-build=rebirth].cosmos-on .chapter :is(.copy,.gallery-shell).ui-active{
+ visibility:visible;opacity:1;pointer-events:auto;transition:opacity 160ms ease-out;
+}
+body[data-build=rebirth].cosmos-on.warp-on .chapter :is(.copy,.gallery-shell){visibility:hidden;opacity:0;pointer-events:none;transition:none}
+body[data-build=rebirth] .acceptance-capture select{background:#121727;color:#eef2ff;min-height:34px;border:1px solid #7080a9}
+@media(max-width:600px){body[data-build=rebirth] .acceptance-capture{top:70px;right:8px;max-width:96%;gap:4px;flex-wrap:wrap}.acceptance-capture span{max-width:112px;font-size:10px}}
+.cosmic-volume{display:flex;align-items:center;gap:10px;margin-top:9px;font-size:.88rem}
+.cosmic-volume input{max-width:145px;accent-color:#e6bafd}
+/* Keep the entry useful even on short laptop displays. Extra controls live in Navigator. */
+body[data-build=rebirth] .origin .signal-hud,body[data-build=rebirth] .origin .identity-dock{display:none!important}
+body[data-build=rebirth][data-infinite-sector=origin]:not(.warp-on) .rail,body[data-build=rebirth]:not([data-infinite-sector]) .rail{visibility:hidden}
+body[data-build=rebirth][data-infinite-sector=origin]:not(.warp-on) .navcta,body[data-build=rebirth]:not([data-infinite-sector]) .navcta{visibility:hidden}
+body[data-build=rebirth] .origin{min-height:max(640px,100svh);display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:center;padding-top:max(105px,calc(73px + env(safe-area-inset-top) + 20px));padding-bottom:clamp(19px,5svh,52px)}
+body[data-build=rebirth] .origin-copy{padding:0;max-width:min(590px,51vw)}
+body[data-build=rebirth] .origin .eyebrow{margin-block:0 clamp(8px,2vh,19px)}
+body[data-build=rebirth] .origin h1{font-size:clamp(55px,min(8.15vw,12.55svh),125px);line-height:.87;margin-block:0 clamp(15px,3svh,29px);letter-spacing:-.076em}
+body[data-build=rebirth] .origin .lead{font-size:clamp(22px,2.7vw,39px);line-height:1.11;margin-block:0 clamp(7px,1.45vh,14px);max-width:17em}
+body[data-build=rebirth] .origin .bodytext{margin-block:0;max-width:36ch;font-size:clamp(.93rem,1.35vw,1.12rem)}
+body[data-build=rebirth] .origin .actions{gap:9px;flex-wrap:wrap;margin-top:clamp(16px,3.55vh,32px)}
+body[data-build=rebirth] .origin .actions a{min-height:46px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.origin-explore{min-height:46px;width:max-content;max-width:100%;display:inline-flex;gap:11px;align-items:center;font:600 .82rem/1.1 system-ui;letter-spacing:.09em;color:#f7e6d4;padding-inline-end:12px}
+.origin-explore:hover{text-decoration:underline;text-underline-offset:.35em}.explore-stem{height:26px;width:1px;background:linear-gradient(180deg,#dfae7f,transparent);display:inline-block}
+.map-experience{margin-top:15px;border-top:1px solid #d6b4ef38;padding-top:11px}
+.map-experience summary{cursor:pointer;min-height:39px}.map-extra{display:flex;gap:7px;flex-wrap:wrap}
+.map-extra :is(button,a){border:1px solid #d4b6ef46;padding:8px 10px;min-height:42px;display:inline-flex;align-items:center;border-radius:4px}
+body[data-build=rebirth] #solar-mode:not([hidden]){display:inline-flex}
+body[data-build=rebirth].cosmos-on #choose-id{display:inline-flex}
+body[data-build=rebirth] #world .dialog-actions{flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:760px){
+ body[data-build=rebirth] .navcta{display:none}
+ body[data-build=rebirth] .nav{justify-content:space-between}
+ body[data-build=rebirth] .nav nav{display:none}
+ body[data-build=rebirth] .origin{min-height:max(630px,100svh);padding-top:clamp(204px,45svh,407px);padding-bottom:max(14px,env(safe-area-inset-bottom));align-items:end;row-gap:5px}
+ body[data-build=rebirth] .origin-copy{max-width:100%}
+ body[data-build=rebirth] .origin h1{font-size:clamp(48px,min(12.4vw,8.6svh),78px);line-height:.90}
+ body[data-build=rebirth] .origin .lead{font-size:clamp(20px,5.35vw,28px)}
+ body[data-build=rebirth] .origin .bodytext{max-width:27ch;text-shadow:0 2px 10px #040307a8}
+ body[data-build=rebirth] .origin .actions a{font-size:.86rem;padding-inline:12px;min-height:44px}
+ body[data-build=rebirth] .origin .actions{gap:6px;margin-top:13px}
+ body[data-build=rebirth] .origin{background:linear-gradient(0deg,#080610f9 0%,#080610e1 21%,#08061032 60%,transparent 74%)}
+}
+@media (max-height:700px) and (min-width:761px){
+ body[data-build=rebirth] .origin{min-height:max(500px,100svh);padding-top:90px;padding-bottom:12px}
+ body[data-build=rebirth] .origin h1{font-size:clamp(50px,min(7.8vw,12.35svh),90px)}
+}
+@media (max-width:410px) and (max-height:720px){
+ body[data-build=rebirth] .origin{padding-top:clamp(175px,33svh,237px);min-height:100svh}
+ body[data-build=rebirth] .origin h1{font-size:46px;margin-bottom:9px}
+ body[data-build=rebirth] .origin .eyebrow{margin-bottom:8px}
+ body[data-build=rebirth] .origin .lead{font-size:20px;margin-bottom:6px}
+}
+/* A single viewport-wide environmental grade replaces the abrupt per-card wash. */
+body[data-build=rebirth].cosmos-on #galaxy .gallery-shell {background:none;box-shadow:none;border:0;max-width:450px}
+body[data-build=rebirth].cosmos-on[data-infinite-sector=galaxy]:not(.warp-on) .cosmic-stage:after{background:radial-gradient(ellipse at 2% 51%,#050611eb 0%,#050611a6 35%,#05061134 60%,transparent 81%),linear-gradient(0deg,#02031060,transparent 32%)}
+body[data-build=rebirth].cosmos-on.show-legacy-panel #galaxy .gallery-shell{background:linear-gradient(90deg,#080b13c2,#080b132f)}
+.galaxy-browse{border-top:1px solid #beeaf44d;margin-top:15px;max-width:400px}
+.galaxy-browse summary,.rebirth-tools summary{cursor:pointer;width:fit-content;min-height:44px;line-height:44px;padding-inline-end:15px;color:#fff3df}
+.galaxy-browse[open] summary{margin-bottom:5px}.galaxy-browse .world-buttons{margin-top:5px}
+body[data-build=rebirth] #galaxy .filmlabel{margin-top:10px}
+@media(max-width:760px){body[data-build=rebirth].cosmos-on[data-infinite-sector=galaxy]:not(.warp-on) .cosmic-stage:after{background:linear-gradient(0deg,#050610f7,#050610b1 44%,#05061016 79%,#05061053)}}
+.creation-realm #creation-content .examples[hidden],.creation-realm #skip-genesis[hidden]{display:none!important}
+body.realm-open:not(.realm-manifested) .creation-realm #creation-content{display:block}
+body.realm-open:not(.realm-manifested) .creation-realm .creation-left{width:min(100%,570px);max-width:none}
+body.realm-open:not(.realm-manifested) .creation-realm .tune,body.realm-open:not(.realm-manifested) .creation-realm .dialog-bar a{display:none}
+body.realm-forming .creation-realm .realm-actions #skip-genesis{background:#eedbd1;color:#17121b;border:1px solid #fff}
+body.realm-open.realm-manifested .creation-realm #creation-content{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(220px,.56fr);gap:clamp(20px,4vw,59px)}
+body.realm-open.realm-manifested .creation-realm .creation-right{grid-row:1;grid-column:1}
+body.realm-open.realm-manifested .creation-realm .creation-left{grid-row:1;grid-column:2}
+body.realm-open.realm-manifested .creation-realm .prep{font-size:clamp(22px,3vw,37px);line-height:1.05}
+body.realm-open.realm-manifested .creation-realm #concept{width:100%}
+body.realm-open.realm-manifested .creation-realm #result-actions{max-width:none}
+#inquiry-link{display:inline-flex;min-height:46px;align-items:center;padding:6px 12px;color:#1f1320;background:#f5dfda;border-radius:4px;text-decoration:none;font-weight:700}
+@media(max-width:760px){body.realm-open.realm-manifested .creation-realm #creation-content{grid-template-columns:minmax(0,1fr)}body.realm-open.realm-manifested .creation-realm .creation-right{grid-row:1;grid-column:1}body.realm-open.realm-manifested .creation-realm .creation-left{grid-row:2;grid-column:1}}

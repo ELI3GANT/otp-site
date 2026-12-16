@@ -34,7 +34,8 @@
           "supabase/migrations/**",
           "weatheros/**",
           "evehalo/**",
-          "vault/**"
+          "vault/**",
+          "zeroverse/**"
         ]
       }
     }
@@ -343,6 +344,10 @@
     },
     {
       "src": "^/(?:insight|insight\\.html)/?$",
+      "dest": "/server.js"
+    },
+    {
+      "src": "^/zeroverse(?:/.*)?$",
       "dest": "/server.js"
     },
     {

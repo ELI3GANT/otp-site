@@ -1,0 +1,63 @@
+:root{color-scheme:dark;--paper:#f7efe7;--quiet:#c3b1bc;--copper:#f5c293;--line:#3d3039}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse 65% 480px at 30% 0,#211019,transparent 90%),#0c090e;color:var(--paper);font:15px/1.5 system-ui,sans-serif}a{color:inherit}.skip{position:absolute;transform:translateY(-150%);z-index:10;background:#100c14;padding:10px}.skip:focus{transform:none}a:focus-visible,video:focus-visible{outline:2px solid var(--copper);outline-offset:4px}.mast,main,footer{width:min(1420px,100%);margin:auto;padding-inline:clamp(16px,5vw,76px)}.mast{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:65px;border-bottom:1px solid var(--line)}.mast a,footer a,.film-info>a{font-size:.79rem;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}.mast a:hover,footer a:hover,.film-info>a:hover{text-decoration:underline}.mast span,footer span,.tag,.program-head span{font:650 10px/1.35 system-ui;letter-spacing:.18em;text-transform:uppercase;color:var(--copper)}.mast i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--copper);margin-inline:6px;vertical-align:middle}.intro{padding-block:clamp(20px,5vw,56px) clamp(12px,2.5vw,28px)}.intro h1{font:400 clamp(52px,8.7vw,119px)/.87 Georgia,serif;letter-spacing:-.085em;margin:.12em 0 .17em}.intro h1 span{color:var(--copper)}.intro p:not(.tag),.film-info p:not(.tag),.sound-note{color:var(--quiet);margin:.45rem 0}.room{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(250px,1fr);gap:clamp(22px,4vw,66px);align-items:start}.screening{min-width:0}.screen{position:relative;isolation:isolate;display:grid;place-items:center;background:#100b12;overflow:hidden;min-height:200px;height:clamp(330px,59svh,650px)}.screen:before{position:absolute;inset:0;z-index:-1;content:"";background:linear-gradient(0deg,#08060de8,#11091261),var(--still) center/cover;opacity:.7}.screen video{display:block;max-width:100%;height:100%;width:100%;object-fit:contain;min-height:0}.screen[data-shape=portrait] video{width:min(100%,calc(clamp(330px,59svh,650px) * .5625))}.film-info{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-block:12px;border-bottom:1px solid var(--line)}.film-info h2,.program h2{margin:.2rem 0 .35rem;letter-spacing:-.03em}.film-info h2{font-size:clamp(25px,4.3vw,44px)}.film-info>a{white-space:nowrap;color:var(--copper)}.status{margin:0;color:var(--quiet)}.program-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px}.program h2{font:500 clamp(22px,3vw,36px)/1.1 Georgia,serif}.program a{display:grid;grid-template-columns:22px 70px minmax(0,1fr) 15px;align-items:center;gap:clamp(7px,1.25vw,16px);min-height:66px;padding:10px 4px;border-bottom:1px solid var(--line);text-decoration:none}.program a:hover,.program a[aria-current=true]{background:#f5c29313}.program a[aria-current=true]{box-shadow:inset 2px 0 var(--copper)}.program a span,.program a small{color:var(--quiet);font-size:11px}.program strong,.program small{display:block}.program strong{font-size:clamp(11px,1.7vw,15px);letter-spacing:.065em}.program a b{color:var(--copper);font-weight:400}.program img{width:100%;aspect-ratio:1.6;object-fit:cover;display:block}.sound-note{font-size:12px;padding-top:8px}footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:38px;border-top:1px solid var(--line)}@media(max-width:730px){.room{grid-template-columns:1fr}.mast span{font-size:8px;letter-spacing:.09em}.intro h1{font-size:clamp(44px,13vw,68px)}.screen{height:clamp(265px,54svh,510px)}.screen[data-shape=portrait] video{width:min(100%,calc(clamp(265px,54svh,510px) * .5625))}.film-info{gap:5px}.film-info>a{font-size:.72rem}.program{margin-top:4px}}@media(max-width:360px){.mast{align-items:flex-start;flex-direction:column;gap:0;padding-bottom:8px}.film-info{display:block}}
+
+/* Studio Nebula’s sky lives behind both the screen and the program. */
+body{--nebula:#703d9d;--orbit:#aa83cb;--copper:#ecbb9f;--line:#a791c336;position:relative;isolation:isolate;background:#080711}
+body[data-screening-film="filament"]{--nebula:#8a4a2d;--orbit:#e29b66;--copper:#f5c79d}
+body[data-screening-film="spectral"]{--nebula:#284d96;--orbit:#829aff;--copper:#c8c8fd}
+body[data-screening-film="floivation"]{--nebula:#374674;--orbit:#8191bc;--copper:#d5c2e5}
+.screening-cosmos{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict;background:#080711}
+.screening-cosmos:before{position:absolute;inset:-9%;content:"";background:linear-gradient(90deg,#080711f3 0%,#08071178 50%,#080711a8),linear-gradient(0deg,#080711 0%,transparent 58%),url('../cosmos/nebula.webp') center/cover;opacity:.78;animation:archive-drift 42s ease-in-out infinite alternate}
+.screening-cosmos:after{position:absolute;inset:0;content:"";background:radial-gradient(ellipse at 72% 36%,transparent 22%,#060510a3 68%),radial-gradient(ellipse at 79% 29%,color-mix(in srgb,var(--nebula) 43%,transparent),transparent 64%);mix-blend-mode:screen}
+.screening-orbit{position:absolute;inset:-13vw -26vw auto auto;width:min(98vw,1220px);aspect-ratio:1.57;border:1px solid color-mix(in srgb,var(--orbit) 28%,transparent);border-radius:50%;transform:rotate(-26deg);box-shadow:0 0 52px color-mix(in srgb,var(--nebula) 30%,transparent),inset 0 0 34px color-mix(in srgb,var(--nebula) 33%,transparent);animation:archive-orbit 36s ease-in-out infinite alternate}
+.screening-orbit:after{position:absolute;inset:8%;content:"";border:1px solid color-mix(in srgb,var(--orbit) 16%,transparent);border-radius:50%}
+.screening-depth{position:absolute;inset:0;opacity:.62;background:radial-gradient(circle at 24% 18%,#ebe0ff 0 1px,transparent 2px),radial-gradient(circle at 68% 22%,#fff1d2 0 1px,transparent 2px),radial-gradient(circle at 86% 39%,#dacaff 0 1px,transparent 2px),radial-gradient(circle at 39% 68%,#c3b7ef 0 1px,transparent 2px),radial-gradient(circle at 79% 72%,#d4ccff 0 1px,transparent 2px),radial-gradient(circle at 8% 75%,#fff2d5 0 1px,transparent 2px);animation:archive-stars 19s ease-in-out infinite alternate}
+@keyframes archive-drift{to{transform:translate3d(-2%,2%,0) scale(1.065)}}
+@keyframes archive-orbit{to{transform:translate3d(0,2.4%,0) rotate(-23deg)}}
+@keyframes archive-stars{to{transform:translate3d(11px,-5px,0);opacity:.85}}
+.mast,footer{border-color:var(--line)}.mast span{text-transform:none;color:var(--paper);letter-spacing:.075em}.intro h1{color:#fff7ed;text-shadow:0 12px 55px #090511b8}.screen{overflow:visible;background:transparent}.screen:before{inset:-4% -3%;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--nebula) 42%,transparent),transparent 70%);opacity:.88;pointer-events:none}.screen video{box-shadow:0 27px 80px #06040ac9;background:#08060c}.program-head{padding-bottom:11px}.program a{padding-inline:7px}.program a:hover,.program a[aria-current=true]{background:linear-gradient(90deg,#cfacfc24,transparent)}.program a[aria-current=true]{box-shadow:inset 2px 0 var(--orbit)}.program img{mask-image:linear-gradient(90deg,#000 85%,#000a)}.film-info{margin-top:6px}.mast .back{color:var(--copper)}.status:empty{display:none}
+@media(max-width:730px){.screening-orbit{inset:6% -50vw auto auto;width:125vw}.screening-cosmos:before{opacity:.68}.screening-depth{opacity:.46}.intro{padding-bottom:17px}}
+@media(prefers-reduced-motion:reduce){.screening-cosmos:before,.screening-orbit,.screening-depth{animation:none}}
+
+/* Drift at three independent depths; no animation restarts on film selection. */
+.screening-cosmos:before{
+ inset:-16%;will-change:transform;
+ animation:screening-cloud-loop 24s linear infinite;
+}
+.screening-depth{inset:-4%;will-change:transform,opacity;animation:screening-star-loop 17s linear infinite}
+.screening-orbit{animation:screening-orbit-loop 22s linear infinite;will-change:transform}
+.screening-orbit:before{
+ position:absolute;content:"";width:6px;height:6px;left:73%;top:5%;border-radius:50%;background:#f3d4ff;
+ box-shadow:0 0 10px 3px #c297ffad,0 0 27px 11px #a565dd40;
+}
+.screening-dust{position:absolute;inset:-16%;opacity:.48;mix-blend-mode:screen;pointer-events:none;will-change:transform,opacity;
+ background:radial-gradient(ellipse 28% 3% at 72% 51%,color-mix(in srgb,var(--orbit) 40%,transparent),transparent 94%),
+ radial-gradient(ellipse 22% 4% at 77% 47%,color-mix(in srgb,var(--orbit) 22%,transparent),transparent 95%),
+ radial-gradient(ellipse 12% 4% at 84% 54%,#d0acfa42,transparent 95%);
+ animation:screening-dust-loop 15s linear infinite}
+@keyframes screening-cloud-loop{
+ 0%,100%{transform:translate3d(-4%,1%,0) scale(1.03)}
+ 25%{transform:translate3d(.5%,-2%,0) scale(1.08)}
+ 50%{transform:translate3d(4%,-.1%,0) scale(1.12)}
+ 75%{transform:translate3d(0,2.8%,0) scale(1.08)}
+}
+@keyframes screening-star-loop{
+ 0%,100%{transform:translate3d(-25px,6px,0);opacity:.68}
+ 25%{transform:translate3d(9px,19px,0);opacity:.92}
+ 50%{transform:translate3d(37px,2px,0);opacity:.71}
+ 75%{transform:translate3d(4px,-13px,0);opacity:.82}
+}
+@keyframes screening-orbit-loop{
+ 0%,100%{transform:translate3d(-2%,-1%,0) rotate(-32deg)}
+ 25%{transform:translate3d(1%,2%,0) rotate(-25deg)}
+ 50%{transform:translate3d(3%,4%,0) rotate(-19deg)}
+ 75%{transform:translate3d(0,1%,0) rotate(-25deg)}
+}
+@keyframes screening-dust-loop{
+ 0%,100%{transform:translate3d(-3%,2%,0) rotate(-14deg);opacity:.43}
+ 25%{transform:translate3d(1%,-1%,0) rotate(-10deg);opacity:.57}
+ 50%{transform:translate3d(4%,-3%,0) rotate(-7deg);opacity:.49}
+ 75%{transform:translate3d(0%,1%,0) rotate(-10deg);opacity:.54}
+}
+body[data-sky-paused] .screening-cosmos:before,body[data-sky-paused] .screening-depth,body[data-sky-paused] .screening-dust,body[data-sky-paused] .screening-orbit{animation-play-state:paused}
+@media(max-width:730px){.screening-dust{opacity:.27}.screening-orbit:before{width:4px;height:4px}}
+@media(prefers-reduced-motion:reduce){.screening-cosmos:before,.screening-depth,.screening-dust,.screening-orbit{animation:none;will-change:auto}}

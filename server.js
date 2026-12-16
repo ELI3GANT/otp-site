@@ -2990,6 +2990,12 @@ app.get('/_vercel/speed-insights/script.debug.js', (req, res) => {
     res.send('// OTP local speed insights debug stub\n');
 });
 
+// Keep the ZEROVERSE rollout opt-in. Existing routes and payment writers are untouched.
+app.use('/zeroverse', (req, res, next) => {
+    res.set('X-Robots-Tag', 'noindex, nofollow');
+    if (process.env.OTP_ZEROVERSE_ENABLED !== '1') return res.status(404).send('Not found');
+    next();
+});
 app.use(express.static(staticPath, {
     etag: true,
     setHeaders: (res, filePath) => {

@@ -1,0 +1,32 @@
+body.realm-open{overflow:hidden}
+body.realm-open .cosmic-stage{z-index:5}
+body.realm-open .cosmic-stage::after{background:radial-gradient(ellipse at 64% 38%,transparent 5%,#08070f22 57%,#08060ccc 94%)}
+body.realm-open .nav,body.realm-open main,body.realm-open footer,body.realm-open .rail{visibility:hidden}
+.creation-realm{position:fixed;inset:0;z-index:6;width:100%;max-height:100%;overflow:auto;overscroll-behavior:contain;padding:clamp(18px,5vw,78px);background:linear-gradient(90deg,#0b0814f2,#0b0814d8 31%,#0b08141a 71%);color:#f7eee6}
+.creation-realm .dialog-bar{position:relative;top:auto;z-index:2;background:none;margin-bottom:clamp(24px,7vh,70px);padding:0 0 13px;border-bottom:1px solid #e4bad240}
+.creation-realm .dialog-bar h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(30px,4vw,58px);letter-spacing:-.05em}
+.creation-realm .dialog-bar small{display:block;font:600 11px/1.2 ui-monospace,monospace;letter-spacing:.16em;color:#efbbd1}
+.creation-realm .dialog-bar button{min-height:44px;font-size:13px;padding:8px 13px;background:#120e1cdd}
+.creation-realm #creation-content{grid-template-columns:minmax(260px,.78fr) minmax(0,1.22fr);gap:clamp(20px,6vw,95px);align-items:start}
+.creation-realm .creation-left{max-width:470px}
+.creation-realm .prep{font-size:clamp(37px,6vw,86px);line-height:.94;margin-bottom:23px;text-wrap:balance}
+.creation-realm .creation-right{min-width:0}
+.creation-realm .creation-stage{padding:0;min-height:clamp(210px,38vh,580px);border:0;overflow:visible;background:none}
+.creation-realm .particle-idol,.creation-realm #no-result,.creation-realm #particle-canvas{display:none!important}
+.creation-realm .smallprint,.creation-realm form label{color:#dfcbd8}
+.creation-realm .result-buttons button,.creation-realm .creation-left .examples button{min-height:42px;background:#241a30cc}
+.creation-realm #concept{width:min(100%,630px);background:var(--c-bg);box-shadow:0 20px 70px #0809129f;border:1px solid #e8c9ca6b}
+.creation-realm #result-actions{padding:2px 13px 9px;max-width:625px;background:#110e1be6}
+.realm-meter{display:flex;align-items:center;gap:9px;margin-bottom:13px;font:600 10.5px/1.2 ui-monospace,monospace;letter-spacing:.14em;color:#edc4dd}
+.realm-meter i{width:5px;height:5px;border-radius:50%;background:#df9db7;box-shadow:0 0 14px #fdb7de}
+.realm-meter span{margin-left:auto;color:#b88da9}
+.creation-realm form textarea{background:#171123b8;min-height:110px}
+body.realm-forming .creation-realm{background:radial-gradient(ellipse at 45% 55%,#0a08132e,#0a0813a3 88%)}
+body.realm-forming .creation-realm .creation-left,body.realm-forming .creation-realm .creation-right{visibility:hidden}
+body.realm-forming .creation-realm .dialog-bar{opacity:.81}
+body.realm-open:not(.cosmos-on) .creation-realm{background:radial-gradient(ellipse at 65% 37%,#322144,#130e1c 68%)}
+@media(max-width:800px){.creation-realm{padding:14px 17px 24px;background:linear-gradient(180deg,#0c0815d8,#0c0815a0 38%,#0c0815f5 77%)}.realm-meter span{font-size:9px}.creation-realm .dialog-bar{margin-bottom:20vh}.creation-realm .dialog-bar button{max-width:133px;white-space:normal}.creation-realm #creation-content{grid-template-columns:1fr;gap:22px}.creation-realm .creation-stage{min-height:0}.creation-realm .prep{font-size:46px}.creation-realm .creation-left{max-width:none}body.realm-forming .creation-realm .dialog-bar{margin:0}.creation-realm .creation-right:has(#concept[hidden]){display:none}}
+@media(prefers-reduced-motion:reduce){.creation-realm .dialog-bar,.creation-realm #concept{transition:none;animation:none}}
+.realm-actions{display:flex;gap:8px;align-items:center}
+.realm-actions .secondary{font-size:12px;min-height:44px;padding:7px 8px}
+@media(max-width:460px){.realm-actions{gap:4px}.realm-actions .secondary,.creation-realm .dialog-bar button{font-size:10px;min-height:36px;padding:5px}.creation-realm .dialog-bar h2{font-size:25px}}

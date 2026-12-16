@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Grainwork — The Turn Stool</title><meta name="description" content="A fictional furniture workshop by OnlyTruePerspective. Explore the Turn Stool in 3D.">
+<link rel="stylesheet" href="workshop.css"><script type="module" src="grainwork.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the workshop</a>
+<header class="top"><a class="mark" href="#main">GRAINWORK<span>FURNITURE STUDIES</span></a><nav aria-label="Grainwork"><a href="#configure">Workshop</a><a href="#materials">Finishes</a><a href="#care">Fit &amp; care</a></nav></header>
+<main id="main">
+<section class="workshop" id="configure" aria-labelledby="grain-title">
+ <div class="workbench">
+  <figure class="viewer" aria-label="Turn Stool in the workshop">
+   <img src="grainwork.svg" alt="Design drawing of the three-legged Grainwork stool"><figcaption><span id="scene-label">01 / THE TURN STOOL</span><span>3D DESIGN STUDY</span></figcaption>
+   <div class="viewer-control"><button id="spin" type="button" hidden>Rotate stool</button><button id="explode" type="button" aria-pressed="false" hidden>Separate parts</button></div>
+  </figure>
+ </div>
+ <div class="workshop-story">
+  <article class="beat intro" data-beat="form">
+   <p class="label">WORKSHOP EDITION / 01</p><h1 id="grain-title">The Turn<br>Stool.</h1><p class="intro-line">Three legs. One turning. Solid timber from seat to floor.</p><a class="etch" href="#joinery">See how it goes together</a>
+  </article>
+  <article class="beat" id="joinery" data-beat="join">
+   <p class="label">01 / THE JOINERY</p><h2>Built from<br>the seat down.</h2><p>The seat, three splayed legs, and the triangular stretcher separate as you scroll. Drag the model to see how they meet from another angle.</p>
+  </article>
+  <article class="beat" id="materials" data-beat="material">
+   <p class="label">02 / THE FINISH</p><h2>Follow<br>the grain.</h2><p>Turn the same piece from oiled oak to walnut or ink ash. Switch the light to see how the grain responds at dusk.</p>
+   <fieldset><legend>Timber finish</legend><div class="pickers"><button type="button" data-finish="oak" aria-pressed="true"><i></i>Oiled oak</button><button type="button" data-finish="walnut" aria-pressed="false"><i></i>Walnut</button><button type="button" data-finish="ink" aria-pressed="false"><i></i>Ink ash</button></div></fieldset>
+   <p id="finish-note" class="finish-note">Honey-toned oak, with long growth rings and a low sheen.</p>
+   <fieldset><legend>Room lighting</legend><button type="button" data-room="day" aria-pressed="true">Window light</button><button type="button" data-room="dusk" aria-pressed="false">Evening studio</button></fieldset>
+  </article>
+  <article class="beat fit-step" id="care" data-beat="fit">
+   <p class="label">03 / THE FIT</p><h2>Give it room<br>to work.</h2><p>Same silhouette, two different heights. Choose a height and see it change in the workshop.</p>
+   <fieldset><legend>Seat height</legend><button type="button" data-height="counter" aria-pressed="true">Counter · 65 cm</button><button type="button" data-height="bar" aria-pressed="false">Bar · 75 cm</button></fieldset>
+   <div class="spec"><span>Selected configuration</span><strong id="state" role="status">Oiled oak · Counter · 65 cm</strong></div>
+   <details><summary>Dimensions and care</summary><ul><li>Seat diameter: 34 cm.</li><li>Seat height: 65 cm counter or 75 cm bar.</li><li>For dry indoor spaces. Wipe with a soft, dry cloth.</li></ul></details>
+  </article>
+ </div>
+</section>
+<section class="closing"><p class="label">GRAINWORK / WORKSHOP EDITION</p><h2>One form.<br>Made your way.</h2><p>This is a fictional furniture concept by OnlyTruePerspective. There’s no inventory or checkout.</p><a class="etch" href="#configure">Back to the workbench</a></section>
+</main>
+<footer>GRAINWORK <span>Original OTP furniture concept · Illustrative; not for sale</span></footer>
+</body>
+</html>

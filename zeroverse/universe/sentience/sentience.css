@@ -1,0 +1,15 @@
+body[data-build=sentience].cosmos-on .chapter .copy,body[data-build=sentience].cosmos-on .chapter .gallery-shell{transition:opacity 160ms ease}
+body[data-build=sentience].cosmos-on .chapter:not(.scene-focus) .copy,
+body[data-build=sentience].cosmos-on .chapter:not(.scene-focus) .gallery-shell{opacity:0;pointer-events:none}
+body[data-build=sentience].cosmos-on .chapter:not(.scene-focus):focus-within .copy,
+body[data-build=sentience].cosmos-on .chapter:not(.scene-focus):focus-within .gallery-shell{opacity:1;pointer-events:auto}
+body[data-build=sentience].warp-on .chapter .copy,body[data-build=sentience].warp-on .chapter .gallery-shell{visibility:hidden}
+body[data-build=sentience].warp-on .cosmic-stage:after{background:radial-gradient(ellipse at center,transparent 54%,#03041536 100%)}
+body[data-build=sentience].warp-on .signal-hud{display:none}
+body[data-build=sentience] #hyper-panel{border:1px solid #e5ebff56;background:#080b17db}
+body[data-build=sentience].realm-forming .creation-realm{background:linear-gradient(0deg,transparent 78%,#0d0815ab)}
+body[data-build=sentience] .creation-realm:has(#idea:focus) textarea{border-color:var(--genesis-input,#ad81a0);box-shadow:0 0 28px color-mix(in srgb,var(--genesis-input,#ad81a0) 22%,transparent)}
+body[data-build=sentience] .acceptance-capture{position:fixed;top:72px;right:20px;z-index:110;display:flex;align-items:center;gap:8px;padding:7px;background:#080a14e8;border:1px solid #b2bbe566;border-radius:6px;color:white;font:13px system-ui}
+.acceptance-capture button{min-height:36px;padding:5px 12px;color:#11182a;background:#e4ebff;border:0;border-radius:4px}
+.acceptance-capture button:disabled{opacity:.5}
+@media(prefers-reduced-motion:reduce){body[data-build=sentience].cosmos-on .chapter .copy,body[data-build=sentience].cosmos-on .chapter .gallery-shell{transition:none}}

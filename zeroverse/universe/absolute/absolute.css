@@ -1,0 +1,70 @@
+body[data-build=absolute].cosmos-on .chapter .copy,body[data-build=absolute].cosmos-on .chapter .gallery-shell{transition:opacity 160ms ease}
+body[data-build=absolute].cosmos-on .chapter:not(.scene-focus) .copy,
+body[data-build=absolute].cosmos-on .chapter:not(.scene-focus) .gallery-shell{opacity:0;pointer-events:none}
+body[data-build=absolute].cosmos-on .chapter:not(.scene-focus):focus-within .copy,
+body[data-build=absolute].cosmos-on .chapter:not(.scene-focus):focus-within .gallery-shell{opacity:1;pointer-events:auto}
+body[data-build=absolute].warp-on .chapter .copy,body[data-build=absolute].warp-on .chapter .gallery-shell{visibility:hidden}
+body[data-build=absolute].warp-on .cosmic-stage:after{background:radial-gradient(ellipse at center,transparent 54%,#03041536 100%)}
+body[data-build=absolute].warp-on .signal-hud{display:none}
+body[data-build=absolute] #hyper-panel{border:1px solid #e5ebff56;background:#080b17db}
+body[data-build=absolute].realm-forming .creation-realm{background:linear-gradient(0deg,transparent 78%,#0d0815ab)}
+body[data-build=absolute] .creation-realm:has(#idea:focus) textarea{border-color:var(--genesis-input,#ad81a0);box-shadow:0 0 28px color-mix(in srgb,var(--genesis-input,#ad81a0) 22%,transparent)}
+body[data-build=absolute] .acceptance-capture{position:fixed;top:72px;right:20px;z-index:110;display:flex;align-items:center;gap:8px;padding:7px;background:#080a14e8;border:1px solid #b2bbe566;border-radius:6px;color:white;font:13px system-ui}
+.acceptance-capture button{min-height:36px;padding:5px 12px;color:#11182a;background:#e4ebff;border:0;border-radius:4px}
+.acceptance-capture button:disabled{opacity:.5}
+@media(prefers-reduced-motion:reduce){body[data-build=absolute].cosmos-on .chapter .copy,body[data-build=absolute].cosmos-on .chapter .gallery-shell{transition:none}}
+body[data-build=absolute].cosmos-on .chapter :is(.copy,.gallery-shell):not(.ui-active),
+body[data-build=absolute].cosmos-on .chapter:not(.scene-focus):focus-within :is(.copy,.gallery-shell):not(.ui-active){
+ visibility:hidden;opacity:0;pointer-events:none;transition:none;
+}
+body[data-build=absolute].cosmos-on .chapter :is(.copy,.gallery-shell).ui-active{
+ visibility:visible;opacity:1;pointer-events:auto;transition:opacity 160ms ease-out;
+}
+body[data-build=absolute].cosmos-on.warp-on .chapter :is(.copy,.gallery-shell){visibility:hidden;opacity:0;pointer-events:none;transition:none}
+body[data-build=absolute] .acceptance-capture select{background:#121727;color:#eef2ff;min-height:34px;border:1px solid #7080a9}
+@media(max-width:600px){body[data-build=absolute] .acceptance-capture{top:70px;right:8px;max-width:96%;gap:4px;flex-wrap:wrap}.acceptance-capture span{max-width:112px;font-size:10px}}
+.cosmic-volume{display:flex;align-items:center;gap:10px;margin-top:9px;font-size:.88rem}
+.cosmic-volume input{max-width:145px;accent-color:#e6bafd}
+/* Keep the entry useful even on short laptop displays. Extra controls live in Navigator. */
+body[data-build=absolute] .origin .signal-hud,body[data-build=absolute] .origin .identity-dock{display:none!important}
+body[data-build=absolute][data-infinite-sector=origin]:not(.warp-on) .rail,body[data-build=absolute]:not([data-infinite-sector]) .rail{visibility:hidden}
+body[data-build=absolute][data-infinite-sector=origin]:not(.warp-on) .navcta,body[data-build=absolute]:not([data-infinite-sector]) .navcta{visibility:hidden}
+body[data-build=absolute] .origin{min-height:max(640px,100svh);display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:center;padding-top:max(105px,calc(73px + env(safe-area-inset-top) + 20px));padding-bottom:clamp(19px,5svh,52px)}
+body[data-build=absolute] .origin-copy{padding:0;max-width:min(590px,51vw)}
+body[data-build=absolute] .origin .eyebrow{margin-block:0 clamp(8px,2vh,19px)}
+body[data-build=absolute] .origin h1{font-size:clamp(55px,min(8.15vw,12.55svh),125px);line-height:.87;margin-block:0 clamp(15px,3svh,29px);letter-spacing:-.076em}
+body[data-build=absolute] .origin .lead{font-size:clamp(22px,2.7vw,39px);line-height:1.11;margin-block:0 clamp(7px,1.45vh,14px);max-width:17em}
+body[data-build=absolute] .origin .bodytext{margin-block:0;max-width:36ch;font-size:clamp(.93rem,1.35vw,1.12rem)}
+body[data-build=absolute] .origin .actions{gap:9px;flex-wrap:wrap;margin-top:clamp(16px,3.55vh,32px)}
+body[data-build=absolute] .origin .actions a{min-height:46px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.origin-explore{min-height:46px;width:max-content;max-width:100%;display:inline-flex;gap:11px;align-items:center;font:600 .82rem/1.1 system-ui;letter-spacing:.09em;color:#f7e6d4;padding-inline-end:12px}
+.origin-explore:hover{text-decoration:underline;text-underline-offset:.35em}.explore-stem{height:26px;width:1px;background:linear-gradient(180deg,#dfae7f,transparent);display:inline-block}
+.map-experience{margin-top:15px;border-top:1px solid #d6b4ef38;padding-top:11px}
+.map-experience summary{cursor:pointer;min-height:39px}.map-extra{display:flex;gap:7px;flex-wrap:wrap}
+.map-extra :is(button,a){border:1px solid #d4b6ef46;padding:8px 10px;min-height:42px;display:inline-flex;align-items:center;border-radius:4px}
+body[data-build=absolute] #solar-mode:not([hidden]){display:inline-flex}
+body[data-build=absolute].cosmos-on #choose-id{display:inline-flex}
+body[data-build=absolute] #world .dialog-actions{flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:760px){
+ body[data-build=absolute] .navcta{display:none}
+ body[data-build=absolute] .nav{justify-content:space-between}
+ body[data-build=absolute] .nav nav{display:none}
+ body[data-build=absolute] .origin{min-height:max(630px,100svh);padding-top:clamp(204px,45svh,407px);padding-bottom:max(14px,env(safe-area-inset-bottom));align-items:end;row-gap:5px}
+ body[data-build=absolute] .origin-copy{max-width:100%}
+ body[data-build=absolute] .origin h1{font-size:clamp(48px,min(12.4vw,8.6svh),78px);line-height:.90}
+ body[data-build=absolute] .origin .lead{font-size:clamp(20px,5.35vw,28px)}
+ body[data-build=absolute] .origin .bodytext{max-width:27ch;text-shadow:0 2px 10px #040307a8}
+ body[data-build=absolute] .origin .actions a{font-size:.86rem;padding-inline:12px;min-height:44px}
+ body[data-build=absolute] .origin .actions{gap:6px;margin-top:13px}
+ body[data-build=absolute] .origin{background:linear-gradient(0deg,#080610f9 0%,#080610e1 21%,#08061032 60%,transparent 74%)}
+}
+@media (max-height:700px) and (min-width:761px){
+ body[data-build=absolute] .origin{min-height:max(500px,100svh);padding-top:90px;padding-bottom:12px}
+ body[data-build=absolute] .origin h1{font-size:clamp(50px,min(7.8vw,12.35svh),90px)}
+}
+@media (max-width:410px) and (max-height:720px){
+ body[data-build=absolute] .origin{padding-top:clamp(175px,33svh,237px);min-height:100svh}
+ body[data-build=absolute] .origin h1{font-size:46px;margin-bottom:9px}
+ body[data-build=absolute] .origin .eyebrow{margin-bottom:8px}
+ body[data-build=absolute] .origin .lead{font-size:20px;margin-bottom:6px}
+}

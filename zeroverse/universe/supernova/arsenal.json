@@ -1,0 +1,11 @@
+{
+ "phase":"Art direction review, not finished films",
+ "priorCheckpoint":"0ca3abaa8a43501975dffeb331e8387f35a2f4ce",
+ "assets":[
+  {"id":"velocity","art":"velocity.webp","canvas":"Photographic-style generated masterframe","world":"../world/builder/apex/index.html","continuity":["amber headlight line","blue-black pearl paint","wet coastal concrete"],"production":"Needs vehicle-matched rain and moving reflections proof"},
+  {"id":"metamorphosis","art":"metamorphosis.webp","canvas":"Photographic-style generated masterframe","world":"../world/supernova/outsole/index.html","continuity":["bone knit upper","vermilion heel pull","graphite tread"],"production":"Existing original OUTSOLE WebGL assets prove rotation and component separation; cinematic materials and shot remain in review"},
+  {"id":"utopia","art":"utopia.webp","canvas":"Photographic-style generated masterframe","world":"../world/builder/forma/index.html","continuity":["pale limestone","forest ravine","continuous threshold-to-interior camera path"],"production":"Existing original FORMA WebGL demonstrates walk points; cinematic environment remains in review"}
+ ],
+ "commercial":{"verification":"Local test writer and OTP storefront guard; hosted test Stripe purchase and durable Founder HQ confirmation not established.","production_deployed":false},
+ "provenance":"All three masterframes are original generated concept artwork for fictional OTP campaigns; do not represent them as photographs of actual products, client work or completed films."
+}

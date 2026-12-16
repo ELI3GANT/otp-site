@@ -1,0 +1,27 @@
+body[data-build=beyond].cosmos-on .chapter .copy,body[data-build=beyond].cosmos-on .chapter .gallery-shell{transition:opacity 160ms ease}
+body[data-build=beyond].cosmos-on .chapter:not(.scene-focus) .copy,
+body[data-build=beyond].cosmos-on .chapter:not(.scene-focus) .gallery-shell{opacity:0;pointer-events:none}
+body[data-build=beyond].cosmos-on .chapter:not(.scene-focus):focus-within .copy,
+body[data-build=beyond].cosmos-on .chapter:not(.scene-focus):focus-within .gallery-shell{opacity:1;pointer-events:auto}
+body[data-build=beyond].warp-on .chapter .copy,body[data-build=beyond].warp-on .chapter .gallery-shell{visibility:hidden}
+body[data-build=beyond].warp-on .cosmic-stage:after{background:radial-gradient(ellipse at center,transparent 54%,#03041536 100%)}
+body[data-build=beyond].warp-on .signal-hud{display:none}
+body[data-build=beyond] #hyper-panel{border:1px solid #e5ebff56;background:#080b17db}
+body[data-build=beyond].realm-forming .creation-realm{background:linear-gradient(0deg,transparent 78%,#0d0815ab)}
+body[data-build=beyond] .creation-realm:has(#idea:focus) textarea{border-color:var(--genesis-input,#ad81a0);box-shadow:0 0 28px color-mix(in srgb,var(--genesis-input,#ad81a0) 22%,transparent)}
+body[data-build=beyond] .acceptance-capture{position:fixed;top:72px;right:20px;z-index:110;display:flex;align-items:center;gap:8px;padding:7px;background:#080a14e8;border:1px solid #b2bbe566;border-radius:6px;color:white;font:13px system-ui}
+.acceptance-capture button{min-height:36px;padding:5px 12px;color:#11182a;background:#e4ebff;border:0;border-radius:4px}
+.acceptance-capture button:disabled{opacity:.5}
+@media(prefers-reduced-motion:reduce){body[data-build=beyond].cosmos-on .chapter .copy,body[data-build=beyond].cosmos-on .chapter .gallery-shell{transition:none}}
+body[data-build=beyond].cosmos-on .chapter :is(.copy,.gallery-shell):not(.ui-active),
+body[data-build=beyond].cosmos-on .chapter:not(.scene-focus):focus-within :is(.copy,.gallery-shell):not(.ui-active){
+ visibility:hidden;opacity:0;pointer-events:none;transition:none;
+}
+body[data-build=beyond].cosmos-on .chapter :is(.copy,.gallery-shell).ui-active{
+ visibility:visible;opacity:1;pointer-events:auto;transition:opacity 160ms ease-out;
+}
+body[data-build=beyond].cosmos-on.warp-on .chapter :is(.copy,.gallery-shell){visibility:hidden;opacity:0;pointer-events:none;transition:none}
+body[data-build=beyond] .acceptance-capture select{background:#121727;color:#eef2ff;min-height:34px;border:1px solid #7080a9}
+@media(max-width:600px){body[data-build=beyond] .acceptance-capture{top:70px;right:8px;max-width:96%;gap:4px;flex-wrap:wrap}.acceptance-capture span{max-width:112px;font-size:10px}}
+.cosmic-volume{display:flex;align-items:center;gap:10px;margin-top:9px;font-size:.88rem}
+.cosmic-volume input{max-width:145px;accent-color:#e6bafd}

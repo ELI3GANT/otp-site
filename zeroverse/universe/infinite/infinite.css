@@ -1,0 +1,33 @@
+.cosmic-stage{display:none;position:fixed;inset:0;pointer-events:none;z-index:0;background:#080910}
+.cosmic-stage canvas{display:block;width:100%;height:100%}
+body.cosmos-on .stage{opacity:0}
+body.cosmos-on .cosmic-stage{display:block}
+.cosmic-stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#05060cf5 0%,#05060cb8 27%,#05060c35 52%,#05060c00 75%),linear-gradient(0deg,#05060cac 0%,transparent 24%,transparent 86%,#05060c75 100%)}
+.signal-hud{display:none}
+body.cosmos-on .signal-hud{display:grid;grid-template-columns:9px auto;gap:4px 8px;align-items:center;position:absolute;right:var(--pad);bottom:17vh;letter-spacing:.14em;font:650 12px/1.35 ui-monospace,monospace;color:#efdabd;text-align:right}
+.signal-hud i{width:6px;height:6px;background:#ffd594;border-radius:100%;box-shadow:0 0 12px #ffb257;justify-self:center}.signal-hud span{grid-column:2;font-size:10px}
+body.cosmos-on .identity-dock div,body.cosmos-on #choose-id{display:none}
+body.cosmos-on .identity-dock{bottom:10vh}
+@media(min-width:900px){
+ body.cosmos-on .gallery-shell{margin:0;max-width:454px;padding:0 16px 16px 0;background:linear-gradient(90deg,#080b13c2,#080b132f);border:0;box-shadow:none}
+ body.cosmos-on .world-buttons{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ body.cosmos-on .world-buttons button{min-height:43px;transform:none!important;background:#12121ca0}
+ body.cosmos-on .world-buttons button img{display:none}
+}
+.galaxy-targets{position:fixed;inset:0;z-index:2;pointer-events:none;display:none}
+body.cosmos-on[data-infinite-sector=galaxy] .galaxy-targets{display:block}
+.galaxy-targets button{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);border:1px solid #94ede3a1;min-height:30px;padding:4px 9px;background:#081624e9;color:#e3fff9;font:650 11px/1.2 system-ui,sans-serif;white-space:nowrap;border-radius:4px;text-shadow:none}
+.galaxy-targets button:is(:hover,:focus-visible){background:#cafff1;color:#071523}
+.galaxy-targets button[hidden]{display:none}
+@media(max-width:899px){.galaxy-targets{display:none!important}}
+@media(max-width:760px){.cosmic-stage:after{background:linear-gradient(0deg,#05060cf5 3%,#05060ceb 24%,#05060cb0 41%,#05060c14 66%,#05060c05 78%,#05060c62)}
+ body.cosmos-on .identity-dock{bottom:111px}body.cosmos-on .signal-hud{bottom:120px;right:auto;left:23px;text-align:left}body.cosmos-on .origin{min-height:max(790px,106svh)}
+ body.cosmos-on .chapter:not(.origin){background:linear-gradient(0deg,#05060cf2,transparent 59%)}
+}
+@media(prefers-reduced-motion:reduce){.cosmic-stage,.galaxy-targets{display:none!important}}
+.sro{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}.custom .copy{max-width:670px}
+#solar-mode{display:none}body.cosmos-on #solar-mode:not([hidden]){display:block;border-color:#f1d5a46b}
+body.cosmos-flying .galaxy-targets{display:none!important}
+body.cosmos-flying #galaxy .gallery-shell{opacity:.50;transition:opacity .18s}
+@media(max-width:930px){.custom-nav{display:none}}
+@media(max-width:390px){body.cosmos-on .signal-hud{bottom:159px}body.cosmos-on .identity-dock{bottom:94px}.identity-dock button{min-height:38px}}

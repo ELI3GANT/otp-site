@@ -1,0 +1,11 @@
+/* Both ends of the same-origin Studio-to-archive navigation opt in. */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:180ms ease-out both screening-out}
+::view-transition-new(root){animation:290ms cubic-bezier(.22,.68,.28,1) both screening-in}
+@keyframes screening-out{to{opacity:0}}
+@keyframes screening-in{from{opacity:0;transform:scale(1.009)}to{opacity:1;transform:none}}
+html[data-studio-return] body:not(.cosmos-on):not(.static) .stage .backdrop{background:linear-gradient(90deg,#080711 0%,#100b1a55 65%,#09071280),url('../cosmos/nebula.webp') center/cover}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+
+/* Cover only the non-Origin landing; the first valid Studio frame dismisses it. */
+html[data-studio-return][data-resume-cover] .resume-veil{background:linear-gradient(90deg,#080711f0,#0b0716a0),url('../cosmos/nebula.webp') center/cover;color:transparent}

@@ -1,0 +1,8 @@
+#particle-dialog .prep{font-size:clamp(2.25rem,5.3vw,5.1rem);line-height:.95;letter-spacing:-.065em;text-wrap:balance;max-width:12ch;margin:0 0 20px;color:#fff3e4}
+#particle-dialog:not(:has(#result-actions:not([hidden]))) .tune{display:none}
+#particle-dialog #idea{font-size:1rem;line-height:1.57;min-height:134px;box-shadow:none;background:#0d0d19dc}
+#particle-dialog .ignite{min-height:50px}
+#particle-dialog .reference-why{font-size:.9rem;color:#e6cfec;line-height:1.5;margin:.45rem 0}
+#particle-dialog #concept-meta .matched-reference{display:inline-flex;align-items:center;min-height:44px}
+#particle-dialog #build-project{min-height:48px}
+@media(max-width:680px){#particle-dialog .prep{font-size:clamp(2.15rem,10vw,3.1rem)}#particle-dialog #idea{min-height:108px}}
